@@ -1,0 +1,13 @@
+{
+  "name": "crypto-signal-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rule-based, backtested spot signals (BUY / HOLD / EXIT) for major crypto on daily candles.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "crypto-signals": "src/index.js" },
+  "scripts": {
+    "signals": "node src/index.js",
+    "signals:open": "node src/index.js --open"
+  }
+}

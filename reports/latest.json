@@ -1,0 +1,151 @@
+{
+  "asOf": "2026-11-26",
+  "generatedAt": "2026-11-27T18:03:39.751Z",
+  "account": {
+    "equityUSD": 1000,
+    "riskPerTradePct": 1,
+    "maxPositionPct": 25
+  },
+  "strategy": {
+    "buyScore": 5,
+    "watchScore": 3,
+    "exitScore": 0,
+    "stopAtr": 2.5,
+    "maxStopPct": 12,
+    "maxExtensionPct": null,
+    "trailAtr": 3,
+    "rsiMaxEntry": 75,
+    "feePct": 0.1,
+    "slippagePct": 0.05
+  },
+  "coins": [
+    {
+      "symbol": "SOL-USD",
+      "name": "Solana",
+      "source": "Yahoo Finance",
+      "signal": {
+        "action": "WAIT",
+        "headline": "No setup: conditions favour staying in cash.",
+        "date": "2026-11-26",
+        "close": 70.9327621459961,
+        "score": -6,
+        "maxScore": 8,
+        "parts": [
+          {
+            "label": "Long-term trend",
+            "points": -2,
+            "detail": "Close below 200-day average (87.89)"
+          },
+          {
+            "label": "Trend alignment",
+            "points": -1,
+            "detail": "20-day EMA below 50-day EMA (76.47 vs 86.86)"
+          },
+          {
+            "label": "50-day direction",
+            "points": -1,
+            "detail": "50-day average falling over the last 10 days"
+          },
+          {
+            "label": "MACD momentum",
+            "points": 1,
+            "detail": "MACD histogram positive (0.536)"
+          },
+          {
+            "label": "RSI(14)",
+            "points": -1,
+            "detail": "RSI 32.5: weak momentum"
+          },
+          {
+            "label": "Trend strength",
+            "points": -1,
+            "detail": "ADX 46.9: sellers in control"
+          },
+          {
+            "label": "BTC market filter",
+            "points": -1,
+            "detail": "Bitcoin below its 200-day average"
+          }
+        ],
+        "plan": {},
+        "missing": [
+          "score -6 (needs 5+)",
+          "close above 200-day average 87.8870",
+          "close above 20-day EMA 76.4734",
+          "Bitcoin back above its 200-day average"
+        ]
+      },
+      "reliability": {
+        "grade": "good",
+        "note": "Rules have a solid record on this coin, with shallower drawdowns than buy & hold."
+      },
+      "backtest": {
+        "from": "2020-10-26",
+        "to": "2026-11-26",
+        "years": 6.087671232876712,
+        "totalReturn": 82.84386186031395,
+        "cagr": 1.0699590452208794,
+        "maxDrawdown": -0.48924183681262157,
+        "bhReturn": 41.0849545439564,
+        "bhCagr": 0.8483725750086151,
+        "bhMaxDrawdown": -0.9627249768997591,
+        "trades": 33,
+        "winRate": 0.42424242424242425,
+        "avgWin": 0.8461356843724767,
+        "avgLoss": -0.08916778133111639,
+        "profitFactor": 6.992081553494146,
+        "bestTrade": 4.0789604292223,
+        "worstTrade": -0.1226380199999999,
+        "avgHoldDays": 19.303030303030305,
+        "exposure": 0.28654970760233917
+      },
+      "recentTrades": [
+        {
+          "entryDate": "2025-07-16",
+          "entryPrice": 163.950439453125,
+          "exitDate": "2025-07-25",
+          "exitPrice": 179.47188787106785,
+          "reason": "stop",
+          "ret": 0.09139003601366547,
+          "days": 9
+        },
+        {
+          "entryDate": "2025-07-26",
+          "entryPrice": 186.77980041503906,
+          "exitDate": "2025-08-01",
+          "exitPrice": 164.3662243652344,
+          "reason": "stop",
+          "ret": -0.12263801999999979,
+          "days": 6
+        },
+        {
+          "entryDate": "2025-08-08",
+          "entryPrice": 175.48545837402344,
+          "exitDate": "2025-09-22",
+          "exitPrice": 217.6724169907708,
+          "reason": "stop",
+          "ret": 0.2366830363812158,
+          "days": 45
+        },
+        {
+          "entryDate": "2025-10-03",
+          "entryPrice": 234.85398864746094,
+          "exitDate": "2025-10-10",
+          "exitPrice": 206.67151000976563,
+          "reason": "stop",
+          "ret": -0.1226380199999999,
+          "days": 7
+        },
+        {
+          "entryDate": "2026-08-29",
+          "entryPrice": 104.12696075439453,
+          "exitDate": "2026-10-08",
+          "exitPrice": 109.31256913422564,
+          "reason": "stop",
+          "ret": 0.04665378294452882,
+          "days": 40
+        }
+      ]
+    }
+  ]
+}

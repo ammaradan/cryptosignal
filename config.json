@@ -1,0 +1,23 @@
+{
+  "coins": [
+    { "symbol": "SOL-USD", "name": "Solana", "binance": "SOLUSDT" }
+  ],
+  "startDate": "2017-01-01",
+  "account": {
+    "equityUSD": 1000,
+    "riskPerTradePct": 1,
+    "maxPositionPct": 25
+  },
+  "strategy": {
+    "buyScore": 5,
+    "watchScore": 3,
+    "exitScore": 0,
+    "stopAtr": 2.5,
+    "maxStopPct": 12,
+    "maxExtensionPct": null,
+    "trailAtr": 3,
+    "rsiMaxEntry": 75,
+    "feePct": 0.1,
+    "slippagePct": 0.05
+  }
+}
