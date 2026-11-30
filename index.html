@@ -1252,7 +1252,12 @@
       font-size: 11.5px;
       color: #ffbe76;
     }
-  </style>
+  
+    .modal-overlay.legal-top {
+      z-index: 100005;
+    }
+    
+</style>
 </head>
 <body>
 
@@ -1629,6 +1634,42 @@
         <button class="close-sub-btn" id="closeSubBtn">Done</button>
       </div>
     </div>
+
+  <!-- LEGAL INFORMATION MODAL (PRIVACY / DISCLAIMER / TERMS) -->
+  <div class="modal-overlay legal-top" id="legalModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeLegalModalBtn">&times;</button>
+      <div class="modal-header-tag" id="legalModalTag">Legal Information</div>
+      <div class="modal-title">
+        <span id="legalModalIcon">📜</span>
+        <span id="legalModalTitle">Terms & Policy</span>
+      </div>
+
+      <div class="legal-modal-body" id="legalModalBody">
+        <!-- Content injected dynamically -->
+      </div>
+
+      <div class="modal-actions" style="margin-top: 14px;">
+        <button class="close-sub-btn" id="closeLegalSubBtn" style="width: 100%;">Close</button>
+      </div>
+    </div>
+
+  <!-- VIP PRICING & USDT PAYMENT MODAL -->
+  <div class="modal-overlay legal-top" id="pricingModal">
+    <div class="modal-card" style="max-height: 90vh; overflow-y: auto;">
+      <button class="modal-close" id="closePricingModalBtn">&times;</button>
+      <div class="modal-header-tag">VIP Subscription Plans</div>
+      <div class="modal-title">
+        <span>💎</span>
+        <span>Upgrade to VIP Access</span>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-tier">
+          <div class="tier-duration">1 Month</div>
+          <div class="tier-price">50 USDT</div>
+          <div class="tier-note">Full Signal Access</div>
+        </div>
   </div>
 
   <script>
@@ -2870,14 +2911,6 @@ Execution Time: ${dateStr}
     // ==========================================
     // LEGAL MODAL HANDLER (PRIVACY / DISCLAIMER / TERMS)
     // ==========================================
-    const legalModal = document.getElementById('legalModal');
-    const legalModalTag = document.getElementById('legalModalTag');
-    const legalModalIcon = document.getElementById('legalModalIcon');
-    const legalModalTitle = document.getElementById('legalModalTitle');
-    const legalModalBody = document.getElementById('legalModalBody');
-    const closeLegalModalBtn = document.getElementById('closeLegalModalBtn');
-    const closeLegalSubBtn = document.getElementById('closeLegalSubBtn');
-
     const LEGAL_DOCS = {
       privacy: {
         tag: 'Official Policy',
@@ -2929,61 +2962,73 @@ Execution Time: ${dateStr}
     };
 
     function showLegalDoc(type) {
+      const modal = document.getElementById('legalModal');
       const doc = LEGAL_DOCS[type];
-      if (!doc || !legalModal) return;
-      legalModalTag.textContent = doc.tag;
-      legalModalIcon.textContent = doc.icon;
-      legalModalTitle.textContent = doc.title;
-      legalModalBody.innerHTML = doc.html;
-      legalModal.style.display = 'grid';
+      if (!doc || !modal) return;
+      const tagEl = document.getElementById('legalModalTag');
+      const iconEl = document.getElementById('legalModalIcon');
+      const titleEl = document.getElementById('legalModalTitle');
+      const bodyEl = document.getElementById('legalModalBody');
+      if (tagEl) tagEl.textContent = doc.tag;
+      if (iconEl) iconEl.textContent = doc.icon;
+      if (titleEl) titleEl.textContent = doc.title;
+      if (bodyEl) bodyEl.innerHTML = doc.html;
+      modal.style.display = 'grid';
     }
 
-    const openPrivacyBtn = document.getElementById('openPrivacyBtn');
-    const openDisclaimerBtn = document.getElementById('openDisclaimerBtn');
-    const openTermsBtn = document.getElementById('openTermsBtn');
+    function initLegalAndPricingListeners() {
+      // Legal Buttons
+      const openPrivacy = document.getElementById('openPrivacyBtn');
+      const openDisclaimer = document.getElementById('openDisclaimerBtn');
+      const openTerms = document.getElementById('openTermsBtn');
+      const legalModal = document.getElementById('legalModal');
+      const closeLegalBtn = document.getElementById('closeLegalModalBtn');
+      const closeLegalSub = document.getElementById('closeLegalSubBtn');
 
-    if (openPrivacyBtn) openPrivacyBtn.addEventListener('click', () => showLegalDoc('privacy'));
-    if (openDisclaimerBtn) openDisclaimerBtn.addEventListener('click', () => showLegalDoc('disclaimer'));
-    if (openTermsBtn) openTermsBtn.addEventListener('click', () => showLegalDoc('terms'));
+      if (openPrivacy) openPrivacy.onclick = () => showLegalDoc('privacy');
+      if (openDisclaimer) openDisclaimer.onclick = () => showLegalDoc('disclaimer');
+      if (openTerms) openTerms.onclick = () => showLegalDoc('terms');
 
-    if (closeLegalModalBtn) closeLegalModalBtn.addEventListener('click', () => { legalModal.style.display = 'none'; });
-    if (closeLegalSubBtn) closeLegalSubBtn.addEventListener('click', () => { legalModal.style.display = 'none'; });
-    if (legalModal) {
-      legalModal.addEventListener('click', (e) => {
-        if (e.target === legalModal) legalModal.style.display = 'none';
-      });
+      if (closeLegalBtn && legalModal) closeLegalBtn.onclick = () => { legalModal.style.display = 'none'; };
+      if (closeLegalSub && legalModal) closeLegalSub.onclick = () => { legalModal.style.display = 'none'; };
+      if (legalModal) {
+        legalModal.onclick = (e) => {
+          if (e.target === legalModal) legalModal.style.display = 'none';
+        };
+      }
+
+      // VIP Pricing Modal
+      const pricingModal = document.getElementById('pricingModal');
+      const openPricing = document.getElementById('openPricingModalBtn');
+      const closePricing = document.getElementById('closePricingModalBtn');
+      const closePricingSub = document.getElementById('closePricingSubBtn');
+
+      if (openPricing && pricingModal) {
+        openPricing.onclick = () => { pricingModal.style.display = 'grid'; };
+      }
+      if (closePricing && pricingModal) {
+        closePricing.onclick = () => { pricingModal.style.display = 'none'; };
+      }
+      if (closePricingSub && pricingModal) {
+        closePricingSub.onclick = () => { pricingModal.style.display = 'none'; };
+      }
+      if (pricingModal) {
+        pricingModal.onclick = (e) => {
+          if (e.target === pricingModal) pricingModal.style.display = 'none';
+        };
+      }
+
+      // Copy Address
+      const gateBtn = document.getElementById('gateCopyAddrBtn');
+      const gateLbl = document.getElementById('gateCopyAddrLbl');
+      if (gateBtn) gateBtn.onclick = () => copyAddressToClipboard(gateBtn, gateLbl);
+
+      const modalBtn = document.getElementById('modalCopyAddrBtn');
+      const modalLbl = document.getElementById('modalCopyAddrLbl');
+      if (modalBtn) modalBtn.onclick = () => copyAddressToClipboard(modalBtn, modalLbl);
     }
-  
-    
-    // ==========================================
-    // VIP PRICING & PAYMENT INTERACTIONS
-    // ==========================================
+
     const USDT_BEP20_ADDRESS = "0x196d038cb46c64750351390a60577e376545f1e5";
-    const pricingModal = document.getElementById('pricingModal');
-    const openPricingModalBtn = document.getElementById('openPricingModalBtn');
-    const closePricingModalBtn = document.getElementById('closePricingModalBtn');
-    const closePricingSubBtn = document.getElementById('closePricingSubBtn');
-
-    if (openPricingModalBtn && pricingModal) {
-      openPricingModalBtn.addEventListener('click', () => {
-        pricingModal.style.display = 'grid';
-      });
-    }
-    if (closePricingModalBtn && pricingModal) {
-      closePricingModalBtn.addEventListener('click', () => {
-        pricingModal.style.display = 'none';
-      });
-    }
-    if (closePricingSubBtn && pricingModal) {
-      closePricingSubBtn.addEventListener('click', () => {
-        pricingModal.style.display = 'none';
-      });
-    }
-    if (pricingModal) {
-      pricingModal.addEventListener('click', (e) => {
-        if (e.target === pricingModal) pricingModal.style.display = 'none';
-      });
-    }
 
     async function copyAddressToClipboard(btnEl, lblEl) {
       let ok = false;
@@ -3018,62 +3063,19 @@ Execution Time: ${dateStr}
       }
     }
 
-    const gateCopyAddrBtn = document.getElementById('gateCopyAddrBtn');
-    const gateCopyAddrLbl = document.getElementById('gateCopyAddrLbl');
-    if (gateCopyAddrBtn) {
-      gateCopyAddrBtn.addEventListener('click', () => copyAddressToClipboard(gateCopyAddrBtn, gateCopyAddrLbl));
-    }
-
-    const modalCopyAddrBtn = document.getElementById('modalCopyAddrBtn');
-    const modalCopyAddrLbl = document.getElementById('modalCopyAddrLbl');
-    if (modalCopyAddrBtn) {
-      modalCopyAddrBtn.addEventListener('click', () => copyAddressToClipboard(modalCopyAddrBtn, modalCopyAddrLbl));
-    }
-  
     window.addEventListener('DOMContentLoaded', () => {
+      initLegalAndPricingListeners();
       if (checkLicense()) {
         initDashboard();
       }
     });
   </script>
 
-  <!-- LEGAL INFORMATION MODAL (PRIVACY / DISCLAIMER / TERMS) -->
-  <div class="modal-overlay" id="legalModal">
-    <div class="modal-card">
-      <button class="modal-close" id="closeLegalModalBtn">&times;</button>
-      <div class="modal-header-tag" id="legalModalTag">Legal Information</div>
-      <div class="modal-title">
-        <span id="legalModalIcon">📜</span>
-        <span id="legalModalTitle">Terms & Policy</span>
-      </div>
-
-      <div class="legal-modal-body" id="legalModalBody">
-        <!-- Content injected dynamically -->
-      </div>
-
-      <div class="modal-actions" style="margin-top: 14px;">
-        <button class="close-sub-btn" id="closeLegalSubBtn" style="width: 100%;">Close</button>
-      </div>
-    </div>
+  
   </div>
   
 
-  <!-- VIP PRICING & USDT PAYMENT MODAL -->
-  <div class="modal-overlay" id="pricingModal">
-    <div class="modal-card" style="max-height: 90vh; overflow-y: auto;">
-      <button class="modal-close" id="closePricingModalBtn">&times;</button>
-      <div class="modal-header-tag">VIP Subscription Plans</div>
-      <div class="modal-title">
-        <span>💎</span>
-        <span>Upgrade to VIP Access</span>
-      </div>
-
-      <div class="pricing-grid">
-        <div class="pricing-tier">
-          <div class="tier-duration">1 Month</div>
-          <div class="tier-price">50 USDT</div>
-          <div class="tier-note">Full Signal Access</div>
-        </div>
+  
         <div class="pricing-tier featured">
           <div class="tier-badge">POPULAR</div>
           <div class="tier-duration">3 Months</div>
