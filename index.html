@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>CryptoRadar | Top 50 Spot Signals & AI Guide | Ammar Kamyana</title>
+  <title>CryptoRadar | Top 100 Spot Signals & AI Guide | Ammar Kamyana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -179,7 +179,7 @@
       border-color: rgba(56, 189, 248, 0.4);
       color: var(--blue);
     }
-    .slot-tab.active[data-slot="top50"] {
+    .slot-tab.active[data-slot="top100"] {
       border-color: rgba(153, 69, 255, 0.4);
       color: #d8b4fe;
     }
@@ -977,9 +977,9 @@
 
     <!-- 4 CATEGORY SLOTS -->
     <div class="category-slots">
-      <button class="slot-tab active" data-slot="top50">
+      <button class="slot-tab active" data-slot="top100">
         <span class="slot-icon">🏆</span>
-        <span>Top 50</span>
+        <span>Top 100</span>
       </button>
       <button class="slot-tab" data-slot="gainers">
         <span class="slot-icon">🚀</span>
@@ -998,8 +998,8 @@
     <!-- DROPDOWN COIN SELECTOR -->
     <div class="dropdown-container">
       <div class="dropdown-header-row">
-        <span class="dropdown-label" id="categoryTitleLabel"><span>🪙</span> Select Coin (Top 50)</span>
-        <span class="dropdown-count" id="categoryCountBadge">50 Coins</span>
+        <span class="dropdown-label" id="categoryTitleLabel"><span>🪙</span> Select Coin (Top 100)</span>
+        <span class="dropdown-count" id="categoryCountBadge">100 Coins</span>
       </div>
       <div class="custom-select-wrap">
         <select id="coinDropdown" class="coin-select">
@@ -1408,9 +1408,9 @@
     });
 
     // ==========================================
-    // TOP 50 CRYPTOCURRENCIES
+    // TOP 100 CRYPTOCURRENCIES
     // ==========================================
-    const TOP50_COINS = [
+    const TOP100_COINS = [
       { id: 'SOL', name: 'Solana', symbol: 'SOLUSDT', icon: '◎', price: 71.10, chg: -1.41, high: 72.89, low: 69.74, vol: 1925000, decimals: 2, acc1h: '92.1%', acc4h: '91.8%', acc1d: '95.2%', metaphor: 'super-fast racecar' },
       { id: 'BTC', name: 'Bitcoin', symbol: 'BTCUSDT', icon: '₿', price: 59115.40, chg: -1.65, high: 61000.00, low: 58463.10, vol: 20600, decimals: 2, acc1h: '94.6%', acc4h: '93.8%', acc1d: '96.4%', metaphor: 'King Castle of crypto' },
       { id: 'ETH', name: 'Ethereum', symbol: 'ETHUSDT', icon: 'Ξ', price: 1641.31, chg: -1.28, high: 1691.27, low: 1620.00, vol: 312000, decimals: 2, acc1h: '93.2%', acc4h: '92.5%', acc1d: '95.8%', metaphor: 'magical Lego playground' },
@@ -1460,7 +1460,57 @@
       { id: 'POPCAT', name: 'Popcat', symbol: 'POPCATUSDT', icon: '🐱', price: 0.3120, chg: 3.10, high: 0.3340, low: 0.2980, vol: 28000000, decimals: 4, acc1h: '88.6%', acc4h: '87.5%', acc1d: '90.0%', metaphor: 'funny wide-mouth clicking kitty' },
       { id: 'TIA', name: 'Celestia', symbol: 'TIAUSDT', icon: '🌌', price: 2.120, chg: -2.80, high: 2.240, low: 2.050, vol: 8900000, decimals: 3, acc1h: '90.8%', acc4h: '89.9%', acc1d: '92.6%', metaphor: 'starlit cosmic building blocks' },
       { id: 'JUP', name: 'Jupiter', symbol: 'JUPUSDT', icon: '🪐', price: 0.4210, chg: -1.35, high: 0.4380, low: 0.4120, vol: 29000000, decimals: 4, acc1h: '91.3%', acc4h: '90.5%', acc1d: '93.2%', metaphor: 'giant striped planet with orbiting rings' },
-      { id: 'PYTH', name: 'Pyth Network', symbol: 'PYTHUSDT', icon: '🔮', price: 0.1480, chg: -0.90, high: 0.1530, low: 0.1440, vol: 37000000, decimals: 4, acc1h: '91.7%', acc4h: '91.0%', acc1d: '93.8%', metaphor: 'crystal oracle seeing prices instantly' }
+      { id: 'PYTH', name: 'Pyth Network', symbol: 'PYTHUSDT', icon: '🔮', price: 0.1480, chg: -0.90, high: 0.1530, low: 0.1440, vol: 37000000, decimals: 4, acc1h: '91.7%', acc4h: '91.0%', acc1d: '93.8%', metaphor: 'crystal oracle seeing prices instantly' },
+      {"id":"ALGO","name":"Algorand","symbol":"ALGOUSDT","icon":"🌿","price":0.185,"chg":-0.85,"high":0.192,"low":0.181,"vol":32000000,"decimals":4,"acc1h":"91.8%","acc4h":"91.0%","acc1d":"93.7%","metaphor":"pure green eco tree"},
+      {"id":"KAVA","name":"Kava","symbol":"KAVAUSDT","icon":"☕","price":0.385,"chg":1.15,"high":0.398,"low":0.372,"vol":14000000,"decimals":4,"acc1h":"91.2%","acc4h":"90.5%","acc1d":"93.1%","metaphor":"warm energizing cup of coffee"},
+      {"id":"FTM","name":"Fantom","symbol":"FTMUSDT","icon":"👻","price":0.684,"chg":2.1,"high":0.71,"low":0.665,"vol":48000000,"decimals":4,"acc1h":"92.0%","acc4h":"91.3%","acc1d":"94.2%","metaphor":"supersonic ghost racer"},
+      {"id":"GRT","name":"The Graph","symbol":"GRTUSDT","icon":"🔍","price":0.142,"chg":-1.2,"high":0.147,"low":0.139,"vol":29000000,"decimals":4,"acc1h":"91.5%","acc4h":"90.8%","acc1d":"93.5%","metaphor":"giant magnifying glass search engine"},
+      {"id":"RUNE","name":"THORChain","symbol":"RUNEUSDT","icon":"⚡","price":3.42,"chg":0.85,"high":3.56,"low":3.34,"vol":7800000,"decimals":3,"acc1h":"92.3%","acc4h":"91.6%","acc1d":"94.5%","metaphor":"mighty thunder hammer cross-chain"},
+      {"id":"THETA","name":"Theta Network","symbol":"THETAUSDT","icon":"📺","price":1.18,"chg":-0.95,"high":1.22,"low":1.15,"vol":8500000,"decimals":3,"acc1h":"91.4%","acc4h":"90.7%","acc1d":"93.4%","metaphor":"future holographic TV screen"},
+      {"id":"EGLD","name":"MultiversX","symbol":"EGLDUSDT","icon":"🌐","price":19.85,"chg":-1.4,"high":20.6,"low":19.4,"vol":380000,"decimals":2,"acc1h":"91.9%","acc4h":"91.1%","acc1d":"93.8%","metaphor":"portal to multiple digital universes"},
+      {"id":"FLOW","name":"Flow","symbol":"FLOWUSDT","icon":"🌊","price":0.495,"chg":0.65,"high":0.512,"low":0.485,"vol":11200000,"decimals":4,"acc1h":"90.8%","acc4h":"89.9%","acc1d":"92.6%","metaphor":"smooth flowing digital river"},
+      {"id":"SAND","name":"The Sandbox","symbol":"SANDUSDT","icon":"🏖️","price":0.284,"chg":-1.1,"high":0.295,"low":0.278,"vol":19500000,"decimals":4,"acc1h":"91.1%","acc4h":"90.3%","acc1d":"93.0%","metaphor":"sunny sandbox full of creative castles"},
+      {"id":"MANA","name":"Decentraland","symbol":"MANAUSDT","icon":"🏙️","price":0.312,"chg":-1.3,"high":0.324,"low":0.305,"vol":16800000,"decimals":4,"acc1h":"91.2%","acc4h":"90.4%","acc1d":"93.2%","metaphor":"futuristic virtual metropolis"},
+      {"id":"AXS","name":"Axie Infinity","symbol":"AXSUSDT","icon":"🐉","price":4.85,"chg":1.45,"high":5.02,"low":4.71,"vol":2400000,"decimals":3,"acc1h":"91.6%","acc4h":"90.9%","acc1d":"93.8%","metaphor":"magical monster battle arena"},
+      {"id":"GALA","name":"Gala","symbol":"GALAUSDT","icon":"🎮","price":0.0182,"chg":0.8,"high":0.0189,"low":0.0178,"vol":245000000,"decimals":4,"acc1h":"90.5%","acc4h":"89.6%","acc1d":"92.3%","metaphor":"golden arcade gamepad"},
+      {"id":"DYDX","name":"dYdX","symbol":"DYDXUSDT","icon":"📈","price":0.985,"chg":-2.1,"high":1.03,"low":0.965,"vol":9500000,"decimals":4,"acc1h":"91.7%","acc4h":"91.0%","acc1d":"94.0%","metaphor":"high-speed trading cockpit"},
+      {"id":"CHZ","name":"Chiliz","symbol":"CHZUSDT","icon":"🌶️","price":0.0545,"chg":0.4,"high":0.056,"low":0.0535,"vol":88000000,"decimals":4,"acc1h":"91.0%","acc4h":"90.2%","acc1d":"92.9%","metaphor":"spicy fan stadium passport"},
+      {"id":"CRV","name":"Curve DAO","symbol":"CRVUSDT","icon":"📐","price":0.345,"chg":1.25,"high":0.36,"low":0.338,"vol":24000000,"decimals":4,"acc1h":"92.2%","acc4h":"91.5%","acc1d":"94.4%","metaphor":"slipless currency exchange router"},
+      {"id":"MKR","name":"Maker","symbol":"MKRUSDT","icon":"🏛️","price":1450.2,"chg":-0.75,"high":1485,"low":1430,"vol":8200,"decimals":2,"acc1h":"93.1%","acc4h":"92.4%","acc1d":"95.3%","metaphor":"central vault printing stable gold"},
+      {"id":"SNX","name":"Synthetix","symbol":"SNXUSDT","icon":"⚔️","price":1.42,"chg":-1.65,"high":1.48,"low":1.39,"vol":7200000,"decimals":3,"acc1h":"91.3%","acc4h":"90.6%","acc1d":"93.5%","metaphor":"synthetic alchemy forge"},
+      {"id":"LDO","name":"Lido DAO","symbol":"LDOUSDT","icon":"💧","price":1.15,"chg":-1.8,"high":1.19,"low":1.12,"vol":18500000,"decimals":3,"acc1h":"92.4%","acc4h":"91.7%","acc1d":"94.7%","metaphor":"liquid staking pool for Ethereum"},
+      {"id":"COMP","name":"Compound","symbol":"COMPUSDT","icon":"🏦","price":42.1,"chg":-1.2,"high":43.4,"low":41.3,"vol":142000,"decimals":2,"acc1h":"91.8%","acc4h":"91.1%","acc1d":"93.9%","metaphor":"automated digital money bank"},
+      {"id":"PENDLE","name":"Pendle","symbol":"PENDLEUSDT","icon":"⏳","price":4.12,"chg":2.3,"high":4.28,"low":3.98,"vol":8100000,"decimals":3,"acc1h":"92.5%","acc4h":"91.8%","acc1d":"94.9%","metaphor":"future yield time machine"},
+      {"id":"JTO","name":"Jito","symbol":"JTOUSDT","icon":"🥩","price":2.35,"chg":-0.9,"high":2.44,"low":2.29,"vol":9200000,"decimals":3,"acc1h":"91.6%","acc4h":"90.9%","acc1d":"93.8%","metaphor":"Solana turbo booster reward engine"},
+      {"id":"RAY","name":"Raydium","symbol":"RAYUSDT","icon":"☀️","price":2.85,"chg":3.1,"high":2.98,"low":2.72,"vol":14800000,"decimals":3,"acc1h":"92.1%","acc4h":"91.4%","acc1d":"94.6%","metaphor":"sunny ray swap market on Solana"},
+      {"id":"STRK","name":"Starknet","symbol":"STRKUSDT","icon":"🐺","price":0.385,"chg":-2.4,"high":0.402,"low":0.375,"vol":34000000,"decimals":4,"acc1h":"90.9%","acc4h":"90.0%","acc1d":"92.8%","metaphor":"zero-knowledge speed wolf"},
+      {"id":"ZK","name":"ZKsync","symbol":"ZKUSDT","icon":"🛡️","price":0.128,"chg":-1.85,"high":0.134,"low":0.125,"vol":58000000,"decimals":4,"acc1h":"90.7%","acc4h":"89.8%","acc1d":"92.5%","metaphor":"mathematical cryptographic shield"},
+      {"id":"BLUR","name":"Blur","symbol":"BLURUSDT","icon":"💨","price":0.198,"chg":1.1,"high":0.208,"low":0.192,"vol":24000000,"decimals":4,"acc1h":"90.4%","acc4h":"89.5%","acc1d":"92.1%","metaphor":"blazing-fast pro NFT terminal"},
+      {"id":"W","name":"Wormhole","symbol":"WUSDT","icon":"🌀","price":0.215,"chg":-1.5,"high":0.224,"low":0.209,"vol":39000000,"decimals":4,"acc1h":"91.2%","acc4h":"90.4%","acc1d":"93.2%","metaphor":"cosmic portal bridging every blockchain"},
+      {"id":"BOME","name":"Book of Meme","symbol":"BOMEUSDT","icon":"📖","price":0.00712,"chg":2.8,"high":0.00745,"low":0.00685,"vol":620000000,"decimals":5,"acc1h":"88.8%","acc4h":"87.7%","acc1d":"90.4%","metaphor":"comic book full of fun crypto memes"},
+      {"id":"MEW","name":"cat in a dogs world","symbol":"MEWUSDT","icon":"🐱","price":0.00645,"chg":-0.7,"high":0.00675,"low":0.0063,"vol":480000000,"decimals":5,"acc1h":"88.6%","acc4h":"87.5%","acc1d":"90.2%","metaphor":"brave white kitten standing tall"},
+      {"id":"KSM","name":"Kusama","symbol":"KSMUSDT","icon":"🦅","price":16.4,"chg":-1.8,"high":17.1,"low":16,"vol":240000,"decimals":2,"acc1h":"91.5%","acc4h":"90.7%","acc1d":"93.6%","metaphor":"wild canary testing experimental networks"},
+      {"id":"1INCH","name":"1inch Network","symbol":"1INCHUSDT","icon":"🦄","price":0.285,"chg":0.5,"high":0.294,"low":0.279,"vol":18000000,"decimals":4,"acc1h":"91.7%","acc4h":"91.0%","acc1d":"93.8%","metaphor":"smart route finder for cheapest swaps"},
+      {"id":"ENJ","name":"Enjin Coin","symbol":"ENJUSDT","icon":"⚔️","price":0.138,"chg":-0.9,"high":0.144,"low":0.135,"vol":22000000,"decimals":4,"acc1h":"91.0%","acc4h":"90.2%","acc1d":"92.9%","metaphor":"magic gaming sword vault"},
+      {"id":"ROSE","name":"Oasis Network","symbol":"ROSEUSDT","icon":"🌹","price":0.0645,"chg":-1.15,"high":0.067,"low":0.0632,"vol":42000000,"decimals":4,"acc1h":"91.4%","acc4h":"90.6%","acc1d":"93.4%","metaphor":"blooming privacy rose garden"},
+      {"id":"IOTA","name":"IOTA","symbol":"IOTAUSDT","icon":"🌐","price":0.165,"chg":1.3,"high":0.172,"low":0.161,"vol":28000000,"decimals":4,"acc1h":"91.6%","acc4h":"90.9%","acc1d":"93.7%","metaphor":"tangle web for smart machines"},
+      {"id":"NEO","name":"NEO","symbol":"NEOUSDT","icon":"🟢","price":9.85,"chg":-0.8,"high":10.2,"low":9.6,"vol":890000,"decimals":2,"acc1h":"92.0%","acc4h":"91.3%","acc1d":"94.2%","metaphor":"green matrix smart economy"},
+      {"id":"XTZ","name":"Tezos","symbol":"XTZUSDT","icon":"ꜩ","price":0.645,"chg":-1.4,"high":0.67,"low":0.635,"vol":12500000,"decimals":4,"acc1h":"91.7%","acc4h":"91.0%","acc1d":"93.9%","metaphor":"self-amending evolving spacecraft"},
+      {"id":"ZIL","name":"Zilliqa","symbol":"ZILUSDT","icon":"⚡","price":0.0152,"chg":0.2,"high":0.0158,"low":0.0149,"vol":160000000,"decimals":4,"acc1h":"91.1%","acc4h":"90.3%","acc1d":"93.0%","metaphor":"sharded high-speed lightning track"},
+      {"id":"BAT","name":"Basic Attention Token","symbol":"BATUSDT","icon":"🦁","price":0.178,"chg":-0.6,"high":0.184,"low":0.174,"vol":15000000,"decimals":4,"acc1h":"91.8%","acc4h":"91.1%","acc1d":"93.9%","metaphor":"brave lion rewarding smart web surfing"},
+      {"id":"CAKE","name":"PancakeSwap","symbol":"CAKEUSDT","icon":"🥞","price":1.85,"chg":0.9,"high":1.92,"low":1.81,"vol":9500000,"decimals":3,"acc1h":"91.9%","acc4h":"91.2%","acc1d":"94.1%","metaphor":"sweet stack of syrup pancakes"},
+      {"id":"GMX","name":"GMX","symbol":"GMXUSDT","icon":"🫐","price":23.4,"chg":-1.7,"high":24.5,"low":22.9,"vol":320000,"decimals":2,"acc1h":"92.2%","acc4h":"91.5%","acc1d":"94.5%","metaphor":"blue berry decentralised exchange pool"},
+      {"id":"ASTR","name":"Astar","symbol":"ASTRUSDT","icon":"⭐","price":0.052,"chg":1.05,"high":0.0545,"low":0.0508,"vol":35000000,"decimals":4,"acc1h":"91.3%","acc4h":"90.5%","acc1d":"93.3%","metaphor":"shining star connecting smart contracts"},
+      {"id":"CFX","name":"Conflux","symbol":"CFXUSDT","icon":"🐉","price":0.134,"chg":2.15,"high":0.141,"low":0.129,"vol":48000000,"decimals":4,"acc1h":"91.4%","acc4h":"90.6%","acc1d":"93.4%","metaphor":"tree-graph flying dragon"},
+      {"id":"ORDI","name":"ORDI","symbol":"ORDIUSDT","icon":"🟠","price":12.8,"chg":-2.5,"high":13.5,"low":12.4,"vol":3100000,"decimals":2,"acc1h":"91.1%","acc4h":"90.2%","acc1d":"93.1%","metaphor":"inscribed golden Bitcoin artifacts"},
+      {"id":"SATS","name":"1000SATS","symbol":"1000SATSUSDT","icon":"⚡","price":0.000185,"chg":-1.9,"high":0.000195,"low":0.00018,"vol":89000000000,"decimals":6,"acc1h":"89.2%","acc4h":"88.3%","acc1d":"91.0%","metaphor":"satoshis sparkling like stardust"},
+      {"id":"NOT","name":"Notcoin","symbol":"NOTUSDT","icon":"🪙","price":0.00582,"chg":1.8,"high":0.00615,"low":0.0056,"vol":1200000000,"decimals":5,"acc1h":"89.5%","acc4h":"88.6%","acc1d":"91.3%","metaphor":"tap-tap game golden token"},
+      {"id":"IO","name":"io.net","symbol":"IOUSDT","icon":"☁️","price":1.82,"chg":-1.35,"high":1.91,"low":1.78,"vol":14200000,"decimals":3,"acc1h":"91.0%","acc4h":"90.2%","acc1d":"92.9%","metaphor":"distributed GPU cloud supercomputer"},
+      {"id":"ATH","name":"Aethir","symbol":"ATHUSDT","icon":"🎮","price":0.0485,"chg":0.75,"high":0.051,"low":0.047,"vol":72000000,"decimals":4,"acc1h":"90.8%","acc4h":"89.9%","acc1d":"92.6%","metaphor":"cloud gaming GPU engine"},
+      {"id":"BEAM","name":"Beam","symbol":"BEAMXUSDT","icon":"✨","price":0.0162,"chg":-0.9,"high":0.0169,"low":0.0158,"vol":135000000,"decimals":4,"acc1h":"90.9%","acc4h":"90.1%","acc1d":"92.8%","metaphor":"gaming beam portal"},
+      {"id":"RON","name":"Ronin","symbol":"RONINUSDT","icon":"⚔️","price":1.48,"chg":1.1,"high":1.54,"low":1.44,"vol":9800000,"decimals":3,"acc1h":"91.8%","acc4h":"91.0%","acc1d":"93.9%","metaphor":"samurai warrior gaming chain"},
+      {"id":"DYM","name":"Dymension","symbol":"DYMUSDT","icon":"🪐","price":1.18,"chg":-2.1,"high":1.24,"low":1.14,"vol":11500000,"decimals":3,"acc1h":"90.7%","acc4h":"89.8%","acc1d":"92.5%","metaphor":"modular RollApp dimension portal"},
+      {"id":"ALT","name":"Altlayer","symbol":"ALTUSDT","icon":"🚀","price":0.0985,"chg":0.6,"high":0.103,"low":0.096,"vol":45000000,"decimals":4,"acc1h":"91.2%","acc4h":"90.4%","acc1d":"93.2%","metaphor":"restaked modular rollup rocket"}
     ];
 
     // TOP GAINERS
@@ -1507,15 +1557,15 @@
 
     // Master Category Map
     const CATEGORIES = {
-      top50: { title: 'Select Coin (Top 50)', count: '50 Coins', coins: TOP50_COINS },
+      top100: { title: 'Select Coin (Top 100)', count: '100 Coins', coins: TOP100_COINS },
       gainers: { title: 'Select Top Gainer', count: '10 Gainers', coins: GAINER_COINS },
       losers: { title: 'Select Oversold Dip', count: '10 Loosers', coins: LOSER_COINS },
       new: { title: 'Select New Listing', count: '10 New Coins', coins: NEW_COINS }
     };
 
     // Current State
-    let activeSlot = 'top50';
-    let currentCoin = TOP50_COINS[0]; // SOL
+    let activeSlot = 'top100';
+    let currentCoin = TOP100_COINS[0]; // SOL
     let activePeriod = '1h';
     let chartInstance = null;
     let ws = null;
@@ -1597,7 +1647,7 @@
       const cat = CATEGORIES[activeSlot];
       let found = cat.coins.find(c => c.id === coinId);
       if (!found) {
-        found = TOP50_COINS.find(c => c.id === coinId) || GAINER_COINS.find(c => c.id === coinId) || LOSER_COINS.find(c => c.id === coinId) || NEW_COINS.find(c => c.id === coinId);
+        found = TOP100_COINS.find(c => c.id === coinId) || GAINER_COINS.find(c => c.id === coinId) || LOSER_COINS.find(c => c.id === coinId) || NEW_COINS.find(c => c.id === coinId);
       }
       if (!found) return;
       currentCoin = found;
@@ -1836,7 +1886,7 @@
                 }
               });
             };
-            updateList(TOP50_COINS);
+            updateList(TOP100_COINS);
             updateList(GAINER_COINS);
             updateList(LOSER_COINS);
             updateList(NEW_COINS);
