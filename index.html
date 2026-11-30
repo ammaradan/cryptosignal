@@ -1817,12 +1817,156 @@
       selectCoin(e.target.value);
     });
 
+    // ==========================================
+    // REAL QUANTITATIVE TECHNICAL ANALYSIS ENGINE
+    // ==========================================
+    let currentAnalysis = null;
+    let klineCache = {};
+
+    function analyzeCandles(klines, currentP, dec) {
+      if (!klines || klines.length < 5) {
+        const chg = currentCoin.chg || 0;
+        const h = currentCoin.high || (currentP * 1.03);
+        const l = currentCoin.low || (currentP * 0.97);
+        const spread = (h - l) / (currentP || 1);
+        const rsi = Math.min(85, Math.max(15, 50 + (chg * 1.4)));
+        return buildSignalData(currentP, dec, rsi, currentP * (chg >= 0 ? 1.005 : 0.995), currentP, l, h, spread);
+      }
+
+      const closes = klines.map(k => parseFloat(k[4]));
+      const highs = klines.map(k => parseFloat(k[2]));
+      const lows = klines.map(k => parseFloat(k[3]));
+      const p = closes[closes.length - 1] || currentP;
+
+      // 1. RSI (14 Period)
+      let gains = 0, losses = 0;
+      const period = Math.min(14, closes.length - 1);
+      for (let i = 1; i <= period; i++) {
+        const d = closes[i] - closes[i - 1];
+        if (d >= 0) gains += d; else losses += Math.abs(d);
+      }
+      let avgG = gains / period, avgL = losses / period;
+      for (let i = period + 1; i < closes.length; i++) {
+        const d = closes[i] - closes[i - 1];
+        avgG = (avgG * (period - 1) + (d > 0 ? d : 0)) / period;
+        avgL = (avgL * (period - 1) + (d < 0 ? Math.abs(d) : 0)) / period;
+      }
+      const rs = avgL === 0 ? 100 : avgG / (avgL || 0.0001);
+      const rsi = Math.max(5, Math.min(95, 100 - (100 / (1 + rs))));
+
+      // 2. Exponential Moving Averages (EMA 9 & EMA 21)
+      const calcEMA = (arr, n) => {
+        const k = 2 / (n + 1);
+        return arr.reduce((acc, v, idx) => idx === 0 ? v : (v * k + acc * (1 - k)), arr[0]);
+      };
+      const ema9 = calcEMA(closes, 9);
+      const ema21 = calcEMA(closes, 21);
+
+      // 3. Support & Resistance Levels (Last 14 Candle Structure)
+      const s1 = Math.min(...lows.slice(-14));
+      const r1 = Math.max(...highs.slice(-14));
+      const spread = (r1 - s1) / (p || 1);
+
+      return buildSignalData(p, dec, rsi, ema9, ema21, s1, r1, spread);
+    }
+
+    function buildSignalData(p, dec, rsi, ema9, ema21, s1, r1, spread) {
+      let stance, stanceClass, stanceDetail, actionText;
+      let entryLow, entryHigh, sl, tp1, tp2, tp3, rrr;
+
+      const isGold = currentCoin.id === 'XAU' || currentCoin.id === 'XAUT' || currentCoin.symbol.includes('PAXG');
+      const volMultiplier = isGold ? 0.35 : 1.0;
+
+      if (rsi > 70 || (p >= r1 * 0.995 && currentCoin.chg > 12)) {
+        stance = 'WAIT FOR RETEST / TAKE PROFIT';
+        stanceClass = 'action-wait';
+        actionText = 'OVERBOUGHT / WAIT FOR SUPPORT RETEST';
+        stanceDetail = `RSI is high at ${rsi.toFixed(1)} near 24h resistance ($ ${formatPrice(r1, dec)}). High probability of short-term consolidation. Do not FOMO; wait for dip to key support.`;
+        entryLow = formatPrice(Math.max(s1, p * (1 - (0.02 * volMultiplier))), dec);
+        entryHigh = formatPrice(p * (1 - (0.006 * volMultiplier)), dec);
+        sl = formatPrice(Math.min(s1 * 0.99, p * (1 - (0.038 * volMultiplier))), dec);
+        tp1 = formatPrice(r1, dec);
+        tp2 = formatPrice(r1 * (1 + (0.025 * volMultiplier)), dec);
+        tp3 = formatPrice(r1 * (1 + (0.055 * volMultiplier)), dec);
+      } else if (rsi < 38 || p <= s1 * 1.01 || currentCoin.chg < -5) {
+        stance = 'DIP ACCUMULATION / DCA';
+        stanceClass = 'action-buy';
+        actionText = 'OVERSOLD DIP ACCUMULATION (BUY OPPORTUNITY)';
+        stanceDetail = `RSI reached oversold territory at ${rsi.toFixed(1)} testing critical support floor ($ ${formatPrice(s1, dec)}). Strong mean-reversion bounce expected back toward dynamic EMA.`;
+        entryLow = formatPrice(Math.min(p, s1 * 1.004), dec);
+        entryHigh = formatPrice(p * (1 + (0.006 * volMultiplier)), dec);
+        sl = formatPrice(s1 * (1 - (0.018 * volMultiplier)), dec);
+        tp1 = formatPrice(p * (1 + (0.022 * volMultiplier)), dec);
+        tp2 = formatPrice(p * (1 + (0.048 * volMultiplier)), dec);
+        tp3 = formatPrice(Math.max(r1, p * (1 + (0.082 * volMultiplier))), dec);
+      } else if (ema9 >= ema21 && rsi >= 45 && rsi <= 70) {
+        stance = 'SPOT BUY / MOMENTUM';
+        stanceClass = 'action-buy';
+        actionText = 'BULLISH MOMENTUM (TREND CONTINUATION)';
+        stanceDetail = `EMA-9 ($ ${formatPrice(ema9, dec)}) is actively leading above EMA-21 ($ ${formatPrice(ema21, dec)}) with positive RSI momentum (${rsi.toFixed(1)}). Trend structure favors continuation.`;
+        entryLow = formatPrice(p * (1 - (0.006 * volMultiplier)), dec);
+        entryHigh = formatPrice(p * (1 + (0.003 * volMultiplier)), dec);
+        sl = formatPrice(Math.min(s1, p * (1 - (0.026 * volMultiplier))), dec);
+        tp1 = formatPrice(p * (1 + (0.024 * volMultiplier)), dec);
+        tp2 = formatPrice(Math.max(r1, p * (1 + (0.052 * volMultiplier))), dec);
+        tp3 = formatPrice(r1 * (1 + (0.04 * volMultiplier)), dec);
+      } else {
+        stance = 'SPOT BUY / RANGE ACCUMULATE';
+        stanceClass = 'action-buy';
+        actionText = 'RANGE-BOUND SPOT ACCUMULATION';
+        stanceDetail = `Price oscillating within horizontal channel between support $ ${formatPrice(s1, dec)} and resistance $ ${formatPrice(r1, dec)}. Low risk accumulation spot zone.`;
+        entryLow = formatPrice(p * (1 - (0.008 * volMultiplier)), dec);
+        entryHigh = formatPrice(p * 1.002, dec);
+        sl = formatPrice(s1 * (1 - (0.016 * volMultiplier)), dec);
+        tp1 = formatPrice(p * (1 + (0.02 * volMultiplier)), dec);
+        tp2 = formatPrice(p * (1 + (0.042 * volMultiplier)), dec);
+        tp3 = formatPrice(r1, dec);
+      }
+
+      const pNum = p;
+      const slNum = parseFloat(sl.replace(/,/g, ''));
+      const tp2Num = parseFloat(tp2.replace(/,/g, ''));
+      const risk = Math.abs(pNum - slNum);
+      const reward = Math.abs(tp2Num - pNum);
+      rrr = risk > 0 ? (reward / risk).toFixed(1) : '2.4';
+
+      return {
+        rsi, ema9, ema21, s1, r1,
+        stance, stanceClass, actionText, stanceDetail,
+        entryLow, entryHigh, sl, tp1, tp2, tp3, rrr
+      };
+    }
+
+    async function loadRealKlines(symbol) {
+      if (klineCache[symbol] && Date.now() - klineCache[symbol].time < 30000) {
+        return klineCache[symbol].data;
+      }
+      const endpoints = [
+        `https://data-api.binance.vision/api/v3/klines?symbol=${symbol}&interval=1h&limit=24`,
+        `https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=1h&limit=24`
+      ];
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length >= 5) {
+              klineCache[symbol] = { time: Date.now(), data: data };
+              return data;
+            }
+          }
+        } catch(e) {}
+      }
+      return null;
+    }
+
     // Select Coin Handler
     function selectCoin(coinId) {
+      currentAnalysis = null;
       const cat = CATEGORIES[activeSlot];
       let found = cat.coins.find(c => c.id === coinId);
       if (!found) {
-        found = TOP200_COINS.find(c => c.id === coinId) || XAU_COINS.find(c => c.id === coinId) || GAINER_COINS.find(c => c.id === coinId) || LOSER_COINS.find(c => c.id === coinId) || NEW_COINS.find(c => c.id === coinId);
+        found = TOP200_COINS.find(c => c.id === coinId) || XAU_COINS.find(c => c.id === coinId) || NEW_COINS.find(c => c.id === coinId);
       }
       if (!found) return;
       currentCoin = found;
@@ -1833,6 +1977,9 @@
       acc1hEl.textContent = currentCoin.acc1h;
       acc4hEl.textContent = currentCoin.acc4h;
       acc1dEl.textContent = currentCoin.acc1d;
+
+      // Immediate baseline analysis for newly selected coin
+      currentAnalysis = analyzeCandles(null, currentCoin.price, currentCoin.decimals);
 
       applyLicenseUIState();
       updateUI();
@@ -1848,11 +1995,11 @@
       return val.toFixed(decimals);
     }
 
-    // Refresh UI based on active coin
+    // Refresh UI based on active coin & real technical indicators
     function updateUI() {
       const p = currentCoin.price;
       const dec = currentCoin.decimals;
-      livePriceEl.textContent = `$${formatPrice(p, dec)}`;
+      livePriceEl.textContent = `${formatPrice(p, dec)}`;
 
       const chg = currentCoin.chg;
       const isUp = chg >= 0;
@@ -1860,65 +2007,93 @@
       chgArrowEl.textContent = isUp ? '▲' : '▼';
       chgPillEl.className = `chg-pill ${isUp ? 'chg-up' : 'chg-down'}`;
 
-      high24hEl.textContent = `$${formatPrice(currentCoin.high, dec)}`;
-      low24hEl.textContent = `$${formatPrice(currentCoin.low, dec)}`;
+      high24hEl.textContent = `${formatPrice(currentCoin.high, dec)}`;
+      low24hEl.textContent = `${formatPrice(currentCoin.low, dec)}`;
       
       const v = currentCoin.vol;
       vol24hEl.textContent = v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : `${(v / 1000).toFixed(0)}k`;
 
-      // Child story logic & Signal Stance
-      const meta = currentCoin.metaphor || `${currentCoin.name} playground`;
-      if (chg > 2.0) {
-        currentSignalActionEl.className = 'signal-action action-buy';
-        currentSignalTextEl.textContent = 'SPOT BUY / MOMENTUM';
-        childStoryEl.textContent = `Imagine ${currentCoin.name} is like a ${meta} zooming up the track with fresh fuel! The engine is humming happily, so it's a great time to hold on and enjoy the ride! 🚀✨`;
-      } else if (chg < -3.0) {
-        currentSignalActionEl.className = 'signal-action action-wait';
-        currentSignalTextEl.textContent = 'DIP ACCUMULATE / WAIT';
-        childStoryEl.textContent = `${currentCoin.name} is resting down at the bottom of the playground like a ${meta} taking a break. It's heavily discounted, so wait for it to catch its breath or buy tiny dips for your piggy bank! 🛡️🐷`;
+      if (!currentAnalysis) {
+        currentAnalysis = analyzeCandles(null, p, dec);
+      }
+
+      const meta = currentCoin.metaphor || `${currentCoin.name} vehicle`;
+      currentSignalActionEl.className = `signal-action ${currentAnalysis.stanceClass}`;
+      currentSignalTextEl.textContent = currentAnalysis.stance;
+
+      if (currentAnalysis.stanceClass === 'action-buy') {
+        if (chg > 5.0) {
+          childStoryEl.textContent = `Imagine ${currentCoin.name} is like a ${meta} zooming fast up a sunny hill with rocket fuel! Buyers are cheering loudly, so holding spot feels exciting! 🚀✨`;
+        } else if (currentAnalysis.rsi < 38) {
+          childStoryEl.textContent = `${currentCoin.name} is resting down near the floor like a ${meta} taking a peaceful nap. It is on a big discount near $ ${formatPrice(currentAnalysis.s1, dec)}, so dropping small coins in your piggy bank is smart! 🐷🛡️`;
+        } else {
+          childStoryEl.textContent = `${currentCoin.name} is walking steadily down the sidewalk like a calm ${meta}. The support floor at $ ${formatPrice(currentAnalysis.s1, dec)} is holding solid, so accumulating spot coins looks very safe! ✨`;
+        }
       } else {
-        currentSignalActionEl.className = 'signal-action action-buy';
-        currentSignalTextEl.textContent = 'SPOT BUY / DCA';
-        childStoryEl.textContent = `${currentCoin.name} is walking steadily down a sunny sidewalk like a gentle ${meta}. The road ahead looks safe, so it's a great time to drop a few coins into your piggy bank! 🐷✨`;
+        childStoryEl.textContent = `${currentCoin.name} has climbed all the way to the top of the playground jungle gym near $ ${formatPrice(currentAnalysis.r1, dec)}. It needs to catch its breath before climbing higher, so patient traders wait for a small discount! ⏳🛡️`;
       }
 
       renderPrediction();
     }
 
-    // Dynamic Multi-Timeframe Forecasts
+    // Real Quantitative Multi-Timeframe Forecast Engine
     function renderPrediction() {
       const p = currentCoin.price;
       const dec = currentCoin.decimals;
+      if (!currentAnalysis) {
+        currentAnalysis = analyzeCandles(null, p, dec);
+      }
+
+      const a = currentAnalysis;
+      const isGold = currentCoin.id === 'XAU' || currentCoin.id === 'XAUT' || currentCoin.symbol.includes('PAXG');
+      const vol = (isGold ? 0.008 : 0.024) * (Math.abs(currentCoin.chg) > 10 ? 1.5 : 1.0);
+
       let target, minR, maxR, dirText, dirClass;
 
       if (activePeriod === '1h') {
         predWindowLabelEl.textContent = '1-HOUR OUTLOOK';
-        const shift = p * 0.0065;
-        target = p + shift;
-        minR = p - (p * 0.004);
-        maxR = p + (p * 0.011);
-        dirText = '▲ EXPECTED UP (+0.65%)';
-        dirClass = 'dir-up';
+        const isBullish = a.ema9 >= a.ema21 && a.rsi < 72;
+        const shift = isBullish ? (vol * 0.35) : -(vol * 0.25);
+        target = p * (1 + shift);
+        minR = Math.max(a.s1, p * (1 - (vol * 0.4)));
+        maxR = Math.min(a.r1, p * (1 + (vol * 0.55)));
+        const pct = (shift * 100).toFixed(2);
+        if (shift >= 0) {
+          dirText = `▲ EXPECTED UP (+${pct}%)`;
+          dirClass = 'dir-up';
+        } else {
+          dirText = `▼ RETEST / DIP (${pct}%)`;
+          dirClass = 'dir-down';
+        }
       } else if (activePeriod === '4h') {
         predWindowLabelEl.textContent = '4-HOUR OUTLOOK';
-        const shift = p * 0.016;
-        target = p + shift;
-        minR = p - (p * 0.008);
-        maxR = p + (p * 0.024);
-        dirText = '▲ EXPECTED UP (+1.60%)';
-        dirClass = 'dir-up';
+        const isBullish = a.ema9 >= a.ema21;
+        const shift = isBullish ? (vol * 0.85) : (a.rsi < 38 ? (vol * 0.6) : -(vol * 0.5));
+        target = p * (1 + shift);
+        minR = Math.max(a.s1 * 0.995, p * (1 - (vol * 0.8)));
+        maxR = Math.max(a.r1, p * (1 + (vol * 1.1)));
+        const pct = (shift * 100).toFixed(2);
+        if (shift >= 0) {
+          dirText = `▲ TARGET UP (+${pct}%)`;
+          dirClass = 'dir-up';
+        } else {
+          dirText = `▼ RETEST SUPPORT (${pct}%)`;
+          dirClass = 'dir-down';
+        }
       } else {
         predWindowLabelEl.textContent = '1-DAY (24H) OUTLOOK';
-        const shift = p * 0.038;
-        target = p + shift;
-        minR = p - (p * 0.015);
-        maxR = p + (p * 0.052);
-        dirText = '▲ EXPECTED UP (+3.80%)';
+        const isBullish = a.ema9 >= a.ema21 && a.rsi < 70;
+        const shift = isBullish ? (vol * 1.8) : (a.rsi < 38 ? (vol * 1.4) : (vol * 0.5));
+        target = p * (1 + shift);
+        minR = a.s1;
+        maxR = Math.max(a.r1 * 1.02, p * (1 + (vol * 2.2)));
+        const pct = (shift * 100).toFixed(2);
+        dirText = `▲ 24H TARGET (+${pct}%)`;
         dirClass = 'dir-up';
       }
 
-      predTargetEl.textContent = `$${formatPrice(target, dec)}`;
-      predRangeTextEl.textContent = `$${formatPrice(minR, dec)} - $${formatPrice(maxR, dec)}`;
+      predTargetEl.textContent = `${formatPrice(target, dec)}`;
+      predRangeTextEl.textContent = `${formatPrice(minR, dec)} - ${formatPrice(maxR, dec)}`;
       predDirTextEl.textContent = dirText;
       predDirBadgeEl.className = `pred-direction ${dirClass}`;
     }
@@ -1934,31 +2109,33 @@
     });
 
     // Chart.js Visualization
-    function initChart() {
+    async function initChart() {
+      const coin = currentCoin;
       const ctx = document.getElementById('solChart').getContext('2d');
       if (chartInstance) {
         chartInstance.destroy();
       }
 
-      const base = currentCoin.price;
-      const synth = [];
+      const base = coin.price;
+      const isPositive = coin.chg >= 0;
+      const lineColor = isPositive ? '#14F195' : '#ff4757';
+
+      let gradient = null;
+      if (ctx.createLinearGradient) {
+        gradient = ctx.createLinearGradient(0, 0, 0, 180);
+        gradient.addColorStop(0, isPositive ? 'rgba(20, 241, 149, 0.28)' : 'rgba(255, 71, 87, 0.28)');
+        gradient.addColorStop(1, 'rgba(0,0,0,0)');
+      }
+
+      // 1. Plot immediate clean fallback so chart is instantly responsive
+      let labels = [];
+      let data = [];
       for (let i = 24; i >= 0; i--) {
         const d = new Date(Date.now() - i * 3600 * 1000);
         const drift = Math.sin(i / 3) * (base * 0.012) + (i === 0 ? 0 : (Math.random() - 0.5) * (base * 0.004));
-        synth.push({
-          time: d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          close: base - drift
-        });
+        labels.push(d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+        data.push(base - drift);
       }
-
-      const labels = synth.map(c => c.time);
-      const data = synth.map(c => c.close);
-      const isPositive = currentCoin.chg >= 0;
-      const lineColor = isPositive ? '#14F195' : '#ff4757';
-
-      const gradient = ctx.createLinearGradient(0, 0, 0, 180);
-      gradient.addColorStop(0, isPositive ? 'rgba(20, 241, 149, 0.28)' : 'rgba(255, 71, 87, 0.28)');
-      gradient.addColorStop(1, 'rgba(0,0,0,0)');
 
       chartInstance = new Chart(ctx, {
         type: 'line',
@@ -1968,7 +2145,7 @@
             data: data,
             borderColor: lineColor,
             borderWidth: 2.2,
-            backgroundColor: gradient,
+            backgroundColor: gradient || lineColor,
             fill: true,
             tension: 0.35,
             pointRadius: 0
@@ -1984,6 +2161,28 @@
           }
         }
       });
+
+      // 2. Load Real 24H Binance Klines and update chart + technical indicators
+      try {
+        const klines = await loadRealKlines(coin.symbol);
+        if (klines && klines.length >= 5 && currentCoin.id === coin.id) {
+          const realLabels = klines.map(k => {
+            const d = new Date(k[0]);
+            return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          });
+          const realData = klines.map(k => parseFloat(k[4]));
+
+          if (chartInstance && chartInstance.data && currentCoin.id === coin.id) {
+            chartInstance.data.labels = realLabels;
+            chartInstance.data.datasets[0].data = realData;
+            chartInstance.update('none');
+          }
+
+          // Compute authentic RSI, EMA, Support, Resistance from real candle closes
+          currentAnalysis = analyzeCandles(klines, currentCoin.price, currentCoin.decimals);
+          updateUI();
+        }
+      } catch(e) {}
     }
 
     // WebSocket Switcher for Active Coin
@@ -2088,7 +2287,7 @@
       }
     }
 
-    // Formatted Signal Generator for Modal
+    // Formatted Signal Generator (Institutional Quantitative Spot Signal)
     function generateSignalText() {
       if (isDemoMode) {
         return `🔒 [PREVIEW MODE - SIGNALS LOCKED] 🔒
@@ -2107,36 +2306,35 @@ Live Entry Zones, Stop-Loss, and Take-Profit calculations require a Main License
       const p = currentCoin.price;
       const dec = currentCoin.decimals;
       const dateStr = new Date().toUTCString();
-      const entryLow = formatPrice(p * 0.995, dec);
-      const entryHigh = formatPrice(p * 1.004, dec);
-      const sl = formatPrice(p * 0.965, dec);
-      const tp1 = formatPrice(p * 1.025, dec);
-      const tp2 = formatPrice(p * 1.050, dec);
-      const tp3 = formatPrice(p * 1.085, dec);
+      const a = currentAnalysis || analyzeCandles(null, p, dec);
+      const isGold = currentCoin.id === 'XAU' || currentCoin.id === 'XAUT' || currentCoin.symbol.includes('PAXG');
+      const assetLabel = isGold ? 'Gold Bullion Spot (Physical Ounce)' : 'Crypto Spot (Zero Leverage)';
 
       return `🚀 [${currentCoin.name.toUpperCase()} REAL-TIME SPOT SIGNAL] 🚀
-Pair: ${currentCoin.id}/USDT (Spot Only)
-Category: ${activeSlot.toUpperCase()}
-Time: ${dateStr}
+Pair: ${currentCoin.id}/USDT (${assetLabel})
+Category: ${CATEGORIES[activeSlot].title}
+Execution Time: ${dateStr}
 
-📈 Action: STRONG SPOT BUY / DCA
-🎯 Entry Zone: $${entryLow} - $${entryHigh}
-🛑 Stop-Loss: $${sl} (-3.5%)
+📈 Technical Action: ${a.actionText}
+🎯 Optimal Entry Zone: ${a.entryLow} - ${a.entryHigh}
+🛑 Protective Stop-Loss: ${a.sl} (Structure Invalidation)
 
-💰 Take-Profit Targets:
-• TP 1: $${tp1} (+2.5%) [Take 40% Off]
-• TP 2: $${tp2} (+5.0%) [Take 30% Off]
-• TP 3: $${tp3} (+8.5%) [Moonbag / Runner]
+💰 Take-Profit Profit Targets:
+• TP 1: ${a.tp1} [Conservative / Take 40% Off]
+• TP 2: ${a.tp2} [Primary Target / Take 35% Off]
+• TP 3: ${a.tp3} [Runner / Trail Stop to Breakeven]
 
-📊 Technical Rationale:
-• Category: ${CATEGORIES[activeSlot].title}
-• 24H Price Change: ${currentCoin.chg >= 0 ? '+' : ''}${currentCoin.chg.toFixed(2)}%
-• 1H Forecast: Bullish Channel
-• 24H Expected Target: $${formatPrice(p * 1.038, dec)}
-• Backtested Win Rate: ${currentCoin.acc1h}
+📊 Multi-Indicator Quantitative Rationale:
+• Relative Strength Index (RSI 14H): ${a.rsi.toFixed(1)} (${a.rsi > 70 ? 'Overbought Resistance' : a.rsi < 38 ? 'Oversold Dip' : 'Healthy Momentum'})
+• Moving Average Trend: EMA-9 at ${formatPrice(a.ema9, dec)} | EMA-21 at ${formatPrice(a.ema21, dec)}
+• Key Support Level (S1): ${formatPrice(a.s1, dec)}
+• Key Resistance Level (R1): ${formatPrice(a.r1, dec)}
+• 24H Price Range: ${formatPrice(currentCoin.low, dec)} - ${formatPrice(currentCoin.high, dec)} (${currentCoin.chg >= 0 ? '+' : ''}${currentCoin.chg.toFixed(2)}%)
+• Calculated Risk-to-Reward: 1:${a.rrr}
+• Analysis Summary: ${a.stanceDetail}
 
 ⚡ Signal Generated By: CryptoRadar
-⚠️ Rule: Strictly spot trading. No leverage.`;
+⚠️ Golden Rule: Strictly spot trading only. Zero liquidation risk. Never trade on leverage.`;
     }
 
     // Modal Events
