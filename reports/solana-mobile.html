@@ -1614,7 +1614,7 @@
     </footer>
   </div>
 
-  <!-- SIGNAL POPUP MODAL -->
+    <!-- SIGNAL POPUP MODAL -->
   <div class="modal-overlay" id="signalModal">
     <div class="modal-card">
       <button class="modal-close" id="closeModalBtn">&times;</button>
@@ -1634,6 +1634,7 @@
         <button class="close-sub-btn" id="closeSubBtn">Done</button>
       </div>
     </div>
+  </div>
 
   <!-- LEGAL INFORMATION MODAL (PRIVACY / DISCLAIMER / TERMS) -->
   <div class="modal-overlay legal-top" id="legalModal">
@@ -1653,6 +1654,7 @@
         <button class="close-sub-btn" id="closeLegalSubBtn" style="width: 100%;">Close</button>
       </div>
     </div>
+  </div>
 
   <!-- VIP PRICING & USDT PAYMENT MODAL -->
   <div class="modal-overlay legal-top" id="pricingModal">
@@ -1670,6 +1672,62 @@
           <div class="tier-price">50 USDT</div>
           <div class="tier-note">Full Signal Access</div>
         </div>
+        <div class="pricing-tier featured">
+          <div class="tier-badge">POPULAR</div>
+          <div class="tier-duration">3 Months</div>
+          <div class="tier-price">100 USDT</div>
+          <div class="tier-note">Save 33%</div>
+        </div>
+        <div class="pricing-tier">
+          <div class="tier-duration">6 Months</div>
+          <div class="tier-price">150 USDT</div>
+          <div class="tier-note">Save 50%</div>
+        </div>
+        <div class="pricing-tier featured">
+          <div class="tier-badge">BEST VALUE</div>
+          <div class="tier-duration">1 Year</div>
+          <div class="tier-price">300 USDT</div>
+          <div class="tier-note">Save 50%</div>
+        </div>
+        <div class="pricing-tier lifetime">
+          <div class="tier-badge-gold">👑 VIP ACCESS</div>
+          <div class="tier-duration">Lifetime Access</div>
+          <div class="tier-price">500 USDT</div>
+          <div class="tier-note">Permanent VIP License &bull; One-Time Payment</div>
+        </div>
+      </div>
+
+      <!-- PAYMENT DETAILS & QR -->
+      <div class="crypto-pay-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div class="crypto-net-badge">🪙 USDT (BEP20 ONLY)</div>
+          <div style="font-size:11px; color:#94a3b8; font-weight:700;">BNB Smart Chain</div>
+        </div>
+
+        <div class="qr-img-box">
+          <img src="assets/usdt-bep20-qr.jpg" class="qr-code-img" alt="USDT BEP20 Binance Deposit QR" />
+        </div>
+
+        <div style="font-size:10.5px; color:var(--muted); font-weight:700; text-transform:uppercase; margin-top:8px;">Deposit Address:</div>
+        <div class="crypto-addr-txt" id="modalUsdtAddr">0x196d038cb46c64750351390a60577e376545f1e5</div>
+        <button class="btn-copy-addr" id="modalCopyAddrBtn">
+          <span>📋</span>
+          <span id="modalCopyAddrLbl">Copy USDT BEP20 Address</span>
+        </button>
+
+        <div class="pay-instructions">
+          <strong>How To Activate:</strong><br>
+          1. Send payment on <strong>USDT BEP20 (BNB Smart Chain)</strong> network only.<br>
+          2. Take a screenshot of the completed payment.<br>
+          3. Email payment screenshot with your <strong>Device ID</strong> to <a href="mailto:mrkamyana@gmail.com" style="color:var(--green); font-weight:800; text-decoration:underline;">mrkamyana@gmail.com</a>.<br>
+          ⚡ You will receive your VIP license key immediately after payment verification!
+        </div>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 14px;">
+        <button class="close-sub-btn" id="closePricingSubBtn" style="width: 100%;">Close</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -3070,69 +3128,5 @@ Execution Time: ${dateStr}
       }
     });
   </script>
-
-  
-  </div>
-  
-
-  
-        <div class="pricing-tier featured">
-          <div class="tier-badge">POPULAR</div>
-          <div class="tier-duration">3 Months</div>
-          <div class="tier-price">100 USDT</div>
-          <div class="tier-note">Save 33%</div>
-        </div>
-        <div class="pricing-tier">
-          <div class="tier-duration">6 Months</div>
-          <div class="tier-price">150 USDT</div>
-          <div class="tier-note">Save 50%</div>
-        </div>
-        <div class="pricing-tier featured">
-          <div class="tier-badge">BEST VALUE</div>
-          <div class="tier-duration">1 Year</div>
-          <div class="tier-price">300 USDT</div>
-          <div class="tier-note">Save 50%</div>
-        </div>
-        <div class="pricing-tier lifetime">
-          <div class="tier-badge-gold">👑 VIP ACCESS</div>
-          <div class="tier-duration">Lifetime Access</div>
-          <div class="tier-price">500 USDT</div>
-          <div class="tier-note">Permanent VIP License &bull; One-Time Payment</div>
-        </div>
-      </div>
-
-      <!-- PAYMENT DETAILS & QR -->
-      <div class="crypto-pay-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <div class="crypto-net-badge">🪙 USDT (BEP20 ONLY)</div>
-          <div style="font-size:11px; color:#94a3b8; font-weight:700;">BNB Smart Chain</div>
-        </div>
-
-        <div class="qr-img-box">
-          <img src="assets/usdt-bep20-qr.jpg" class="qr-code-img" alt="USDT BEP20 Binance Deposit QR" />
-        </div>
-
-        <div style="font-size:10.5px; color:var(--muted); font-weight:700; text-transform:uppercase; margin-top:8px;">Deposit Address:</div>
-        <div class="crypto-addr-txt" id="modalUsdtAddr">0x196d038cb46c64750351390a60577e376545f1e5</div>
-        <button class="btn-copy-addr" id="modalCopyAddrBtn">
-          <span>📋</span>
-          <span id="modalCopyAddrLbl">Copy USDT BEP20 Address</span>
-        </button>
-
-        <div class="pay-instructions">
-          <strong>How To Activate:</strong><br>
-          1. Send payment on <strong>USDT BEP20 (BNB Smart Chain)</strong> network only.<br>
-          2. Take a screenshot of the completed payment.<br>
-          3. Email payment screenshot with your <strong>Device ID</strong> to <a href="mailto:mrkamyana@gmail.com" style="color:var(--green); font-weight:800; text-decoration:underline;">mrkamyana@gmail.com</a>.<br>
-          ⚡ You will receive your VIP license key immediately after payment verification!
-        </div>
-      </div>
-
-      <div class="modal-actions" style="margin-top: 14px;">
-        <button class="close-sub-btn" id="closePricingSubBtn" style="width: 100%;">Close</button>
-      </div>
-    </div>
-  </div>
-  
 </body>
 </html>
