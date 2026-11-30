@@ -628,6 +628,247 @@
 
     /* FOOTER CREDITS */
     
+    
+    /* VIP PRICING & PAYMENT STYLES */
+    .lock-card {
+      max-height: 94vh;
+      overflow-y: auto;
+    }
+    .top-pricing-bar {
+      background: linear-gradient(135deg, rgba(153, 69, 255, 0.16), rgba(20, 241, 149, 0.12));
+      border: 1px solid rgba(20, 241, 149, 0.3);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .top-pricing-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .top-pricing-icon {
+      font-size: 20px;
+      background: rgba(20, 241, 149, 0.15);
+      border-radius: 10px;
+      padding: 6px;
+      display: grid;
+      place-items: center;
+    }
+    .top-pricing-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.2px;
+    }
+    .top-pricing-sub {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .btn-view-pricing {
+      background: linear-gradient(135deg, var(--green), #059669);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      color: #07090e;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(20, 241, 149, 0.25);
+    }
+    .btn-view-pricing:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(20, 241, 149, 0.4);
+    }
+    .pay-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      text-align: left;
+    }
+    .pay-section-header {
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .pay-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(153, 69, 255, 0.18);
+      border: 1px solid rgba(153, 69, 255, 0.45);
+      color: #d8b4fe;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .pay-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pricing-tier {
+      background: #121724;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px;
+      position: relative;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .pricing-tier.featured {
+      border-color: rgba(20, 241, 149, 0.45);
+      background: rgba(20, 241, 149, 0.06);
+    }
+    .pricing-tier.lifetime {
+      grid-column: span 2;
+      border-color: rgba(255, 215, 0, 0.5);
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(153, 69, 255, 0.12));
+    }
+    .tier-badge {
+      position: absolute;
+      top: -8px;
+      right: 8px;
+      background: var(--green);
+      color: #07090e;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+    }
+    .tier-badge-gold {
+      position: absolute;
+      top: -8px;
+      right: 8px;
+      background: #ffd700;
+      color: #07090e;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+    }
+    .tier-duration {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .tier-price {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fff;
+      margin: 3px 0;
+      letter-spacing: -0.3px;
+    }
+    .pricing-tier.featured .tier-price {
+      color: var(--green);
+    }
+    .pricing-tier.lifetime .tier-price {
+      color: #ffd700;
+    }
+    .tier-note {
+      font-size: 10px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .crypto-pay-box {
+      background: #090c13;
+      border: 1px solid rgba(20, 241, 149, 0.28);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+      text-align: left;
+    }
+    .crypto-net-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 165, 2, 0.18);
+      border: 1px solid rgba(255, 165, 2, 0.45);
+      color: #ffbe76;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .qr-img-box {
+      text-align: center;
+      margin: 12px 0 10px 0;
+    }
+    .qr-code-img {
+      width: 175px;
+      height: auto;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      background: #fff;
+      padding: 6px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      display: inline-block;
+    }
+    .crypto-addr-txt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #fff;
+      word-break: break-all;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      margin: 6px 0 10px 0;
+      user-select: all;
+    }
+    .btn-copy-addr {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(20,241,149,0.18), rgba(153,69,255,0.18));
+      border: 1px solid rgba(20, 241, 149, 0.45);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-copy-addr:hover {
+      background: var(--green);
+      color: #07090e;
+    }
+    .btn-copy-addr.copied {
+      background: #38bdf8;
+      color: #07090e;
+    }
+    .pay-instructions {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+      margin-top: 12px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  
     /* FOOTER CONTACT & LEGAL LINKS */
     .footer-contact {
       display: inline-flex;
@@ -1042,6 +1283,73 @@
         💡 <strong>Try 30-Minute Free Demo:</strong> Enter code <strong style="color:#fff; font-family:'JetBrains Mono';">DEMO30</strong> to preview live charts and prices without device lock!
       </div>
 
+      
+      <!-- VIP SUBSCRIPTION PLANS & USDT PAYMENT -->
+      <div class="pay-section">
+        <div class="pay-section-header">
+          <div class="pay-badge">💎 VIP SUBSCRIPTION PLANS</div>
+          <div class="pay-sub">Select your plan & pay via USDT (BEP20) for instant VIP license</div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-tier">
+            <div class="tier-duration">1 Month</div>
+            <div class="tier-price">50 USDT</div>
+            <div class="tier-note">Full Signal Access</div>
+          </div>
+          <div class="pricing-tier featured">
+            <div class="tier-badge">POPULAR</div>
+            <div class="tier-duration">3 Months</div>
+            <div class="tier-price">100 USDT</div>
+            <div class="tier-note">Save 33%</div>
+          </div>
+          <div class="pricing-tier">
+            <div class="tier-duration">6 Months</div>
+            <div class="tier-price">150 USDT</div>
+            <div class="tier-note">Save 50%</div>
+          </div>
+          <div class="pricing-tier featured">
+            <div class="tier-badge">BEST VALUE</div>
+            <div class="tier-duration">1 Year</div>
+            <div class="tier-price">300 USDT</div>
+            <div class="tier-note">Save 50%</div>
+          </div>
+          <div class="pricing-tier lifetime">
+            <div class="tier-badge-gold">👑 VIP ACCESS</div>
+            <div class="tier-duration">Lifetime Access</div>
+            <div class="tier-price">500 USDT</div>
+            <div class="tier-note">Permanent VIP License &bull; One-Time Payment</div>
+          </div>
+        </div>
+
+        <!-- PAYMENT DETAILS & QR -->
+        <div class="crypto-pay-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <div class="crypto-net-badge">🪙 USDT (BEP20 ONLY)</div>
+            <div style="font-size:11px; color:#94a3b8; font-weight:700;">BNB Smart Chain</div>
+          </div>
+
+          <div class="qr-img-box">
+            <img src="assets/usdt-bep20-qr.jpg" class="qr-code-img" alt="USDT BEP20 Binance Deposit QR" />
+          </div>
+
+          <div style="font-size:10.5px; color:var(--muted); font-weight:700; text-transform:uppercase; margin-top:8px;">Deposit Address:</div>
+          <div class="crypto-addr-txt" id="gateUsdtAddr">0x196d038cb46c64750351390a60577e376545f1e5</div>
+          <button class="btn-copy-addr" id="gateCopyAddrBtn">
+            <span>📋</span>
+            <span id="gateCopyAddrLbl">Copy USDT BEP20 Address</span>
+          </button>
+
+          <div class="pay-instructions">
+            <strong>How To Activate:</strong><br>
+            1. Make payment on <strong>USDT BEP20 (BNB Smart Chain)</strong> network only.<br>
+            2. Take a screenshot of the completed payment.<br>
+            3. Email payment screenshot with your <strong>Device ID</strong> to <a href="mailto:mrkamyana@gmail.com" style="color:var(--green); font-weight:800; text-decoration:underline;">mrkamyana@gmail.com</a>.<br>
+            ⚡ You will receive your VIP license key immediately after payment verification!
+          </div>
+        </div>
+      </div>
+  
       <div class="contact-hint">
         For full signal generation access, send your <strong>Device ID</strong> to <strong>Ammar Kamyana</strong> to receive your permanent license key.
       </div>
@@ -1050,6 +1358,19 @@
 
   <!-- MAIN CRYPTORADAR DASHBOARD CONTENT -->
   <div id="mainDashboard" style="display: none;">
+
+    <!-- TOP VIP PRICING STRIP -->
+    <div class="top-pricing-bar" id="topPricingBar">
+      <div class="top-pricing-left">
+        <div class="top-pricing-icon">💎</div>
+        <div>
+          <div class="top-pricing-title">VIP Access & Subscriptions</div>
+          <div class="top-pricing-sub">Plans from 50 USDT &bull; 1M, 3M, 6M, 1Y, Lifetime</div>
+        </div>
+      </div>
+      <button class="btn-view-pricing" id="openPricingModalBtn">View Plans & QR ➔</button>
+    </div>
+  
     
     <!-- 30-MIN DEMO COUNTDOWN BANNER -->
     <div class="demo-banner" id="demoBanner">
@@ -2633,6 +2954,82 @@ Execution Time: ${dateStr}
       });
     }
   
+    
+    // ==========================================
+    // VIP PRICING & PAYMENT INTERACTIONS
+    // ==========================================
+    const USDT_BEP20_ADDRESS = "0x196d038cb46c64750351390a60577e376545f1e5";
+    const pricingModal = document.getElementById('pricingModal');
+    const openPricingModalBtn = document.getElementById('openPricingModalBtn');
+    const closePricingModalBtn = document.getElementById('closePricingModalBtn');
+    const closePricingSubBtn = document.getElementById('closePricingSubBtn');
+
+    if (openPricingModalBtn && pricingModal) {
+      openPricingModalBtn.addEventListener('click', () => {
+        pricingModal.style.display = 'grid';
+      });
+    }
+    if (closePricingModalBtn && pricingModal) {
+      closePricingModalBtn.addEventListener('click', () => {
+        pricingModal.style.display = 'none';
+      });
+    }
+    if (closePricingSubBtn && pricingModal) {
+      closePricingSubBtn.addEventListener('click', () => {
+        pricingModal.style.display = 'none';
+      });
+    }
+    if (pricingModal) {
+      pricingModal.addEventListener('click', (e) => {
+        if (e.target === pricingModal) pricingModal.style.display = 'none';
+      });
+    }
+
+    async function copyAddressToClipboard(btnEl, lblEl) {
+      let ok = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(USDT_BEP20_ADDRESS);
+          ok = true;
+        } catch(e) {}
+      }
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = USDT_BEP20_ADDRESS;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          ok = true;
+        } catch(e) {}
+        document.body.removeChild(ta);
+      }
+      if (ok && lblEl && btnEl) {
+        const origText = lblEl.textContent;
+        lblEl.textContent = 'ADDRESS COPIED! ✅';
+        btnEl.classList.add('copied');
+        setTimeout(() => {
+          lblEl.textContent = origText;
+          btnEl.classList.remove('copied');
+        }, 2200);
+      }
+    }
+
+    const gateCopyAddrBtn = document.getElementById('gateCopyAddrBtn');
+    const gateCopyAddrLbl = document.getElementById('gateCopyAddrLbl');
+    if (gateCopyAddrBtn) {
+      gateCopyAddrBtn.addEventListener('click', () => copyAddressToClipboard(gateCopyAddrBtn, gateCopyAddrLbl));
+    }
+
+    const modalCopyAddrBtn = document.getElementById('modalCopyAddrBtn');
+    const modalCopyAddrLbl = document.getElementById('modalCopyAddrLbl');
+    if (modalCopyAddrBtn) {
+      modalCopyAddrBtn.addEventListener('click', () => copyAddressToClipboard(modalCopyAddrBtn, modalCopyAddrLbl));
+    }
+  
     window.addEventListener('DOMContentLoaded', () => {
       if (checkLicense()) {
         initDashboard();
@@ -2656,6 +3053,81 @@ Execution Time: ${dateStr}
 
       <div class="modal-actions" style="margin-top: 14px;">
         <button class="close-sub-btn" id="closeLegalSubBtn" style="width: 100%;">Close</button>
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- VIP PRICING & USDT PAYMENT MODAL -->
+  <div class="modal-overlay" id="pricingModal">
+    <div class="modal-card" style="max-height: 90vh; overflow-y: auto;">
+      <button class="modal-close" id="closePricingModalBtn">&times;</button>
+      <div class="modal-header-tag">VIP Subscription Plans</div>
+      <div class="modal-title">
+        <span>💎</span>
+        <span>Upgrade to VIP Access</span>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-tier">
+          <div class="tier-duration">1 Month</div>
+          <div class="tier-price">50 USDT</div>
+          <div class="tier-note">Full Signal Access</div>
+        </div>
+        <div class="pricing-tier featured">
+          <div class="tier-badge">POPULAR</div>
+          <div class="tier-duration">3 Months</div>
+          <div class="tier-price">100 USDT</div>
+          <div class="tier-note">Save 33%</div>
+        </div>
+        <div class="pricing-tier">
+          <div class="tier-duration">6 Months</div>
+          <div class="tier-price">150 USDT</div>
+          <div class="tier-note">Save 50%</div>
+        </div>
+        <div class="pricing-tier featured">
+          <div class="tier-badge">BEST VALUE</div>
+          <div class="tier-duration">1 Year</div>
+          <div class="tier-price">300 USDT</div>
+          <div class="tier-note">Save 50%</div>
+        </div>
+        <div class="pricing-tier lifetime">
+          <div class="tier-badge-gold">👑 VIP ACCESS</div>
+          <div class="tier-duration">Lifetime Access</div>
+          <div class="tier-price">500 USDT</div>
+          <div class="tier-note">Permanent VIP License &bull; One-Time Payment</div>
+        </div>
+      </div>
+
+      <!-- PAYMENT DETAILS & QR -->
+      <div class="crypto-pay-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <div class="crypto-net-badge">🪙 USDT (BEP20 ONLY)</div>
+          <div style="font-size:11px; color:#94a3b8; font-weight:700;">BNB Smart Chain</div>
+        </div>
+
+        <div class="qr-img-box">
+          <img src="assets/usdt-bep20-qr.jpg" class="qr-code-img" alt="USDT BEP20 Binance Deposit QR" />
+        </div>
+
+        <div style="font-size:10.5px; color:var(--muted); font-weight:700; text-transform:uppercase; margin-top:8px;">Deposit Address:</div>
+        <div class="crypto-addr-txt" id="modalUsdtAddr">0x196d038cb46c64750351390a60577e376545f1e5</div>
+        <button class="btn-copy-addr" id="modalCopyAddrBtn">
+          <span>📋</span>
+          <span id="modalCopyAddrLbl">Copy USDT BEP20 Address</span>
+        </button>
+
+        <div class="pay-instructions">
+          <strong>How To Activate:</strong><br>
+          1. Send payment on <strong>USDT BEP20 (BNB Smart Chain)</strong> network only.<br>
+          2. Take a screenshot of the completed payment.<br>
+          3. Email payment screenshot with your <strong>Device ID</strong> to <a href="mailto:mrkamyana@gmail.com" style="color:var(--green); font-weight:800; text-decoration:underline;">mrkamyana@gmail.com</a>.<br>
+          ⚡ You will receive your VIP license key immediately after payment verification!
+        </div>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 14px;">
+        <button class="close-sub-btn" id="closePricingSubBtn" style="width: 100%;">Close</button>
       </div>
     </div>
   </div>
