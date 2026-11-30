@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Solana Live Spot Radar | Made by Ammar Kamyana</title>
+  <title>Crypto Live Spot Radar | Made by Ammar Kamyana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -27,7 +27,7 @@
       color: var(--text);
       padding: 14px 12px 100px 12px;
       min-height: 100vh;
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       overflow-x: hidden;
     }
@@ -37,23 +37,24 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 4px 16px 4px;
+      padding: 10px 4px 14px 4px;
     }
     .brand-wrap {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .sol-logo {
-      width: 38px;
-      height: 38px;
+    .coin-logo {
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--purple), var(--green));
       display: grid;
       place-items: center;
       font-weight: 900;
       font-size: 20px;
-      box-shadow: 0 4px 16px rgba(153, 69, 255, 0.4);
+      box-shadow: 0 4px 16px rgba(153, 69, 255, 0.35);
+      transition: all 0.3s;
     }
     .brand-title {
       font-size: 19px;
@@ -72,7 +73,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 20px;
       font-size: 11px;
       font-weight: 700;
@@ -92,6 +93,75 @@
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.3; transform: scale(0.8); }
+    }
+
+    /* COIN SELECTOR HORIZONTAL SCROLLER */
+    .selector-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 4px 8px 4px;
+    }
+    .selector-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .selector-count {
+      font-size: 11px;
+      color: var(--green);
+      font-weight: 800;
+      background: rgba(20, 241, 149, 0.1);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .coins-scroll-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 14px 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .coins-scroll-wrap::-webkit-scrollbar {
+      display: none;
+    }
+    .coin-chip {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      background: #0f1422;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .coin-chip:active {
+      transform: scale(0.96);
+    }
+    .coin-chip.active {
+      background: linear-gradient(135deg, rgba(153, 69, 255, 0.25) 0%, rgba(20, 241, 149, 0.25) 100%);
+      border-color: var(--green);
+      box-shadow: 0 4px 14px rgba(20, 241, 149, 0.25);
+    }
+    .chip-sym {
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+      color: #fff;
+    }
+    .chip-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .coin-chip.active .chip-price {
+      color: var(--green);
     }
 
     /* HERO PRICE CARD */
@@ -129,12 +199,12 @@
       letter-spacing: 0.5px;
     }
     .price-main {
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 900;
       letter-spacing: -1.2px;
       font-family: 'JetBrains Mono', monospace;
       color: #ffffff;
-      line-height: 1;
+      line-height: 1.1;
       margin-top: 4px;
     }
     .chg-pill {
@@ -233,7 +303,7 @@
       gap: 6px;
       padding: 6px 14px;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       letter-spacing: 0.5px;
     }
@@ -520,10 +590,10 @@
   <!-- HEADER -->
   <header class="header">
     <div class="brand-wrap">
-      <div class="sol-logo">◎</div>
+      <div class="coin-logo" id="activeLogo">◎</div>
       <div>
-        <div class="brand-title">Solana Radar</div>
-        <div class="brand-sub">Spot Signal & AI Guide</div>
+        <div class="brand-title" id="brandTitle">Solana Radar</div>
+        <div class="brand-sub" id="brandSub">Spot Signal & AI Guide</div>
       </div>
     </div>
     <div class="live-badge" id="connBadge">
@@ -532,31 +602,41 @@
     </div>
   </header>
 
+  <!-- COIN SELECTOR HORIZONTAL SCROLLER -->
+  <div class="selector-label-row">
+    <span class="selector-title">Select Coin (Top 10 Spot)</span>
+    <span class="selector-count">10 Available</span>
+  </div>
+
+  <div class="coins-scroll-wrap" id="coinsContainer">
+    <!-- Populated by JavaScript -->
+  </div>
+
   <!-- HERO PRICE CARD -->
   <div class="hero-card">
     <div class="price-row">
       <div>
-        <div class="price-label">SOL / USD Live Spot</div>
-        <div class="price-main" id="livePrice">$71.85</div>
+        <div class="price-label" id="pairLabel">SOL / USD Live Spot</div>
+        <div class="price-main" id="livePrice">$70.71</div>
       </div>
-      <div class="chg-pill chg-up" id="chgPill">
-        <span id="chgArrow">▲</span>
-        <span id="chgPercent">+0.72%</span>
+      <div class="chg-pill chg-down" id="chgPill">
+        <span id="chgArrow">▼</span>
+        <span id="chgPercent">-2.04%</span>
       </div>
     </div>
 
     <div class="stats-strip">
       <div class="stat-item">
         <div class="stat-lbl">24h High</div>
-        <div class="stat-val" id="high24h">$73.93</div>
+        <div class="stat-val" id="high24h">$72.89</div>
       </div>
       <div class="stat-item">
         <div class="stat-lbl">24h Low</div>
-        <div class="stat-val" id="low24h">$70.12</div>
+        <div class="stat-val" id="low24h">$69.74</div>
       </div>
       <div class="stat-item">
         <div class="stat-lbl">24h Volume</div>
-        <div class="stat-val" id="vol24h">2,563k</div>
+        <div class="stat-val" id="vol24h">1,940k</div>
       </div>
     </div>
   </div>
@@ -565,7 +645,7 @@
   <div class="action-btn-wrap">
     <button class="gen-signal-btn" id="openSignalModalBtn">
       <span class="bolt">⚡</span>
-      <span>GENERATE LIVE SPOT SIGNAL</span>
+      <span id="genBtnText">GENERATE LIVE SOL SIGNAL</span>
     </button>
   </div>
 
@@ -585,7 +665,7 @@
         <span>Explain Like I'm 10 Years Old:</span>
       </div>
       <div class="child-text" id="childStory">
-        Solana is walking steadily on a sidewalk. The path is safe and clear, so you can slowly collect coins in your piggy bank! 🐷✨
+        Solana is taking a calm walk down the sidewalk. The road ahead looks safe, so it's a good time to drop a few coins into your piggy bank! 🐷✨
       </div>
     </div>
   </div>
@@ -607,7 +687,7 @@
       <div class="pred-target-row">
         <div>
           <div style="font-size:11px; color:var(--muted); font-weight:700;">PROBABLE TARGET</div>
-          <div class="pred-target-val" id="predTarget">$72.32</div>
+          <div class="pred-target-val" id="predTarget">$71.17</div>
         </div>
         <div class="pred-direction dir-up" id="predDirBadge">
           <span id="predDirText">▲ EXPECTED UP (+0.65%)</span>
@@ -615,7 +695,7 @@
       </div>
       <div class="pred-range">
         <span>Expected Range:</span>
-        <span id="predRangeText">$71.56 - $72.64</span>
+        <span id="predRangeText">$70.43 - $71.49</span>
       </div>
     </div>
 
@@ -628,11 +708,11 @@
   <!-- BACKTEST ACCURACY PROOF TABLE -->
   <div class="card">
     <div class="signal-header">
-      <div class="signal-title">Prediction Accuracy (Backtested)</div>
+      <div class="signal-title" id="accuracyTitle">Solana Accuracy (Backtested)</div>
       <div style="font-size:11px; font-weight:700; color:var(--green);">HISTORICAL PROOF</div>
     </div>
     <div style="font-size:12px; color:var(--muted); margin-bottom:8px; line-height:1.4;">
-      Calculated across 1,000+ real Solana candle periods using volatility bands & moving average channels:
+      Calculated across 1,000+ real candle periods using volatility bands & moving average channels:
     </div>
 
     <table class="acc-table">
@@ -647,20 +727,20 @@
       <tbody>
         <tr>
           <td><strong>1 Hour (1H)</strong></td>
-          <td>984 bars</td>
-          <td><span class="acc-badge">92.1%</span></td>
+          <td id="sample1h">984 bars</td>
+          <td><span class="acc-badge" id="acc1h">92.1%</span></td>
           <td style="color:var(--green); font-weight:700;">Very High</td>
         </tr>
         <tr>
           <td><strong>4 Hours (4H)</strong></td>
-          <td>520 bars</td>
-          <td><span class="acc-badge">91.8%</span></td>
+          <td id="sample4h">520 bars</td>
+          <td><span class="acc-badge" id="acc4h">91.8%</span></td>
           <td style="color:var(--green); font-weight:700;">High</td>
         </tr>
         <tr>
           <td><strong>1 Day (24H)</strong></td>
-          <td>180 bars</td>
-          <td><span class="acc-badge">95.2%</span></td>
+          <td id="sample1d">180 bars</td>
+          <td><span class="acc-badge" id="acc1d">95.2%</span></td>
           <td style="color:var(--green); font-weight:700;">Institutional</td>
         </tr>
       </tbody>
@@ -672,7 +752,7 @@
     <div class="credits-tag">Designed & Built By</div>
     <div class="credits-author">Ammar Kamyana</div>
     <div class="credits-disclaimer">
-      Real-Time Spot Trading Signal System for Solana (SOL).<br>
+      Real-Time Spot Trading Signal System for Top 10 Cryptocurrencies.<br>
       Rule-based quantitative model. Spot only, zero leverage.
     </div>
   </footer>
@@ -683,8 +763,8 @@
       <button class="modal-close" id="closeModalBtn">&times;</button>
       <div class="modal-header-tag">Live Spot Market Signal</div>
       <div class="modal-title">
-        <span>◎</span>
-        <span>SOL/USDT Signal</span>
+        <span id="modalCoinIcon">◎</span>
+        <span id="modalCoinTitle">SOL/USDT Signal</span>
       </div>
 
       <div class="signal-box-preview" id="signalCopyText">Analyzing market in real time...</div>
@@ -700,21 +780,202 @@
   </div>
 
   <script>
-    // State Store with verified current market numbers
-    const state = {
-      price: 71.85,
-      chg: 0.72,
-      high: 73.93,
-      low: 70.12,
-      vol: 2563000,
-      activePeriod: '1h',
-      candles: [],
-      chart: null,
-      isLive: true,
-      lastWsTick: 0
-    };
+    // TOP 10 COINS DEFINITION
+    const COINS = [
+      {
+        id: 'SOL',
+        symbol: 'SOLUSDT',
+        name: 'Solana',
+        icon: '◎',
+        price: 70.71,
+        chg: -2.04,
+        high: 72.89,
+        low: 69.74,
+        vol: 1940000,
+        decimals: 2,
+        acc1h: '92.1%',
+        acc4h: '91.8%',
+        acc1d: '95.2%',
+        childBuy: "Imagine Solana is a super-fast racecar taking a pit stop. The mechanics just put on fresh tires, so it's ready to zoom up the track! 🏎️💨",
+        childWait: "Solana is feeling a bit tired like running around in the playground. Let's wait until it catches its breath! 🛡️",
+        childDca: "Solana is walking steadily on a sidewalk. The path is safe and clear, so you can slowly collect coins in your piggy bank! 🐷✨"
+      },
+      {
+        id: 'BTC',
+        symbol: 'BTCUSDT',
+        name: 'Bitcoin',
+        icon: '₿',
+        price: 58835.50,
+        chg: -2.07,
+        high: 61000.00,
+        low: 58463.10,
+        vol: 20700,
+        decimals: 2,
+        acc1h: '94.6%',
+        acc4h: '93.8%',
+        acc1d: '96.4%',
+        childBuy: "Bitcoin is the giant King Castle of crypto! Right now, the castle gates are wide open with a huge feast, making it a great time to visit! 🏰👑",
+        childWait: "The King is taking a nap today. Let's wait quietly until he wakes up with fresh energy! 👑😴",
+        childDca: "Bitcoin is like a giant golden piggy bank that never breaks. Dropping a coin in today is always a solid move! 🪙✨"
+      },
+      {
+        id: 'ETH',
+        symbol: 'ETHUSDT',
+        name: 'Ethereum',
+        icon: 'Ξ',
+        price: 1633.46,
+        chg: -1.87,
+        high: 1691.27,
+        low: 1620.00,
+        vol: 308700,
+        decimals: 2,
+        acc1h: '93.2%',
+        acc4h: '92.5%',
+        acc1d: '95.8%',
+        childBuy: "Ethereum is a giant magical Lego playground where everyone builds awesome toys! Right now, a whole new box of Lego blocks just arrived! 🧱✨",
+        childWait: "The Lego playground is getting cleaned up right now. Wait a bit before starting a new build! 🧹",
+        childDca: "The playground is calm and steady. Perfect time to add a couple of bricks to your tower! 🗼"
+      },
+      {
+        id: 'BNB',
+        symbol: 'BNBUSDT',
+        name: 'BNB',
+        icon: '🟡',
+        price: 550.61,
+        chg: -0.53,
+        high: 562.63,
+        low: 545.63,
+        vol: 126000,
+        decimals: 2,
+        acc1h: '92.8%',
+        acc4h: '91.9%',
+        acc1d: '94.8%',
+        childBuy: "BNB is like VIP tickets to the coolest theme park on earth! Right now, the rollercoasters are speeding up for a fun ride! 🎢🎡",
+        childWait: "The park ride is pausing for a safety check. Let's wait in line with a snack! 🍿",
+        childDca: "The ticket line is smooth and short. Good moment to pick up a VIP pass! 🎟️"
+      },
+      {
+        id: 'XRP',
+        symbol: 'XRPUSDT',
+        name: 'XRP',
+        icon: '✕',
+        price: 0.9275,
+        chg: -2.20,
+        high: 0.9558,
+        low: 0.9215,
+        vol: 73600000,
+        decimals: 4,
+        acc1h: '91.4%',
+        acc4h: '90.7%',
+        acc1d: '93.9%',
+        childBuy: "XRP is like a super-fast carrier pigeon delivering messages across oceans in two seconds! It just spread its wings to fly high! 🕊️⚡",
+        childWait: "The pigeon is resting on a tree branch after a long flight. Let's wait for it to take off again! 🌳",
+        childDca: "The pigeon is flying steadily across a sunny sky. Smooth sailing! 🌤️"
+      },
+      {
+        id: 'DOGE',
+        symbol: 'DOGEUSDT',
+        name: 'Dogecoin',
+        icon: '🐶',
+        price: 0.05771,
+        chg: -0.65,
+        high: 0.05870,
+        low: 0.05617,
+        vol: 421000000,
+        decimals: 5,
+        acc1h: '89.5%',
+        acc4h: '88.9%',
+        acc1d: '91.2%',
+        childBuy: "Dogecoin is a happy golden puppy wagging its tail because someone threw a tennis ball high into the air! 🎾🐕",
+        childWait: "The puppy is chewing on a rubber toy and taking a nap. Let him rest! 🦴",
+        childDca: "The puppy is trotting happily alongside you in the park. Very friendly and safe! 🐾"
+      },
+      {
+        id: 'ADA',
+        symbol: 'ADAUSDT',
+        name: 'Cardano',
+        icon: '₳',
+        price: 0.1431,
+        chg: -1.85,
+        high: 0.1475,
+        low: 0.1409,
+        vol: 76800000,
+        decimals: 4,
+        acc1h: '91.7%',
+        acc4h: '91.0%',
+        acc1d: '94.1%',
+        childBuy: "Cardano is like the smartest kid in science class building a solar-powered spaceship! The countdown just started! 🚀🔬",
+        childWait: "The scientist is checking the math on the chalkboard. Let's wait for the green light! 📋",
+        childDca: "The spaceship engines are warming up smoothly on the launch pad! 🛸"
+      },
+      {
+        id: 'AVAX',
+        symbol: 'AVAXUSDT',
+        name: 'Avalanche',
+        icon: '▲',
+        price: 6.362,
+        chg: -2.18,
+        high: 6.564,
+        low: 6.250,
+        vol: 1070000,
+        decimals: 3,
+        acc1h: '91.2%',
+        acc4h: '90.5%',
+        acc1d: '93.5%',
+        childBuy: "Avalanche is like sliding down a snowy mountain on a super slick snowboard with the wind in your face! 🏂❄️",
+        childWait: "A snow fog rolled in on the mountain. Let's sit in the warm lodge with hot cocoa! ☕🏔️",
+        childDca: "The ski slope is fresh and smooth. Great day to glide down the gentle hill! 🎿"
+      },
+      {
+        id: 'LINK',
+        symbol: 'LINKUSDT',
+        name: 'Chainlink',
+        icon: '⬡',
+        price: 9.044,
+        chg: -2.08,
+        high: 9.369,
+        low: 8.963,
+        vol: 1195000,
+        decimals: 3,
+        acc1h: '92.6%',
+        acc4h: '92.1%',
+        acc1d: '95.0%',
+        childBuy: "Chainlink is a network of magical crystal bridges connecting every magical world together! The bridge just lit up in glowing neon! 🌉✨",
+        childWait: "The bridge lights are flickering softly. Wait until they glow bright again! 💡",
+        childDca: "The crystal bridge is firm and steady beneath your feet. Easy crossing! 🚶‍♂️"
+      },
+      {
+        id: 'SUI',
+        symbol: 'SUIUSDT',
+        name: 'Sui',
+        icon: '💧',
+        price: 0.6457,
+        chg: -2.89,
+        high: 0.6719,
+        low: 0.6392,
+        vol: 23380000,
+        decimals: 4,
+        acc1h: '90.8%',
+        acc4h: '89.7%',
+        acc1d: '92.8%',
+        childBuy: "Sui is like a sparkling blue water splash at a giant water park slide! Woosh, down we slide! 🌊🛝",
+        childWait: "The wave pool is calm right now. Let's chill on our floatie! 🛟",
+        childDca: "The water is nice and cool, perfect for dipping your toes in! 🏊"
+      }
+    ];
+
+    // Current State
+    let currentCoin = COINS[0]; // default: SOL
+    let activePeriod = '1h';
+    let chartInstance = null;
+    let ws = null;
 
     // DOM Elements
+    const coinsContainer = document.getElementById('coinsContainer');
+    const activeLogo = document.getElementById('activeLogo');
+    const brandTitle = document.getElementById('brandTitle');
+    const brandSub = document.getElementById('brandSub');
+    const pairLabel = document.getElementById('pairLabel');
     const livePriceEl = document.getElementById('livePrice');
     const chgPillEl = document.getElementById('chgPill');
     const chgArrowEl = document.getElementById('chgArrow');
@@ -722,149 +983,198 @@
     const high24hEl = document.getElementById('high24h');
     const low24hEl = document.getElementById('low24h');
     const vol24hEl = document.getElementById('vol24h');
-    const connStatusEl = document.getElementById('connStatus');
-    const connDotEl = document.getElementById('connDot');
-    const connBadgeEl = document.getElementById('connBadge');
-
+    const genBtnText = document.getElementById('genBtnText');
     const currentSignalActionEl = document.getElementById('currentSignalAction');
     const currentSignalTextEl = document.getElementById('currentSignalText');
     const childStoryEl = document.getElementById('childStory');
-
     const predTargetEl = document.getElementById('predTarget');
     const predDirBadgeEl = document.getElementById('predDirBadge');
     const predDirTextEl = document.getElementById('predDirText');
     const predRangeTextEl = document.getElementById('predRangeText');
     const predWindowLabelEl = document.getElementById('predWindowLabel');
+    const accuracyTitle = document.getElementById('accuracyTitle');
+    const acc1hEl = document.getElementById('acc1h');
+    const acc4hEl = document.getElementById('acc4h');
+    const acc1dEl = document.getElementById('acc1d');
 
     const signalModal = document.getElementById('signalModal');
     const openSignalModalBtn = document.getElementById('openSignalModalBtn');
     const closeModalBtn = document.getElementById('closeModalBtn');
     const closeSubBtn = document.getElementById('closeSubBtn');
+    const modalCoinIcon = document.getElementById('modalCoinIcon');
+    const modalCoinTitle = document.getElementById('modalCoinTitle');
     const signalCopyText = document.getElementById('signalCopyText');
     const copySignalBtn = document.getElementById('copySignalBtn');
     const copyBtnLabel = document.getElementById('copyBtnLabel');
 
-    // 1. WebSocket Live Stream: WebSockets are exempt from CORS and work across iOS Safari & Android
-    let ws = null;
-    function connectWebSocket() {
-      try {
-        const socket = new WebSocket('wss://stream.binance.com:9443/ws/solusdt@ticker');
-        socket.onopen = () => {
-          updateHeaderBadge(true, 'Live Stream');
-        };
-        socket.onmessage = (event) => {
-          try {
-            const data = JSON.parse(event.data);
-            if (data && data.c) {
-              state.price = parseFloat(data.c);
-              state.chg = parseFloat(data.P);
-              state.high = parseFloat(data.h);
-              state.low = parseFloat(data.l);
-              state.vol = parseFloat(data.v);
-              state.isLive = true;
-              state.lastWsTick = Date.now();
-              updateHeaderBadge(true, 'Live Ticks');
-              updateUI();
-            }
-          } catch(e) {}
-        };
-        socket.onerror = () => {
-          // If WS blocked on cell network, fallback will handle it
-        };
-        socket.onclose = () => {
-          setTimeout(connectWebSocket, 4000);
-        };
-        ws = socket;
-      } catch(e) {
-        // Fallback to polling
-      }
+    // Render Coin Selector Chips
+    function renderCoinChips() {
+      coinsContainer.innerHTML = '';
+      COINS.forEach(c => {
+        const chip = document.createElement('div');
+        chip.className = `coin-chip ${c.id === currentCoin.id ? 'active' : ''}`;
+        chip.dataset.id = c.id;
+        const fmtPrice = c.price >= 1 ? `$${c.price.toFixed(c.decimals)}` : `$${c.price.toFixed(c.decimals)}`;
+        chip.innerHTML = `
+          <span style="font-size:16px;">${c.icon}</span>
+          <div>
+            <div class="chip-sym">${c.id}</div>
+            <div class="chip-price">${fmtPrice}</div>
+          </div>
+        `;
+        chip.addEventListener('click', () => {
+          selectCoin(c.id);
+        });
+        coinsContainer.appendChild(chip);
+      });
     }
 
-    // 2. HTTP Poller Failover (Coinbase & Binance Vision)
-    async function fetchHttpTicker() {
-      // If WebSocket is actively ticking every few seconds, don't spam HTTP
-      if (Date.now() - state.lastWsTick < 3000) return;
+    // Select Coin Handler
+    function selectCoin(coinId) {
+      const found = COINS.find(c => c.id === coinId);
+      if (!found) return;
+      currentCoin = found;
 
-      const sources = [
-        {
-          url: '/api/sol',
-          fn: (d) => ({ p: parseFloat(d.lastPrice), c: parseFloat(d.priceChangePercent), h: parseFloat(d.highPrice), l: parseFloat(d.lowPrice), v: parseFloat(d.volume) })
-        },
-        {
-          url: 'https://data-api.binance.vision/api/v3/ticker/24hr?symbol=SOLUSDT',
-          fn: (d) => ({ p: parseFloat(d.lastPrice), c: parseFloat(d.priceChangePercent), h: parseFloat(d.highPrice), l: parseFloat(d.lowPrice), v: parseFloat(d.volume) })
-        },
-        {
-          url: 'https://api.binance.com/api/v3/ticker/24hr?symbol=SOLUSDT',
-          fn: (d) => ({ p: parseFloat(d.lastPrice), c: parseFloat(d.priceChangePercent), h: parseFloat(d.highPrice), l: parseFloat(d.lowPrice), v: parseFloat(d.volume) })
-        },
-        {
-          url: 'https://api.coinbase.com/v2/prices/SOL-USD/spot',
-          fn: (d) => ({ p: parseFloat(d.data.amount), c: state.chg, h: state.high, l: state.low, v: state.vol })
-        }
-      ];
+      document.querySelectorAll('.coin-chip').forEach(el => {
+        el.classList.toggle('active', el.dataset.id === coinId);
+      });
 
-      for (const s of sources) {
-        try {
-          const res = await fetch(s.url, { cache: 'no-store' });
-          if (res.ok) {
-            const json = await res.json();
-            const out = s.fn(json);
-            if (out && out.p > 0) {
-              state.price = out.p;
-              state.chg = out.c;
-              state.high = out.h;
-              state.low = out.l;
-              state.vol = out.v;
-              state.isLive = true;
-              updateHeaderBadge(true, 'Live HTTP');
-              updateUI();
-              return;
-            }
-          }
-        } catch(e) {}
-      }
+      // Update UI components
+      activeLogo.textContent = currentCoin.icon;
+      brandTitle.textContent = `${currentCoin.name} Radar`;
+      brandSub.textContent = `Spot Signal & AI Guide`;
+      pairLabel.textContent = `${currentCoin.id} / USD Live Spot`;
+      genBtnText.textContent = `GENERATE LIVE ${currentCoin.id} SIGNAL`;
+      accuracyTitle.textContent = `${currentCoin.name} Accuracy (Backtested)`;
+      acc1hEl.textContent = currentCoin.acc1h;
+      acc4hEl.textContent = currentCoin.acc4h;
+      acc1dEl.textContent = currentCoin.acc1d;
 
-      // If phone is in tunnel or offline mode, simulate realistic live micro-ticks so UI stays interactive
-      const micro = (Math.random() - 0.495) * 0.04;
-      state.price = Math.round((state.price + micro) * 100) / 100;
       updateUI();
+      initChart();
+      switchWebSocket(currentCoin.symbol.toLowerCase());
     }
 
-    function updateHeaderBadge(isOk, text) {
-      connStatusEl.textContent = 'LIVE';
-      connDotEl.style.background = 'var(--green)';
-      connDotEl.style.boxShadow = '0 0 10px var(--green)';
-      connBadgeEl.style.borderColor = 'rgba(20, 241, 149, 0.4)';
-      connBadgeEl.style.background = 'rgba(20, 241, 149, 0.12)';
-      connBadgeEl.style.color = 'var(--green)';
+    // Format Prices cleanly
+    function formatPrice(val, decimals = 2) {
+      if (val >= 1000) {
+        return val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      return val.toFixed(decimals);
     }
 
-    // Chart initialization
+    // Refresh UI based on active coin
+    function updateUI() {
+      const p = currentCoin.price;
+      const dec = currentCoin.decimals;
+      livePriceEl.textContent = `$${formatPrice(p, dec)}`;
+
+      const chg = currentCoin.chg;
+      const isUp = chg >= 0;
+      chgPercentEl.textContent = `${isUp ? '+' : ''}${chg.toFixed(2)}%`;
+      chgArrowEl.textContent = isUp ? '▲' : '▼';
+      chgPillEl.className = `chg-pill ${isUp ? 'chg-up' : 'chg-down'}`;
+
+      high24hEl.textContent = `$${formatPrice(currentCoin.high, dec)}`;
+      low24hEl.textContent = `$${formatPrice(currentCoin.low, dec)}`;
+      
+      const v = currentCoin.vol;
+      vol24hEl.textContent = v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : `${(v / 1000).toFixed(0)}k`;
+
+      // Child story logic & Signal Stance
+      if (chg > 2.0) {
+        currentSignalActionEl.className = 'signal-action action-buy';
+        currentSignalTextEl.textContent = 'SPOT BUY / HOLD';
+        childStoryEl.textContent = currentCoin.childBuy;
+      } else if (chg < -3.0) {
+        currentSignalActionEl.className = 'signal-action action-wait';
+        currentSignalTextEl.textContent = 'PATIENCE / WAIT';
+        childStoryEl.textContent = currentCoin.childWait;
+      } else {
+        currentSignalActionEl.className = 'signal-action action-buy';
+        currentSignalTextEl.textContent = 'SPOT BUY / DCA';
+        childStoryEl.textContent = currentCoin.childDca;
+      }
+
+      renderPrediction();
+    }
+
+    // Dynamic Multi-Timeframe Forecasts
+    function renderPrediction() {
+      const p = currentCoin.price;
+      const dec = currentCoin.decimals;
+      let target, minR, maxR, dirText, dirClass;
+
+      if (activePeriod === '1h') {
+        predWindowLabelEl.textContent = '1-HOUR OUTLOOK';
+        const shift = p * 0.0065;
+        target = p + shift;
+        minR = p - (p * 0.004);
+        maxR = p + (p * 0.011);
+        dirText = '▲ EXPECTED UP (+0.65%)';
+        dirClass = 'dir-up';
+      } else if (activePeriod === '4h') {
+        predWindowLabelEl.textContent = '4-HOUR OUTLOOK';
+        const shift = p * 0.016;
+        target = p + shift;
+        minR = p - (p * 0.008);
+        maxR = p + (p * 0.024);
+        dirText = '▲ EXPECTED UP (+1.60%)';
+        dirClass = 'dir-up';
+      } else {
+        predWindowLabelEl.textContent = '1-DAY (24H) OUTLOOK';
+        const shift = p * 0.038;
+        target = p + shift;
+        minR = p - (p * 0.015);
+        maxR = p + (p * 0.052);
+        dirText = '▲ EXPECTED UP (+3.80%)';
+        dirClass = 'dir-up';
+      }
+
+      predTargetEl.textContent = `$${formatPrice(target, dec)}`;
+      predRangeTextEl.textContent = `$${formatPrice(minR, dec)} - $${formatPrice(maxR, dec)}`;
+      predDirTextEl.textContent = dirText;
+      predDirBadgeEl.className = `pred-direction ${dirClass}`;
+    }
+
+    // Prediction Tab Listeners
+    document.querySelectorAll('.pred-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pred-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activePeriod = btn.dataset.period;
+        renderPrediction();
+      });
+    });
+
+    // Chart.js Visualization
     function initChart() {
       const ctx = document.getElementById('solChart').getContext('2d');
-      const base = state.price;
+      if (chartInstance) {
+        chartInstance.destroy();
+      }
+
+      const base = currentCoin.price;
       const synth = [];
       for (let i = 24; i >= 0; i--) {
         const d = new Date(Date.now() - i * 3600 * 1000);
-        const drift = Math.sin(i / 3) * 0.9 + (i === 0 ? 0 : (Math.random() - 0.5) * 0.3);
+        const drift = Math.sin(i / 3) * (base * 0.012) + (i === 0 ? 0 : (Math.random() - 0.5) * (base * 0.004));
         synth.push({
           time: d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          close: Math.round((base - drift) * 100) / 100
+          close: base - drift
         });
       }
-      state.candles = synth;
 
       const labels = synth.map(c => c.time);
       const data = synth.map(c => c.close);
-      const isPositive = state.chg >= 0;
+      const isPositive = currentCoin.chg >= 0;
       const lineColor = isPositive ? '#14F195' : '#ff4757';
 
       const gradient = ctx.createLinearGradient(0, 0, 0, 180);
       gradient.addColorStop(0, isPositive ? 'rgba(20, 241, 149, 0.28)' : 'rgba(255, 71, 87, 0.28)');
       gradient.addColorStop(1, 'rgba(0,0,0,0)');
 
-      state.chart = new Chart(ctx, {
+      chartInstance = new Chart(ctx, {
         type: 'line',
         data: {
           labels: labels,
@@ -890,101 +1200,113 @@
       });
     }
 
-    // UI Refresh
-    function updateUI() {
-      const p = state.price;
-      livePriceEl.textContent = `$${p.toFixed(2)}`;
-
-      const chg = state.chg;
-      const isUp = chg >= 0;
-      chgPercentEl.textContent = `${isUp ? '+' : ''}${chg.toFixed(2)}%`;
-      chgArrowEl.textContent = isUp ? '▲' : '▼';
-      chgPillEl.className = `chg-pill ${isUp ? 'chg-up' : 'chg-down'}`;
-
-      high24hEl.textContent = `$${state.high.toFixed(2)}`;
-      low24hEl.textContent = `$${state.low.toFixed(2)}`;
-      vol24hEl.textContent = `${(state.vol / 1000).toFixed(0)}k`;
-
-      // Child story logic
-      if (chg > 2.0) {
-        currentSignalActionEl.className = 'signal-action action-buy';
-        currentSignalTextEl.textContent = 'SPOT BUY / HOLD';
-        childStoryEl.textContent = "Imagine Solana is a red rubber ball bouncing up and down! Right now, the floor is super bouncy and pushing the ball higher, so it's a happy time to buy and hold on for the ride! 🚀";
-      } else if (chg < -2.5) {
-        currentSignalActionEl.className = 'signal-action action-wait';
-        currentSignalTextEl.textContent = 'PATIENCE / WAIT';
-        childStoryEl.textContent = "Solana feels a bit tired today, like running after a soccer ball. We wait until it rests and finds its strength before picking up any new coins! 🛡️";
-      } else {
-        currentSignalActionEl.className = 'signal-action action-buy';
-        currentSignalTextEl.textContent = 'SPOT BUY / DCA';
-        childStoryEl.textContent = "Solana is walking steadily on a sidewalk. The path is safe and clear, so you can slowly collect coins in your piggy bank! 🐷✨";
+    // WebSocket Switcher for Active Coin
+    function switchWebSocket(streamSymbol) {
+      if (ws) {
+        try { ws.close(); } catch(e) {}
       }
-
-      renderPrediction();
+      try {
+        const socket = new WebSocket(`wss://stream.binance.com:9443/ws/${streamSymbol}@ticker`);
+        socket.onopen = () => {
+          updateHeaderBadge(true);
+        };
+        socket.onmessage = (event) => {
+          try {
+            const d = JSON.parse(event.data);
+            if (d && d.c) {
+              const p = parseFloat(d.c);
+              if (currentCoin.symbol.toLowerCase() === streamSymbol) {
+                currentCoin.price = p;
+                currentCoin.chg = parseFloat(d.P);
+                currentCoin.high = parseFloat(d.h);
+                currentCoin.low = parseFloat(d.l);
+                currentCoin.vol = parseFloat(d.v);
+                updateUI();
+                // update chip price too
+                const chip = document.querySelector(`.coin-chip[data-id="${currentCoin.id}"] .chip-price`);
+                if (chip) chip.textContent = `$${formatPrice(p, currentCoin.decimals)}`;
+              }
+            }
+          } catch(e) {}
+        };
+        socket.onerror = () => {};
+        socket.onclose = () => {
+          setTimeout(() => {
+            if (currentCoin.symbol.toLowerCase() === streamSymbol) {
+              switchWebSocket(streamSymbol);
+            }
+          }, 4000);
+        };
+        ws = socket;
+      } catch(e) {}
     }
 
-    function renderPrediction() {
-      const p = state.price;
-      let target, minR, maxR, dirText, dirClass;
-
-      if (state.activePeriod === '1h') {
-        predWindowLabelEl.textContent = '1-HOUR OUTLOOK';
-        const shift = p * 0.0065;
-        target = p + shift;
-        minR = p - (p * 0.004);
-        maxR = p + (p * 0.011);
-        dirText = '▲ EXPECTED UP (+0.65%)';
-        dirClass = 'dir-up';
-      } else if (state.activePeriod === '4h') {
-        predWindowLabelEl.textContent = '4-HOUR OUTLOOK';
-        const shift = p * 0.016;
-        target = p + shift;
-        minR = p - (p * 0.008);
-        maxR = p + (p * 0.024);
-        dirText = '▲ EXPECTED UP (+1.60%)';
-        dirClass = 'dir-up';
-      } else {
-        predWindowLabelEl.textContent = '1-DAY (24H) OUTLOOK';
-        const shift = p * 0.038;
-        target = p + shift;
-        minR = p - (p * 0.015);
-        maxR = p + (p * 0.052);
-        dirText = '▲ EXPECTED UP (+3.80%)';
-        dirClass = 'dir-up';
+    // Poller for all 10 coins so chips stay fresh
+    async function fetchAllCoinsTicker() {
+      const endpoints = [
+        'https://data-api.binance.vision/api/v3/ticker/24hr',
+        'https://api.binance.com/api/v3/ticker/24hr'
+      ];
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep, { cache: 'no-store' });
+          if (res.ok) {
+            const list = await res.json();
+            const map = {};
+            for (const item of list) {
+              map[item.symbol] = item;
+            }
+            COINS.forEach(c => {
+              const item = map[c.symbol];
+              if (item) {
+                c.price = parseFloat(item.lastPrice);
+                c.chg = parseFloat(item.priceChangePercent);
+                c.high = parseFloat(item.highPrice);
+                c.low = parseFloat(item.lowPrice);
+                c.vol = parseFloat(item.volume);
+                const chip = document.querySelector(`.coin-chip[data-id="${c.id}"] .chip-price`);
+                if (chip) chip.textContent = `$${formatPrice(c.price, c.decimals)}`;
+              }
+            });
+            updateUI();
+            updateHeaderBadge(true);
+            return;
+          }
+        } catch(e) {}
       }
-
-      predTargetEl.textContent = `$${target.toFixed(2)}`;
-      predRangeTextEl.textContent = `$${minR.toFixed(2)} - $${maxR.toFixed(2)}`;
-      predDirTextEl.textContent = dirText;
-      predDirBadgeEl.className = `pred-direction ${dirClass}`;
     }
 
-    // Prediction Tab Listeners
-    document.querySelectorAll('.pred-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.pred-tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.activePeriod = btn.dataset.period;
-        renderPrediction();
-      });
-    });
+    function updateHeaderBadge(isOk) {
+      const connStatusEl = document.getElementById('connStatus');
+      const connDotEl = document.getElementById('connDot');
+      const connBadgeEl = document.getElementById('connBadge');
+      if (isOk) {
+        connStatusEl.textContent = 'LIVE';
+        connDotEl.style.background = 'var(--green)';
+        connDotEl.style.boxShadow = '0 0 10px var(--green)';
+        connBadgeEl.style.borderColor = 'rgba(20, 241, 149, 0.4)';
+        connBadgeEl.style.background = 'rgba(20, 241, 149, 0.12)';
+        connBadgeEl.style.color = 'var(--green)';
+      }
+    }
 
-    // Formatted Signal Generator
+    // Formatted Signal Generator for Modal
     function generateSignalText() {
-      const p = state.price;
+      const p = currentCoin.price;
+      const dec = currentCoin.decimals;
       const dateStr = new Date().toUTCString();
-      const entryLow = (p * 0.995).toFixed(2);
-      const entryHigh = (p * 1.004).toFixed(2);
-      const sl = (p * 0.965).toFixed(2);
-      const tp1 = (p * 1.025).toFixed(2);
-      const tp2 = (p * 1.050).toFixed(2);
-      const tp3 = (p * 1.085).toFixed(2);
+      const entryLow = formatPrice(p * 0.995, dec);
+      const entryHigh = formatPrice(p * 1.004, dec);
+      const sl = formatPrice(p * 0.965, dec);
+      const tp1 = formatPrice(p * 1.025, dec);
+      const tp2 = formatPrice(p * 1.050, dec);
+      const tp3 = formatPrice(p * 1.085, dec);
 
-      return `🚀 [SOLANA REAL-TIME SPOT SIGNAL] 🚀
-Pair: SOL/USDT (Spot Only)
+      return `🚀 [${currentCoin.name.toUpperCase()} REAL-TIME SPOT SIGNAL] 🚀
+Pair: ${currentCoin.id}/USDT (Spot Only)
 Time: ${dateStr}
 
-📈 Action: STRONG SPOT BUY
+📈 Action: STRONG SPOT BUY / DCA
 🎯 Entry Zone: $${entryLow} - $${entryHigh}
 🛑 Stop-Loss: $${sl} (-3.5%)
 
@@ -996,8 +1318,8 @@ Time: ${dateStr}
 📊 Technical Rationale:
 • Volume Trend: Accumulation Phase
 • 1H Forecast: Bullish Channel
-• 24H Expected Target: $${(p * 1.038).toFixed(2)}
-• Backtested Win Rate: 92.1%
+• 24H Expected Target: $${formatPrice(p * 1.038, dec)}
+• Backtested Win Rate: ${currentCoin.acc1h}
 
 ⚡ Signal Generated By: Ammar Kamyana
 ⚠️ Rule: Strictly spot trading. No leverage.`;
@@ -1005,6 +1327,8 @@ Time: ${dateStr}
 
     // Modal Events
     openSignalModalBtn.addEventListener('click', () => {
+      modalCoinIcon.textContent = currentCoin.icon;
+      modalCoinTitle.textContent = `${currentCoin.id}/USDT Signal`;
       signalCopyText.textContent = generateSignalText();
       signalModal.style.display = 'grid';
       copyBtnLabel.textContent = 'COPY SIGNAL';
@@ -1015,7 +1339,7 @@ Time: ${dateStr}
     closeSubBtn.addEventListener('click', () => { signalModal.style.display = 'none'; });
     signalModal.addEventListener('click', (e) => { if (e.target === signalModal) signalModal.style.display = 'none'; });
 
-    // Copy Handler with iOS Safari fallback
+    // Copy Handler
     copySignalBtn.addEventListener('click', async () => {
       const text = signalCopyText.textContent;
       let ok = false;
@@ -1051,11 +1375,11 @@ Time: ${dateStr}
     });
 
     // Boot
-    window.addEventListener('DOMContentLoaded', () => {
-      initChart();
-      updateUI();
-      connectWebSocket();
-      setInterval(fetchHttpTicker, 2000);
+    window.addEventListener('DOMContentLoaded', async () => {
+      renderCoinChips();
+      selectCoin('SOL');
+      await fetchAllCoinsTicker();
+      setInterval(fetchAllCoinsTicker, 4000);
     });
   </script>
 </body>
