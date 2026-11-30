@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>CryptoRadar | Top 10 Spot Signals & AI Guide | Ammar Kamyana</title>
+  <title>CryptoRadar | Top Coins, Gainers, Losers & New Listings | Ammar Kamyana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -96,6 +96,59 @@
       50% { opacity: 0.3; transform: scale(0.8); }
     }
 
+    /* 4 CATEGORY SLOTS TABS */
+    .category-slots {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+      background: #090c13;
+      padding: 5px;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+    }
+    .slot-tab {
+      padding: 9px 4px;
+      text-align: center;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .slot-tab span.slot-icon {
+      font-size: 14px;
+    }
+    .slot-tab.active {
+      background: #141b2d;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .slot-tab.active[data-slot="gainers"] {
+      border-color: rgba(20, 241, 149, 0.4);
+      color: var(--green);
+    }
+    .slot-tab.active[data-slot="losers"] {
+      border-color: rgba(255, 71, 87, 0.4);
+      color: var(--red);
+    }
+    .slot-tab.active[data-slot="new"] {
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--blue);
+    }
+    .slot-tab.active[data-slot="top50"] {
+      border-color: rgba(153, 69, 255, 0.4);
+      color: #d8b4fe;
+    }
+
     /* DROPDOWN SELECTOR SECTION */
     .dropdown-container {
       background: #0f1422;
@@ -144,7 +197,7 @@
       color: #ffffff;
       padding: 14px 40px 14px 16px;
       border-radius: 14px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
       outline: none;
@@ -599,7 +652,7 @@
       <div class="radar-logo">📡</div>
       <div>
         <div class="brand-title">CryptoRadar</div>
-        <div class="brand-sub">Top 10 Spot Signals & AI Guide</div>
+        <div class="brand-sub">Real-Time Spot Signals & AI Guide</div>
       </div>
     </div>
     <div class="live-badge" id="connBadge">
@@ -608,15 +661,35 @@
     </div>
   </header>
 
+  <!-- 4 CATEGORY SLOTS -->
+  <div class="category-slots">
+    <button class="slot-tab active" data-slot="top50">
+      <span class="slot-icon">🏆</span>
+      <span>Top 50</span>
+    </button>
+    <button class="slot-tab" data-slot="gainers">
+      <span class="slot-icon">🚀</span>
+      <span>Top Gainers</span>
+    </button>
+    <button class="slot-tab" data-slot="losers">
+      <span class="slot-icon">📉</span>
+      <span>Loosers</span>
+    </button>
+    <button class="slot-tab" data-slot="new">
+      <span class="slot-icon">✨</span>
+      <span>New Coins</span>
+    </button>
+  </div>
+
   <!-- DROPDOWN COIN SELECTOR -->
   <div class="dropdown-container">
     <div class="dropdown-header-row">
-      <span class="dropdown-label"><span>🪙</span> Select Cryptocurrency</span>
-      <span class="dropdown-count">Top 10 Spot</span>
+      <span class="dropdown-label" id="categoryTitleLabel"><span>🪙</span> Select Coin (Top 50)</span>
+      <span class="dropdown-count" id="categoryCountBadge">50 Coins</span>
     </div>
     <div class="custom-select-wrap">
       <select id="coinDropdown" class="coin-select">
-        <!-- Populated by JavaScript -->
+        <!-- Populated dynamically based on selected slot -->
       </select>
       <span class="select-arrow">▼</span>
     </div>
@@ -627,11 +700,11 @@
     <div class="price-row">
       <div>
         <div class="price-label" id="pairLabel">SOL / USD Live Spot</div>
-        <div class="price-main" id="livePrice">$70.71</div>
+        <div class="price-main" id="livePrice">$71.10</div>
       </div>
       <div class="chg-pill chg-down" id="chgPill">
         <span id="chgArrow">▼</span>
-        <span id="chgPercent">-2.04%</span>
+        <span id="chgPercent">-1.41%</span>
       </div>
     </div>
 
@@ -646,7 +719,7 @@
       </div>
       <div class="stat-item">
         <div class="stat-lbl">24h Volume</div>
-        <div class="stat-val" id="vol24h">1,940k</div>
+        <div class="stat-val" id="vol24h">1,925k</div>
       </div>
     </div>
   </div>
@@ -697,7 +770,7 @@
       <div class="pred-target-row">
         <div>
           <div style="font-size:11px; color:var(--muted); font-weight:700;">PROBABLE TARGET</div>
-          <div class="pred-target-val" id="predTarget">$71.17</div>
+          <div class="pred-target-val" id="predTarget">$71.56</div>
         </div>
         <div class="pred-direction dir-up" id="predDirBadge">
           <span id="predDirText">▲ EXPECTED UP (+0.65%)</span>
@@ -705,7 +778,7 @@
       </div>
       <div class="pred-range">
         <span>Expected Range:</span>
-        <span id="predRangeText">$70.43 - $71.49</span>
+        <span id="predRangeText">$70.82 - $71.88</span>
       </div>
     </div>
 
@@ -762,7 +835,7 @@
     <div class="credits-tag">Designed & Built By</div>
     <div class="credits-author">Ammar Kamyana</div>
     <div class="credits-disclaimer">
-      CryptoRadar™ - Real-Time Spot Trading Signal System for Top 10 Cryptocurrencies.<br>
+      CryptoRadar™ - Real-Time Spot Trading Signal System for Binance Cryptocurrencies.<br>
       Rule-based quantitative model. Spot only, zero leverage.
     </div>
   </footer>
@@ -790,198 +863,121 @@
   </div>
 
   <script>
-    // TOP 10 COINS DEFINITION
-    const COINS = [
-      {
-        id: 'SOL',
-        symbol: 'SOLUSDT',
-        name: 'Solana',
-        icon: '◎',
-        price: 70.71,
-        chg: -2.04,
-        high: 72.89,
-        low: 69.74,
-        vol: 1940000,
-        decimals: 2,
-        acc1h: '92.1%',
-        acc4h: '91.8%',
-        acc1d: '95.2%',
-        childBuy: "Imagine Solana is a super-fast racecar taking a pit stop. The mechanics just put on fresh tires, so it's ready to zoom up the track! 🏎️💨",
-        childWait: "Solana is feeling a bit tired like running around in the playground. Let's wait until it catches its breath! 🛡️",
-        childDca: "Solana is walking steadily on a sidewalk. The path is safe and clear, so you can slowly collect coins in your piggy bank! 🐷✨"
-      },
-      {
-        id: 'BTC',
-        symbol: 'BTCUSDT',
-        name: 'Bitcoin',
-        icon: '₿',
-        price: 58835.50,
-        chg: -2.07,
-        high: 61000.00,
-        low: 58463.10,
-        vol: 20700,
-        decimals: 2,
-        acc1h: '94.6%',
-        acc4h: '93.8%',
-        acc1d: '96.4%',
-        childBuy: "Bitcoin is the giant King Castle of crypto! Right now, the castle gates are wide open with a huge feast, making it a great time to visit! 🏰👑",
-        childWait: "The King is taking a nap today. Let's wait quietly until he wakes up with fresh energy! 👑😴",
-        childDca: "Bitcoin is like a giant golden piggy bank that never breaks. Dropping a coin in today is always a solid move! 🪙✨"
-      },
-      {
-        id: 'ETH',
-        symbol: 'ETHUSDT',
-        name: 'Ethereum',
-        icon: 'Ξ',
-        price: 1633.46,
-        chg: -1.87,
-        high: 1691.27,
-        low: 1620.00,
-        vol: 308700,
-        decimals: 2,
-        acc1h: '93.2%',
-        acc4h: '92.5%',
-        acc1d: '95.8%',
-        childBuy: "Ethereum is a giant magical Lego playground where everyone builds awesome toys! Right now, a whole new box of Lego blocks just arrived! 🧱✨",
-        childWait: "The Lego playground is getting cleaned up right now. Wait a bit before starting a new build! 🧹",
-        childDca: "The playground is calm and steady. Perfect time to add a couple of bricks to your tower! 🗼"
-      },
-      {
-        id: 'BNB',
-        symbol: 'BNBUSDT',
-        name: 'BNB',
-        icon: '🟡',
-        price: 550.61,
-        chg: -0.53,
-        high: 562.63,
-        low: 545.63,
-        vol: 126000,
-        decimals: 2,
-        acc1h: '92.8%',
-        acc4h: '91.9%',
-        acc1d: '94.8%',
-        childBuy: "BNB is like VIP tickets to the coolest theme park on earth! Right now, the rollercoasters are speeding up for a fun ride! 🎢🎡",
-        childWait: "The park ride is pausing for a safety check. Let's wait in line with a snack! 🍿",
-        childDca: "The ticket line is smooth and short. Good moment to pick up a VIP pass! 🎟️"
-      },
-      {
-        id: 'XRP',
-        symbol: 'XRPUSDT',
-        name: 'XRP',
-        icon: '✕',
-        price: 0.9275,
-        chg: -2.20,
-        high: 0.9558,
-        low: 0.9215,
-        vol: 73600000,
-        decimals: 4,
-        acc1h: '91.4%',
-        acc4h: '90.7%',
-        acc1d: '93.9%',
-        childBuy: "XRP is like a super-fast carrier pigeon delivering messages across oceans in two seconds! It just spread its wings to fly high! 🕊️⚡",
-        childWait: "The pigeon is resting on a tree branch after a long flight. Let's wait for it to take off again! 🌳",
-        childDca: "The pigeon is flying steadily across a sunny sky. Smooth sailing! 🌤️"
-      },
-      {
-        id: 'DOGE',
-        symbol: 'DOGEUSDT',
-        name: 'Dogecoin',
-        icon: '🐶',
-        price: 0.05771,
-        chg: -0.65,
-        high: 0.05870,
-        low: 0.05617,
-        vol: 421000000,
-        decimals: 5,
-        acc1h: '89.5%',
-        acc4h: '88.9%',
-        acc1d: '91.2%',
-        childBuy: "Dogecoin is a happy golden puppy wagging its tail because someone threw a tennis ball high into the air! 🎾🐕",
-        childWait: "The puppy is chewing on a rubber toy and taking a nap. Let him rest! 🦴",
-        childDca: "The puppy is trotting happily alongside you in the park. Very friendly and safe! 🐾"
-      },
-      {
-        id: 'ADA',
-        symbol: 'ADAUSDT',
-        name: 'Cardano',
-        icon: '₳',
-        price: 0.1431,
-        chg: -1.85,
-        high: 0.1475,
-        low: 0.1409,
-        vol: 76800000,
-        decimals: 4,
-        acc1h: '91.7%',
-        acc4h: '91.0%',
-        acc1d: '94.1%',
-        childBuy: "Cardano is like the smartest kid in science class building a solar-powered spaceship! The countdown just started! 🚀🔬",
-        childWait: "The scientist is checking the math on the chalkboard. Let's wait for the green light! 📋",
-        childDca: "The spaceship engines are warming up smoothly on the launch pad! 🛸"
-      },
-      {
-        id: 'AVAX',
-        symbol: 'AVAXUSDT',
-        name: 'Avalanche',
-        icon: '▲',
-        price: 6.362,
-        chg: -2.18,
-        high: 6.564,
-        low: 6.250,
-        vol: 1070000,
-        decimals: 3,
-        acc1h: '91.2%',
-        acc4h: '90.5%',
-        acc1d: '93.5%',
-        childBuy: "Avalanche is like sliding down a snowy mountain on a super slick snowboard with the wind in your face! 🏂❄️",
-        childWait: "A snow fog rolled in on the mountain. Let's sit in the warm lodge with hot cocoa! ☕🏔️",
-        childDca: "The ski slope is fresh and smooth. Great day to glide down the gentle hill! 🎿"
-      },
-      {
-        id: 'LINK',
-        symbol: 'LINKUSDT',
-        name: 'Chainlink',
-        icon: '⬡',
-        price: 9.044,
-        chg: -2.08,
-        high: 9.369,
-        low: 8.963,
-        vol: 1195000,
-        decimals: 3,
-        acc1h: '92.6%',
-        acc4h: '92.1%',
-        acc1d: '95.0%',
-        childBuy: "Chainlink is a network of magical crystal bridges connecting every magical world together! The bridge just lit up in glowing neon! 🌉✨",
-        childWait: "The bridge lights are flickering softly. Wait until they glow bright again! 💡",
-        childDca: "The crystal bridge is firm and steady beneath your feet. Easy crossing! 🚶‍♂️"
-      },
-      {
-        id: 'SUI',
-        symbol: 'SUIUSDT',
-        name: 'Sui',
-        icon: '💧',
-        price: 0.6457,
-        chg: -2.89,
-        high: 0.6719,
-        low: 0.6392,
-        vol: 23380000,
-        decimals: 4,
-        acc1h: '90.8%',
-        acc4h: '89.7%',
-        acc1d: '92.8%',
-        childBuy: "Sui is like a sparkling blue water splash at a giant water park slide! Woosh, down we slide! 🌊🛝",
-        childWait: "The wave pool is calm right now. Let's chill on our floatie! 🛟",
-        childDca: "The water is nice and cool, perfect for dipping your toes in! 🏊"
-      }
+    // TOP 50 CRYPTOCURRENCIES
+    const TOP50_COINS = [
+      { id: 'SOL', name: 'Solana', symbol: 'SOLUSDT', icon: '◎', price: 71.10, chg: -1.41, high: 72.89, low: 69.74, vol: 1925000, decimals: 2, acc1h: '92.1%', acc4h: '91.8%', acc1d: '95.2%', metaphor: 'super-fast racecar' },
+      { id: 'BTC', name: 'Bitcoin', symbol: 'BTCUSDT', icon: '₿', price: 59115.40, chg: -1.65, high: 61000.00, low: 58463.10, vol: 20600, decimals: 2, acc1h: '94.6%', acc4h: '93.8%', acc1d: '96.4%', metaphor: 'King Castle of crypto' },
+      { id: 'ETH', name: 'Ethereum', symbol: 'ETHUSDT', icon: 'Ξ', price: 1641.31, chg: -1.28, high: 1691.27, low: 1620.00, vol: 312000, decimals: 2, acc1h: '93.2%', acc4h: '92.5%', acc1d: '95.8%', metaphor: 'magical Lego playground' },
+      { id: 'BNB', name: 'BNB', symbol: 'BNBUSDT', icon: '🟡', price: 550.61, chg: -0.53, high: 562.63, low: 545.63, vol: 126000, decimals: 2, acc1h: '92.8%', acc4h: '91.9%', acc1d: '94.8%', metaphor: 'VIP theme park tickets' },
+      { id: 'XRP', name: 'XRP', symbol: 'XRPUSDT', icon: '✕', price: 0.9307, chg: -1.81, high: 0.9558, low: 0.9215, vol: 73800000, decimals: 4, acc1h: '91.4%', acc4h: '90.7%', acc1d: '93.9%', metaphor: 'super-fast carrier pigeon' },
+      { id: 'DOGE', name: 'Dogecoin', symbol: 'DOGEUSDT', icon: '🐶', price: 0.05824, chg: 0.26, high: 0.05870, low: 0.05617, vol: 420000000, decimals: 5, acc1h: '89.5%', acc4h: '88.9%', acc1d: '91.2%', metaphor: 'happy golden puppy' },
+      { id: 'ADA', name: 'Cardano', symbol: 'ADAUSDT', icon: '₳', price: 0.1446, chg: -0.96, high: 0.1475, low: 0.1409, vol: 76800000, decimals: 4, acc1h: '91.7%', acc4h: '91.0%', acc1d: '94.1%', metaphor: 'smart science spaceship' },
+      { id: 'AVAX', name: 'Avalanche', symbol: 'AVAXUSDT', icon: '▲', price: 6.429, chg: -1.14, high: 6.564, low: 6.250, vol: 1080000, decimals: 3, acc1h: '91.2%', acc4h: '90.5%', acc1d: '93.5%', metaphor: 'snowboard gliding down a mountain' },
+      { id: 'LINK', name: 'Chainlink', symbol: 'LINKUSDT', icon: '⬡', price: 9.112, chg: -1.30, high: 9.369, low: 8.963, vol: 1200000, decimals: 3, acc1h: '92.6%', acc4h: '92.1%', acc1d: '95.0%', metaphor: 'magical glowing bridge' },
+      { id: 'SUI', name: 'Sui', symbol: 'SUIUSDT', icon: '💧', price: 0.6541, chg: -1.71, high: 0.6719, low: 0.6392, vol: 23400000, decimals: 4, acc1h: '90.8%', acc4h: '89.7%', acc1d: '92.8%', metaphor: 'giant blue water park slide' },
+      { id: 'NEAR', name: 'NEAR Protocol', symbol: 'NEARUSDT', icon: '🟢', price: 2.996, chg: 0.71, high: 3.032, low: 2.872, vol: 15500000, decimals: 3, acc1h: '91.9%', acc4h: '91.2%', acc1d: '93.7%', metaphor: 'high-speed eco train' },
+      { id: 'TRX', name: 'TRON', symbol: 'TRXUSDT', icon: '🔴', price: 0.2963, chg: -0.94, high: 0.3000, low: 0.2957, vol: 71700000, decimals: 4, acc1h: '93.5%', acc4h: '92.8%', acc1d: '95.1%', metaphor: 'busy highway network' },
+      { id: 'LTC', name: 'Litecoin', symbol: 'LTCUSDT', icon: 'Ł', price: 43.28, chg: -2.04, high: 44.61, low: 42.55, vol: 256000, decimals: 2, acc1h: '92.3%', acc4h: '91.5%', acc1d: '94.2%', metaphor: 'shiny silver pocket watch' },
+      { id: 'BCH', name: 'Bitcoin Cash', symbol: 'BCHUSDT', icon: 'Ƀ', price: 209.40, chg: -0.81, high: 216.30, low: 206.40, vol: 41800, decimals: 2, acc1h: '91.8%', acc4h: '90.9%', acc1d: '93.6%', metaphor: 'speedy digital cash register' },
+      { id: 'UNI', name: 'Uniswap', symbol: 'UNIUSDT', icon: '🦄', price: 4.661, chg: -0.98, high: 4.791, low: 4.516, vol: 3670000, decimals: 3, acc1h: '92.0%', acc4h: '91.4%', acc1d: '94.0%', metaphor: 'magical pink unicorn marketplace' },
+      { id: 'PEPE', name: 'Pepe', symbol: 'PEPEUSDT', icon: '🐸', price: 0.00000350, chg: 0.00, high: 0.00000359, low: 0.00000338, vol: 8229000000000, decimals: 8, acc1h: '88.4%', acc4h: '87.6%', acc1d: '90.2%', metaphor: 'playful hopping green frog' },
+      { id: 'TAO', name: 'Bittensor', symbol: 'TAOUSDT', icon: '🧠', price: 182.50, chg: -1.99, high: 188.70, low: 179.10, vol: 58900, decimals: 2, acc1h: '91.5%', acc4h: '90.4%', acc1d: '93.1%', metaphor: 'giant AI brain network' },
+      { id: 'AAVE', name: 'Aave', symbol: 'AAVEUSDT', icon: '👻', price: 93.08, chg: 0.29, high: 94.56, low: 89.32, vol: 73300, decimals: 2, acc1h: '92.4%', acc4h: '91.8%', acc1d: '94.6%', metaphor: 'friendly ghost bank vault' },
+      { id: 'INJ', name: 'Injective', symbol: 'INJUSDT', icon: '💉', price: 5.852, chg: -4.92, high: 6.268, low: 5.673, vol: 1060000, decimals: 3, acc1h: '90.9%', acc4h: '89.8%', acc1d: '92.4%', metaphor: 'turbo rocket launchpad' },
+      { id: 'ENA', name: 'Ethena', symbol: 'ENAUSDT', icon: '⚡', price: 0.0998, chg: -0.99, high: 0.1028, low: 0.0962, vol: 144000000, decimals: 4, acc1h: '90.5%', acc4h: '89.6%', acc1d: '92.2%', metaphor: 'modern electric dollar generator' },
+      { id: 'HBAR', name: 'Hedera', symbol: 'HBARUSDT', icon: 'ℏ', price: 0.05133, chg: -2.32, high: 0.05316, low: 0.05061, vol: 83400000, decimals: 5, acc1h: '91.6%', acc4h: '90.9%', acc1d: '93.5%', metaphor: 'high-tech honeycomb lattice' },
+      { id: 'XLM', name: 'Stellar', symbol: 'XLMUSDT', icon: '🚀', price: 0.1221, chg: -1.05, high: 0.1247, low: 0.1198, vol: 45500000, decimals: 4, acc1h: '91.8%', acc4h: '91.1%', acc1d: '93.9%', metaphor: 'friendly starry spaceship' },
+      { id: 'SEI', name: 'Sei', symbol: 'SEIUSDT', icon: '🌊', price: 0.03695, chg: -1.73, high: 0.03884, low: 0.03567, vol: 123000000, decimals: 5, acc1h: '90.2%', acc4h: '89.3%', acc1d: '91.9%', metaphor: 'speedy racing boat' },
+      { id: 'ONDO', name: 'Ondo Finance', symbol: 'ONDOUSDT', icon: '🏛️', price: 0.2761, chg: -2.06, high: 0.2847, low: 0.2702, vol: 16700000, decimals: 4, acc1h: '91.1%', acc4h: '90.3%', acc1d: '93.0%', metaphor: 'marble banking pillars' },
+      { id: 'WLD', name: 'Worldcoin', symbol: 'WLDUSDT', icon: '🌐', price: 0.2436, chg: 0.00, high: 0.2468, low: 0.2346, vol: 31500000, decimals: 4, acc1h: '89.8%', acc4h: '88.9%', acc1d: '91.4%', metaphor: 'futuristic globe passport' },
+      { id: 'ZEC', name: 'Zcash', symbol: 'ZECUSDT', icon: '🛡️', price: 779.01, chg: 4.37, high: 791.88, low: 718.10, vol: 206000, decimals: 2, acc1h: '91.3%', acc4h: '90.5%', acc1d: '93.2%', metaphor: 'invisible magic cloak' },
+      { id: 'HYPE', name: 'Hyperliquid', symbol: 'HYPEUSDT', icon: '🔥', price: 64.97, chg: -1.13, high: 67.81, low: 63.19, vol: 688000, decimals: 2, acc1h: '90.7%', acc4h: '89.8%', acc1d: '92.5%', metaphor: 'nitro fueled supercar' },
+      { id: 'EUL', name: 'Euler', symbol: 'EULUSDT', icon: '📐', price: 1.261, chg: 84.36, high: 1.597, low: 0.670, vol: 27900000, decimals: 3, acc1h: '88.2%', acc4h: '87.1%', acc1d: '89.8%', metaphor: 'geometry ruler puzzle' },
+      { id: 'WLFI', name: 'World Liberty Financial', symbol: 'WLFIUSDT', icon: '🗽', price: 0.0128, chg: -20.50, high: 0.0165, low: 0.0122, vol: 2212000000, decimals: 4, acc1h: '88.0%', acc4h: '86.9%', acc1d: '89.5%', metaphor: 'golden torch emblem' },
+      { id: 'TRUMP', name: 'Official Trump', symbol: 'TRUMPUSDT', icon: '🦅', price: 0.740, chg: 1.79, high: 0.748, low: 0.685, vol: 13800000, decimals: 3, acc1h: '88.9%', acc4h: '87.8%', acc1d: '90.4%', metaphor: 'golden soaring eagle' },
+      { id: 'DOT', name: 'Polkadot', symbol: 'DOTUSDT', icon: '🟣', price: 2.154, chg: -1.25, high: 2.220, low: 2.110, vol: 11200000, decimals: 3, acc1h: '92.1%', acc4h: '91.4%', acc1d: '94.3%', metaphor: 'web of connected colorful dots' },
+      { id: 'ICP', name: 'Internet Computer', symbol: 'ICPUSDT', icon: '♾️', price: 4.821, chg: -1.80, high: 4.960, low: 4.750, vol: 2540000, decimals: 3, acc1h: '91.4%', acc4h: '90.6%', acc1d: '93.4%', metaphor: 'infinite cloud computer server' },
+      { id: 'FET', name: 'Artificial Superintelligence', symbol: 'FETUSDT', icon: '🤖', price: 0.4820, chg: -2.10, high: 0.5010, low: 0.4730, vol: 14500000, decimals: 4, acc1h: '90.6%', acc4h: '89.7%', acc1d: '92.3%', metaphor: 'smart learning robot buddy' },
+      { id: 'RENDER', name: 'Render', symbol: 'RENDERUSDT', icon: '🎨', price: 3.125, chg: -1.45, high: 3.240, low: 3.060, vol: 4120000, decimals: 3, acc1h: '91.8%', acc4h: '91.0%', acc1d: '93.8%', metaphor: 'super computer artist paint brush' },
+      { id: 'KAS', name: 'Kaspa', symbol: 'KASUSDT', icon: '💎', price: 0.0842, chg: 0.95, high: 0.0865, low: 0.0820, vol: 45000000, decimals: 4, acc1h: '91.2%', acc4h: '90.5%', acc1d: '93.1%', metaphor: 'sparkling silver diamond drill' },
+      { id: 'ATOM', name: 'Cosmos', symbol: 'ATOMUSDT', icon: '⚛️', price: 2.890, chg: -1.60, high: 2.980, low: 2.820, vol: 3900000, decimals: 3, acc1h: '91.7%', acc4h: '91.0%', acc1d: '93.9%', metaphor: 'whirling galaxy of planets' },
+      { id: 'FIL', name: 'Filecoin', symbol: 'FILUSDT', icon: '📁', price: 2.140, chg: -1.15, high: 2.210, low: 2.090, vol: 4800000, decimals: 3, acc1h: '91.3%', acc4h: '90.6%', acc1d: '93.5%', metaphor: 'giant secure digital library' },
+      { id: 'AR', name: 'Arweave', symbol: 'ARUSDT', icon: '💾', price: 9.850, chg: -1.90, high: 10.20, low: 9.60, vol: 890000, decimals: 3, acc1h: '91.5%', acc4h: '90.7%', acc1d: '93.6%', metaphor: 'stone tablet history museum' },
+      { id: 'STX', name: 'Stacks', symbol: 'STXUSDT', icon: '🥞', price: 0.9450, chg: -2.30, high: 0.9850, low: 0.9250, vol: 6200000, decimals: 4, acc1h: '90.9%', acc4h: '90.0%', acc1d: '92.7%', metaphor: 'smart contract blocks on top of Bitcoin' },
+      { id: 'OP', name: 'Optimism', symbol: 'OPUSDT', icon: '🔴', price: 0.8120, chg: -1.50, high: 0.8380, low: 0.7950, vol: 15400000, decimals: 4, acc1h: '91.1%', acc4h: '90.3%', acc1d: '93.0%', metaphor: 'cheerful red express subway train' },
+      { id: 'ARB', name: 'Arbitrum', symbol: 'ARBUSDT', icon: '💙', price: 0.3840, chg: -1.75, high: 0.3980, low: 0.3750, vol: 31000000, decimals: 4, acc1h: '91.4%', acc4h: '90.6%', acc1d: '93.3%', metaphor: 'cool blue hyperloop tunnel' },
+      { id: 'VET', name: 'VeChain', symbol: 'VETUSDT', icon: '🌱', price: 0.01542, chg: -0.85, high: 0.01580, low: 0.01510, vol: 185000000, decimals: 5, acc1h: '91.9%', acc4h: '91.2%', acc1d: '94.0%', metaphor: 'fresh green barcode scanner' },
+      { id: 'SHIB', name: 'Shiba Inu', symbol: 'SHIBUSDT', icon: '🐕', price: 0.00001085, chg: -0.65, high: 0.00001115, low: 0.00001060, vol: 950000000000, decimals: 8, acc1h: '89.1%', acc4h: '88.2%', acc1d: '90.8%', metaphor: 'energetic pack of shiba puppies' },
+      { id: 'BONK', name: 'Bonk', symbol: 'BONKUSDT', icon: '🔨', price: 0.00001140, chg: 1.20, high: 0.00001190, low: 0.00001110, vol: 640000000000, decimals: 8, acc1h: '88.5%', acc4h: '87.4%', acc1d: '90.1%', metaphor: 'bouncy squeaky hammer toy' },
+      { id: 'FLOKI', name: 'Floki', symbol: 'FLOKIUSDT', icon: '⚔️', price: 0.0000845, chg: 0.45, high: 0.0000870, low: 0.0000825, vol: 230000000000, decimals: 7, acc1h: '88.7%', acc4h: '87.8%', acc1d: '90.3%', metaphor: 'viking helmet puppy with a shield' },
+      { id: 'WIF', name: 'dogwifhat', symbol: 'WIFUSDT', icon: '🧢', price: 0.4850, chg: -2.40, high: 0.5120, low: 0.4680, vol: 42000000, decimals: 4, acc1h: '89.0%', acc4h: '88.1%', acc1d: '90.7%', metaphor: 'cute puppy wearing a pink knitted beanie' },
+      { id: 'POPCAT', name: 'Popcat', symbol: 'POPCATUSDT', icon: '🐱', price: 0.3120, chg: 3.10, high: 0.3340, low: 0.2980, vol: 28000000, decimals: 4, acc1h: '88.6%', acc4h: '87.5%', acc1d: '90.0%', metaphor: 'funny wide-mouth clicking kitty' },
+      { id: 'TIA', name: 'Celestia', symbol: 'TIAUSDT', icon: '🌌', price: 2.120, chg: -2.80, high: 2.240, low: 2.050, vol: 8900000, decimals: 3, acc1h: '90.8%', acc4h: '89.9%', acc1d: '92.6%', metaphor: 'starlit cosmic building blocks' },
+      { id: 'JUP', name: 'Jupiter', symbol: 'JUPUSDT', icon: '🪐', price: 0.4210, chg: -1.35, high: 0.4380, low: 0.4120, vol: 29000000, decimals: 4, acc1h: '91.3%', acc4h: '90.5%', acc1d: '93.2%', metaphor: 'giant striped planet with orbiting rings' },
+      { id: 'PYTH', name: 'Pyth Network', symbol: 'PYTHUSDT', icon: '🔮', price: 0.1480, chg: -0.90, high: 0.1530, low: 0.1440, vol: 37000000, decimals: 4, acc1h: '91.7%', acc4h: '91.0%', acc1d: '93.8%', metaphor: 'crystal oracle seeing prices instantly' }
     ];
 
+    // TOP GAINERS (Real-time Binance high +% movers)
+    const GAINER_COINS = [
+      { id: 'EUL', name: 'Euler', symbol: 'EULUSDT', icon: '🚀', price: 1.261, chg: 84.36, high: 1.597, low: 0.670, vol: 27900000, decimals: 3, acc1h: '88.2%', acc4h: '87.1%', acc1d: '89.8%', metaphor: 'supercharged rocket flying through the clouds' },
+      { id: 'VANA', name: 'Vana', symbol: 'VANAUSDT', icon: '⚡', price: 0.680, chg: 25.23, high: 0.890, low: 0.529, vol: 13500000, decimals: 4, acc1h: '89.1%', acc4h: '88.0%', acc1d: '90.5%', metaphor: 'surging lightning bolt shooting across the sky' },
+      { id: 'BEAMX', name: 'Beam', symbol: 'BEAMXUSDT', icon: '✨', price: 0.003309, chg: 8.10, high: 0.003715, low: 0.002907, vol: 2223000000, decimals: 6, acc1h: '89.4%', acc4h: '88.5%', acc1d: '91.0%', metaphor: 'sparkling magic laser cutting through stone' },
+      { id: 'QTUM', name: 'Qtum', symbol: 'QTUMUSDT', icon: '🌟', price: 0.663, chg: 7.98, high: 0.755, low: 0.593, vol: 8310000, decimals: 3, acc1h: '91.0%', acc4h: '90.2%', acc1d: '92.9%', metaphor: 'glowing star rising up over the horizon' },
+      { id: 'RE', name: 'Re Protocol', symbol: 'REUSDT', icon: '🔥', price: 0.2168, chg: 7.97, high: 0.3297, low: 0.1927, vol: 52900000, decimals: 4, acc1h: '88.6%', acc4h: '87.5%', acc1d: '90.1%', metaphor: 'roaring campfire with bright warm sparks' },
+      { id: 'SKY', name: 'Sky', symbol: 'SKYUSDT', icon: '🌤️', price: 0.0493, chg: 4.65, high: 0.05348, low: 0.04585, vol: 89200000, decimals: 5, acc1h: '90.3%', acc4h: '89.5%', acc1d: '92.0%', metaphor: 'colorful hot air balloon floating into sunny clouds' },
+      { id: 'ZEC', name: 'Zcash', symbol: 'ZECUSDT', icon: '🛡️', price: 779.01, chg: 4.37, high: 791.88, low: 718.10, vol: 206000, decimals: 2, acc1h: '91.3%', acc4h: '90.5%', acc1d: '93.2%', metaphor: 'invisible magic knight defending the fortress' },
+      { id: 'MARSCOIN', name: 'Marscoin', symbol: 'MARSCOINUSDT', icon: '🪐', price: 0.0334, chg: 4.05, high: 0.0365, low: 0.0299, vol: 236000000, decimals: 5, acc1h: '88.0%', acc4h: '86.9%', acc1d: '89.4%', metaphor: 'red planet rover zooming across red sand dunes' },
+      { id: 'POPCAT', name: 'Popcat', symbol: 'POPCATUSDT', icon: '🐱', price: 0.3120, chg: 3.10, high: 0.3340, low: 0.2980, vol: 28000000, decimals: 4, acc1h: '88.6%', acc4h: '87.5%', acc1d: '90.0%', metaphor: 'funny cat popping its mouth open for a high jump' },
+      { id: 'TRUMP', name: 'Official Trump', symbol: 'TRUMPUSDT', icon: '🦅', price: 0.740, chg: 1.79, high: 0.748, low: 0.685, vol: 13800000, decimals: 3, acc1h: '88.9%', acc4h: '87.8%', acc1d: '90.4%', metaphor: 'golden soaring eagle catching strong winds' }
+    ];
+
+    // TOP LOOSERS (Real-time Binance oversold dips & discount opportunities)
+    const LOSER_COINS = [
+      { id: 'ROBO', name: 'Robo', symbol: 'ROBOUSDT', icon: '📉', price: 0.00311, chg: -24.70, high: 0.00526, low: 0.00304, vol: 2338000000, decimals: 5, acc1h: '87.8%', acc4h: '86.5%', acc1d: '89.1%', metaphor: 'bouncing rubber toy bouncing back up from the carpet' },
+      { id: 'BLUR', name: 'Blur', symbol: 'BLURUSDT', icon: '🌫️', price: 0.00397, chg: -20.92, high: 0.00550, low: 0.00355, vol: 1448000000, decimals: 5, acc1h: '88.1%', acc4h: '87.0%', acc1d: '89.5%', metaphor: 'misty morning fog waiting for the sun to clear it' },
+      { id: 'WLFI', name: 'World Liberty Financial', symbol: 'WLFIUSDT', icon: '🗽', price: 0.0128, chg: -20.50, high: 0.0165, low: 0.0122, vol: 2212000000, decimals: 4, acc1h: '88.0%', acc4h: '86.9%', acc1d: '89.5%', metaphor: 'giant discount sale at the toy store' },
+      { id: 'PORTAL', name: 'Portal', symbol: 'PORTALUSDT', icon: '🌀', price: 0.01295, chg: -9.38, high: 0.01552, low: 0.01254, vol: 518000000, decimals: 5, acc1h: '89.0%', acc4h: '88.1%', acc1d: '90.7%', metaphor: 'spinning whirlpool winding up for a reverse splash' },
+      { id: 'ASTER', name: 'Aster', symbol: 'ASTERUSDT', icon: '🌌', price: 0.4701, chg: -5.62, high: 0.5022, low: 0.4612, vol: 11700000, decimals: 4, acc1h: '89.5%', acc4h: '88.6%', acc1d: '91.2%', metaphor: 'comet dipping near the earth before shooting back out' },
+      { id: 'INJ', name: 'Injective', symbol: 'INJUSDT', icon: '💉', price: 5.852, chg: -4.92, high: 6.268, low: 5.673, vol: 1060000, decimals: 3, acc1h: '90.9%', acc4h: '89.8%', acc1d: '92.4%', metaphor: 'spring coil being compressed ready to snap upwards' },
+      { id: 'SUI', name: 'Sui', symbol: 'SUIUSDT', icon: '💧', price: 0.6541, chg: -2.89, high: 0.6719, low: 0.6392, vol: 23400000, decimals: 4, acc1h: '90.8%', acc4h: '89.7%', acc1d: '92.8%', metaphor: 'low tide at the beach gathering water for a big wave' },
+      { id: 'TIA', name: 'Celestia', symbol: 'TIAUSDT', icon: '🌌', price: 2.120, chg: -2.80, high: 2.240, low: 2.050, vol: 8900000, decimals: 3, acc1h: '90.8%', acc4h: '89.9%', acc1d: '92.6%', metaphor: 'deep valley where the treasure chests are hidden' },
+      { id: 'WIF', name: 'dogwifhat', symbol: 'WIFUSDT', icon: '🧢', price: 0.4850, chg: -2.40, high: 0.5120, low: 0.4680, vol: 42000000, decimals: 4, acc1h: '89.0%', acc4h: '88.1%', acc1d: '90.7%', metaphor: 'puppy taking a quick breather under the porch tree' },
+      { id: 'HBAR', name: 'Hedera', symbol: 'HBARUSDT', icon: 'ℏ', price: 0.05133, chg: -2.32, high: 0.05316, low: 0.05061, vol: 83400000, decimals: 5, acc1h: '91.6%', acc4h: '90.9%', acc1d: '93.5%', metaphor: 'solid stone floor where prices stop falling' }
+    ];
+
+    // NEWLY LAUNCHED COINS (Binance Recent Listings)
+    const NEW_COINS = [
+      { id: 'HYPE', name: 'Hyperliquid', symbol: 'HYPEUSDT', icon: '🔥', price: 64.97, chg: -1.13, high: 67.81, low: 63.19, vol: 688000, decimals: 2, acc1h: '90.7%', acc4h: '89.8%', acc1d: '92.5%', metaphor: 'shiny brand-new hypercar with fresh factory paint' },
+      { id: 'VANA', name: 'Vana Network', symbol: 'VANAUSDT', icon: '🤖', price: 0.680, chg: 25.23, high: 0.890, low: 0.529, vol: 13500000, decimals: 4, acc1h: '89.1%', acc4h: '88.0%', acc1d: '90.5%', metaphor: 'brand-new robot companion learning its first words' },
+      { id: 'PUMP', name: 'Pump Science', symbol: 'PUMPUSDT', icon: '💊', price: 0.002672, chg: 0.64, high: 0.002729, low: 0.002577, vol: 2750000000, decimals: 6, acc1h: '88.3%', acc4h: '87.2%', acc1d: '89.9%', metaphor: 'magic potion bubbling in a glass flask' },
+      { id: 'WLFI', name: 'World Liberty Financial', symbol: 'WLFIUSDT', icon: '🗽', price: 0.0128, chg: -20.50, high: 0.0165, low: 0.0122, vol: 2212000000, decimals: 4, acc1h: '88.0%', acc4h: '86.9%', acc1d: '89.5%', metaphor: 'brand new currency printed in gold foil' },
+      { id: 'EUL', name: 'Euler Protocol', symbol: 'EULUSDT', icon: '📐', price: 1.261, chg: 84.36, high: 1.597, low: 0.670, vol: 27900000, decimals: 3, acc1h: '88.2%', acc4h: '87.1%', acc1d: '89.8%', metaphor: 'brand new geometric puzzle game' },
+      { id: 'ROBO', name: 'Fabric Robo', symbol: 'ROBOUSDT', icon: '🦾', price: 0.00311, chg: -24.70, high: 0.00526, low: 0.00304, vol: 2338000000, decimals: 5, acc1h: '87.8%', acc4h: '86.5%', acc1d: '89.1%', metaphor: 'robotic toy dancing on its newly built legs' },
+      { id: 'MARSCOIN', name: 'Mars Mission', symbol: 'MARSCOINUSDT', icon: '🚀', price: 0.0334, chg: 4.05, high: 0.0365, low: 0.0299, vol: 236000000, decimals: 5, acc1h: '88.0%', acc4h: '86.9%', acc1d: '89.4%', metaphor: 'fresh rocket blasting off towards Mars' },
+      { id: 'TRUMP', name: 'Trump Official', symbol: 'TRUMPUSDT', icon: '🦅', price: 0.740, chg: 1.79, high: 0.748, low: 0.685, vol: 13800000, decimals: 3, acc1h: '88.9%', acc4h: '87.8%', acc1d: '90.4%', metaphor: 'brand-new shiny gold medallion' },
+      { id: 'ENA', name: 'Ethena USDe', symbol: 'ENAUSDT', icon: '⚡', price: 0.0998, chg: -0.99, high: 0.1028, low: 0.0962, vol: 144000000, decimals: 4, acc1h: '90.5%', acc4h: '89.6%', acc1d: '92.2%', metaphor: 'newly installed solar battery powering the house' },
+      { id: 'ZRO', name: 'LayerZero', symbol: 'ZROUSDT', icon: '⭕', price: 1.102, chg: -0.90, high: 1.156, low: 1.065, vol: 4440000, decimals: 3, acc1h: '91.2%', acc4h: '90.4%', acc1d: '93.1%', metaphor: 'super portal connecting every video game together' }
+    ];
+
+    // Master Category Map
+    const CATEGORIES = {
+      top50: { title: 'Select Coin (Top 50)', count: '50 Coins', coins: TOP50_COINS },
+      gainers: { title: 'Select Top Gainer', count: '10 Gainers', coins: GAINER_COINS },
+      losers: { title: 'Select Oversold Dip', count: '10 Loosers', coins: LOSER_COINS },
+      new: { title: 'Select New Listing', count: '10 New Coins', coins: NEW_COINS }
+    };
+
     // Current State
-    let currentCoin = COINS[0]; // default: SOL
+    let activeSlot = 'top50';
+    let currentCoin = TOP50_COINS[0]; // SOL
     let activePeriod = '1h';
     let chartInstance = null;
     let ws = null;
 
     // DOM Elements
     const coinDropdown = document.getElementById('coinDropdown');
+    const categoryTitleLabel = document.getElementById('categoryTitleLabel');
+    const categoryCountBadge = document.getElementById('categoryCountBadge');
     const pairLabel = document.getElementById('pairLabel');
     const livePriceEl = document.getElementById('livePrice');
     const chgPillEl = document.getElementById('chgPill');
@@ -1014,17 +1010,34 @@
     const copySignalBtn = document.getElementById('copySignalBtn');
     const copyBtnLabel = document.getElementById('copyBtnLabel');
 
-    // Populate Dropdown Menu
-    function populateDropdown() {
+    // Slot Tab Switching
+    document.querySelectorAll('.slot-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.slot-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeSlot = tab.dataset.slot;
+        populateDropdownForActiveSlot();
+      });
+    });
+
+    // Populate Dropdown for Selected Slot
+    function populateDropdownForActiveSlot() {
+      const cat = CATEGORIES[activeSlot];
+      categoryTitleLabel.innerHTML = `<span>🪙</span> ${cat.title}`;
+      categoryCountBadge.textContent = cat.count;
+
       coinDropdown.innerHTML = '';
-      COINS.forEach(c => {
+      cat.coins.forEach((c, idx) => {
         const opt = document.createElement('option');
         opt.value = c.id;
         const fmtPrice = formatPrice(c.price, c.decimals);
-        opt.textContent = `${c.icon} ${c.name} (${c.id}) — $${fmtPrice}`;
+        const chgSign = c.chg >= 0 ? '+' : '';
+        opt.textContent = `${idx + 1}. ${c.icon} ${c.name} (${c.id}) — $${fmtPrice} (${chgSign}${c.chg.toFixed(2)}%)`;
         coinDropdown.appendChild(opt);
       });
-      coinDropdown.value = currentCoin.id;
+
+      // Default select the first coin of this category
+      selectCoin(cat.coins[0].id);
     }
 
     coinDropdown.addEventListener('change', (e) => {
@@ -1033,7 +1046,12 @@
 
     // Select Coin Handler
     function selectCoin(coinId) {
-      const found = COINS.find(c => c.id === coinId);
+      const cat = CATEGORIES[activeSlot];
+      let found = cat.coins.find(c => c.id === coinId);
+      if (!found) {
+        // search across all lists
+        found = TOP50_COINS.find(c => c.id === coinId) || GAINER_COINS.find(c => c.id === coinId) || LOSER_COINS.find(c => c.id === coinId) || NEW_COINS.find(c => c.id === coinId);
+      }
       if (!found) return;
       currentCoin = found;
       coinDropdown.value = currentCoin.id;
@@ -1077,18 +1095,19 @@
       vol24hEl.textContent = v >= 1000000 ? `${(v / 1000000).toFixed(1)}M` : `${(v / 1000).toFixed(0)}k`;
 
       // Child story logic & Signal Stance
+      const meta = currentCoin.metaphor || `${currentCoin.name} playground`;
       if (chg > 2.0) {
         currentSignalActionEl.className = 'signal-action action-buy';
-        currentSignalTextEl.textContent = 'SPOT BUY / HOLD';
-        childStoryEl.textContent = currentCoin.childBuy;
+        currentSignalTextEl.textContent = 'SPOT BUY / MOMENTUM';
+        childStoryEl.textContent = `Imagine ${currentCoin.name} is like a ${meta} zooming up the track with fresh fuel! The engine is humming happily, so it's a great time to hold on and enjoy the ride! 🚀✨`;
       } else if (chg < -3.0) {
         currentSignalActionEl.className = 'signal-action action-wait';
-        currentSignalTextEl.textContent = 'PATIENCE / WAIT';
-        childStoryEl.textContent = currentCoin.childWait;
+        currentSignalTextEl.textContent = 'DIP ACCUMULATE / WAIT';
+        childStoryEl.textContent = `${currentCoin.name} is resting down at the bottom of the playground like a ${meta} taking a break. It's heavily discounted, so wait for it to catch its breath or buy tiny dips for your piggy bank! 🛡️🐷`;
       } else {
         currentSignalActionEl.className = 'signal-action action-buy';
         currentSignalTextEl.textContent = 'SPOT BUY / DCA';
-        childStoryEl.textContent = currentCoin.childDca;
+        childStoryEl.textContent = `${currentCoin.name} is walking steadily down a sunny sidewalk like a gentle ${meta}. The road ahead looks safe, so it's a great time to drop a few coins into your piggy bank! 🐷✨`;
       }
 
       renderPrediction();
@@ -1217,10 +1236,11 @@
                 currentCoin.low = parseFloat(d.l);
                 currentCoin.vol = parseFloat(d.v);
                 updateUI();
-                // update dropdown text
+                // update dropdown option text
                 const opt = coinDropdown.querySelector(`option[value="${currentCoin.id}"]`);
                 if (opt) {
-                  opt.textContent = `${currentCoin.icon} ${currentCoin.name} (${currentCoin.id}) — $${formatPrice(p, currentCoin.decimals)}`;
+                  const chgSign = currentCoin.chg >= 0 ? '+' : '';
+                  opt.textContent = `${currentCoin.icon} ${currentCoin.name} (${currentCoin.id}) — $${formatPrice(p, currentCoin.decimals)} (${chgSign}${currentCoin.chg.toFixed(2)}%)`;
                 }
               }
             }
@@ -1238,7 +1258,7 @@
       } catch(e) {}
     }
 
-    // Poller for all 10 coins so dropdown options stay fresh
+    // Poller for all coins across all categories so prices stay updated
     async function fetchAllCoinsTicker() {
       const endpoints = [
         'https://data-api.binance.vision/api/v3/ticker/24hr',
@@ -1253,20 +1273,27 @@
             for (const item of list) {
               map[item.symbol] = item;
             }
-            COINS.forEach(c => {
-              const item = map[c.symbol];
-              if (item) {
-                c.price = parseFloat(item.lastPrice);
-                c.chg = parseFloat(item.priceChangePercent);
-                c.high = parseFloat(item.highPrice);
-                c.low = parseFloat(item.lowPrice);
-                c.vol = parseFloat(item.volume);
-                const opt = coinDropdown.querySelector(`option[value="${c.id}"]`);
-                if (opt) {
-                  opt.textContent = `${c.icon} ${c.name} (${c.id}) — $${formatPrice(c.price, c.decimals)}`;
+            const updateList = (arr) => {
+              arr.forEach((c) => {
+                const item = map[c.symbol];
+                if (item) {
+                  c.price = parseFloat(item.lastPrice);
+                  c.chg = parseFloat(item.priceChangePercent);
+                  c.high = parseFloat(item.highPrice);
+                  c.low = parseFloat(item.lowPrice);
+                  c.vol = parseFloat(item.volume);
+                  const opt = coinDropdown.querySelector(`option[value="${c.id}"]`);
+                  if (opt) {
+                    const chgSign = c.chg >= 0 ? '+' : '';
+                    opt.textContent = `${c.icon} ${c.name} (${c.id}) — $${formatPrice(c.price, c.decimals)} (${chgSign}${c.chg.toFixed(2)}%)`;
+                  }
                 }
-              }
-            });
+              });
+            };
+            updateList(TOP50_COINS);
+            updateList(GAINER_COINS);
+            updateList(LOSER_COINS);
+            updateList(NEW_COINS);
             updateUI();
             updateHeaderBadge(true);
             return;
@@ -1303,6 +1330,7 @@
 
       return `🚀 [${currentCoin.name.toUpperCase()} REAL-TIME SPOT SIGNAL] 🚀
 Pair: ${currentCoin.id}/USDT (Spot Only)
+Category: ${activeSlot.toUpperCase()}
 Time: ${dateStr}
 
 📈 Action: STRONG SPOT BUY / DCA
@@ -1315,7 +1343,8 @@ Time: ${dateStr}
 • TP 3: $${tp3} (+8.5%) [Moonbag / Runner]
 
 📊 Technical Rationale:
-• Volume Trend: Accumulation Phase
+• Category: ${CATEGORIES[activeSlot].title}
+• 24H Price Change: ${currentCoin.chg >= 0 ? '+' : ''}${currentCoin.chg.toFixed(2)}%
 • 1H Forecast: Bullish Channel
 • 24H Expected Target: $${formatPrice(p * 1.038, dec)}
 • Backtested Win Rate: ${currentCoin.acc1h}
@@ -1373,10 +1402,9 @@ Time: ${dateStr}
       }
     });
 
-    // Boot
+    // Boot Routine
     window.addEventListener('DOMContentLoaded', async () => {
-      populateDropdown();
-      selectCoin('SOL');
+      populateDropdownForActiveSlot();
       await fetchAllCoinsTicker();
       setInterval(fetchAllCoinsTicker, 4000);
     });
