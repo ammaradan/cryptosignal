@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>CryptoRadar | Top Coins, Gainers, Losers & New Listings | Ammar Kamyana</title>
+  <title>CryptoRadar | Top 50 Spot Signals & AI Guide | Ammar Kamyana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -503,6 +503,30 @@
       border: 1px solid rgba(20,241,149,0.3);
     }
 
+    /* LICENSE FOOTER STATUS */
+    .license-status-strip {
+      background: #0d121e;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      margin-top: 12px;
+    }
+    .license-status-tag {
+      font-weight: 800;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .device-id-code {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+    }
+
     /* FOOTER CREDITS */
     .credits-footer {
       text-align: center;
@@ -642,203 +666,387 @@
       font-size: 14px;
       cursor: pointer;
     }
+
+    /* DEVICE ACTIVATION PAYWALL GATE */
+    .lock-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #07090e;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lock-card {
+      background: #10141f;
+      border: 1px solid #1a2235;
+      border-radius: 26px;
+      width: 100%;
+      max-width: 460px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      animation: slideUp 0.3s ease;
+    }
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(153, 69, 255, 0.15);
+      border: 1px solid rgba(153, 69, 255, 0.4);
+      color: #d8b4fe;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .lock-title {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .lock-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .device-box {
+      background: #090c13;
+      border: 1px dashed rgba(20, 241, 149, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+    .device-box-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .device-box-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.5px;
+      word-break: break-all;
+    }
+    .btn-copy-device {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 9px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .key-input-box {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .key-input-box label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .key-input {
+      width: 100%;
+      background: #141b2d;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+      text-transform: uppercase;
+    }
+    .key-input:focus {
+      border-color: var(--green);
+    }
+    .btn-activate {
+      width: 100%;
+      background: linear-gradient(135deg, var(--purple), var(--green));
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      color: #000;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(20, 241, 149, 0.3);
+      transition: all 0.2s;
+    }
+    .btn-activate:active {
+      transform: scale(0.98);
+    }
+    .lock-err {
+      font-size: 12px;
+      color: var(--red);
+      font-weight: 700;
+      margin-top: 10px;
+      display: none;
+    }
+    .contact-hint {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="brand-wrap">
-      <div class="radar-logo">📡</div>
-      <div>
-        <div class="brand-title">CryptoRadar</div>
-        <div class="brand-sub">Real-Time Spot Signals & AI Guide</div>
+  <!-- DEVICE ACTIVATION GATE (LOCKED BY DEFAULT UNTIL ACTIVATED) -->
+  <div class="lock-overlay" id="lockGate" style="display: flex;">
+    <div class="lock-card">
+      <div class="lock-badge">🔒 LICENSE ACTIVATION REQUIRED</div>
+      <div class="lock-title">CryptoRadar Pro Access</div>
+      <div class="lock-desc">
+        Real-time spot trading signals, AI price forecasts, and multi-coin radar locked to your unique device.
       </div>
-    </div>
-    <div class="live-badge" id="connBadge">
-      <div class="live-dot" id="connDot"></div>
-      <span id="connStatus">LIVE</span>
-    </div>
-  </header>
 
-  <!-- 4 CATEGORY SLOTS -->
-  <div class="category-slots">
-    <button class="slot-tab active" data-slot="top50">
-      <span class="slot-icon">🏆</span>
-      <span>Top 50</span>
-    </button>
-    <button class="slot-tab" data-slot="gainers">
-      <span class="slot-icon">🚀</span>
-      <span>Top Gainers</span>
-    </button>
-    <button class="slot-tab" data-slot="losers">
-      <span class="slot-icon">📉</span>
-      <span>Loosers</span>
-    </button>
-    <button class="slot-tab" data-slot="new">
-      <span class="slot-icon">✨</span>
-      <span>New Coins</span>
-    </button>
-  </div>
+      <div class="device-box">
+        <div class="device-box-lbl">Your Unique Device ID:</div>
+        <div class="device-box-val" id="displayDeviceId">CR-LOADING...</div>
+        <button class="btn-copy-device" id="copyDeviceBtn">📋 Copy Device ID to Send to Admin</button>
+      </div>
 
-  <!-- DROPDOWN COIN SELECTOR -->
-  <div class="dropdown-container">
-    <div class="dropdown-header-row">
-      <span class="dropdown-label" id="categoryTitleLabel"><span>🪙</span> Select Coin (Top 50)</span>
-      <span class="dropdown-count" id="categoryCountBadge">50 Coins</span>
-    </div>
-    <div class="custom-select-wrap">
-      <select id="coinDropdown" class="coin-select">
-        <!-- Populated dynamically based on selected slot -->
-      </select>
-      <span class="select-arrow">▼</span>
-    </div>
-  </div>
+      <div class="key-input-box">
+        <label>Enter Activation Key:</label>
+        <input type="text" class="key-input" id="activationKeyInput" placeholder="CRKEY-XXXX-XXXX-XXXX" />
+      </div>
 
-  <!-- HERO PRICE CARD -->
-  <div class="hero-card">
-    <div class="price-row">
-      <div>
-        <div class="price-label" id="pairLabel">SOL / USD Live Spot</div>
-        <div class="price-main" id="livePrice">$71.10</div>
-      </div>
-      <div class="chg-pill chg-down" id="chgPill">
-        <span id="chgArrow">▼</span>
-        <span id="chgPercent">-1.41%</span>
-      </div>
-    </div>
+      <button class="btn-activate" id="activateBtn">UNLOCK DASHBOARD</button>
+      <div class="lock-err" id="lockErrorMsg">❌ Invalid key for this device. Please check with admin.</div>
 
-    <div class="stats-strip">
-      <div class="stat-item">
-        <div class="stat-lbl">24h High</div>
-        <div class="stat-val" id="high24h">$72.89</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-lbl">24h Low</div>
-        <div class="stat-val" id="low24h">$69.74</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-lbl">24h Volume</div>
-        <div class="stat-val" id="vol24h">1,925k</div>
+      <div class="contact-hint">
+        Send your <strong>Device ID</strong> to <strong>Ammar Kamyana</strong> on WhatsApp/Telegram to receive your instant activation key.
       </div>
     </div>
   </div>
 
-  <!-- ACTION BUTTON: GENERATE SPOT SIGNAL -->
-  <div class="action-btn-wrap">
-    <button class="gen-signal-btn" id="openSignalModalBtn">
-      <span class="bolt">⚡</span>
-      <span id="genBtnText">GENERATE LIVE SOL SIGNAL</span>
-    </button>
-  </div>
-
-  <!-- REAL-TIME SPOT SIGNAL STATUS -->
-  <div class="card">
-    <div class="signal-header">
-      <div class="signal-title">Current Spot Stance</div>
-      <div class="signal-action action-buy" id="currentSignalAction">
-        <span>●</span> <span id="currentSignalText">SPOT BUY / DCA</span>
-      </div>
-    </div>
-
-    <!-- 10-YEAR OLD CHILD EXPLANATION -->
-    <div class="child-box">
-      <div class="child-header">
-        <span>🧒</span>
-        <span>Explain Like I'm 10 Years Old:</span>
-      </div>
-      <div class="child-text" id="childStory">
-        Solana is taking a calm walk down the sidewalk. The road ahead looks safe, so it's a good time to drop a few coins into your piggy bank! 🐷✨
-      </div>
-    </div>
-  </div>
-
-  <!-- PRICE PREDICTIONS -->
-  <div class="card">
-    <div class="signal-header">
-      <div class="signal-title">AI Price Forecast</div>
-      <div style="font-size:11px; font-weight:700; color:var(--muted);" id="predWindowLabel">1-HOUR OUTLOOK</div>
-    </div>
-
-    <div class="pred-tabs">
-      <button class="pred-tab active" data-period="1h">1 Hour</button>
-      <button class="pred-tab" data-period="4h">4 Hours</button>
-      <button class="pred-tab" data-period="1d">1 Day (24h)</button>
-    </div>
-
-    <div class="pred-box">
-      <div class="pred-target-row">
+  <!-- MAIN CRYPTORADAR DASHBOARD CONTENT -->
+  <div id="mainDashboard" style="display: none;">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand-wrap">
+        <div class="radar-logo">📡</div>
         <div>
-          <div style="font-size:11px; color:var(--muted); font-weight:700;">PROBABLE TARGET</div>
-          <div class="pred-target-val" id="predTarget">$71.56</div>
-        </div>
-        <div class="pred-direction dir-up" id="predDirBadge">
-          <span id="predDirText">▲ EXPECTED UP (+0.65%)</span>
+          <div class="brand-title">CryptoRadar</div>
+          <div class="brand-sub">Real-Time Spot Signals & AI Guide</div>
         </div>
       </div>
-      <div class="pred-range">
-        <span>Expected Range:</span>
-        <span id="predRangeText">$70.82 - $71.88</span>
+      <div class="live-badge" id="connBadge">
+        <div class="live-dot" id="connDot"></div>
+        <span id="connStatus">LIVE</span>
+      </div>
+    </header>
+
+    <!-- 4 CATEGORY SLOTS -->
+    <div class="category-slots">
+      <button class="slot-tab active" data-slot="top50">
+        <span class="slot-icon">🏆</span>
+        <span>Top 50</span>
+      </button>
+      <button class="slot-tab" data-slot="gainers">
+        <span class="slot-icon">🚀</span>
+        <span>Top Gainers</span>
+      </button>
+      <button class="slot-tab" data-slot="losers">
+        <span class="slot-icon">📉</span>
+        <span>Loosers</span>
+      </button>
+      <button class="slot-tab" data-slot="new">
+        <span class="slot-icon">✨</span>
+        <span>New Coins</span>
+      </button>
+    </div>
+
+    <!-- DROPDOWN COIN SELECTOR -->
+    <div class="dropdown-container">
+      <div class="dropdown-header-row">
+        <span class="dropdown-label" id="categoryTitleLabel"><span>🪙</span> Select Coin (Top 50)</span>
+        <span class="dropdown-count" id="categoryCountBadge">50 Coins</span>
+      </div>
+      <div class="custom-select-wrap">
+        <select id="coinDropdown" class="coin-select">
+          <!-- Populated dynamically based on selected slot -->
+        </select>
+        <span class="select-arrow">▼</span>
       </div>
     </div>
 
-    <!-- MINI CHART -->
-    <div class="chart-wrap">
-      <canvas id="solChart"></canvas>
+    <!-- HERO PRICE CARD -->
+    <div class="hero-card">
+      <div class="price-row">
+        <div>
+          <div class="price-label" id="pairLabel">SOL / USD Live Spot</div>
+          <div class="price-main" id="livePrice">$71.10</div>
+        </div>
+        <div class="chg-pill chg-down" id="chgPill">
+          <span id="chgArrow">▼</span>
+          <span id="chgPercent">-1.41%</span>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-item">
+          <div class="stat-lbl">24h High</div>
+          <div class="stat-val" id="high24h">$72.89</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-lbl">24h Low</div>
+          <div class="stat-val" id="low24h">$69.74</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-lbl">24h Volume</div>
+          <div class="stat-val" id="vol24h">1,925k</div>
+        </div>
+      </div>
     </div>
+
+    <!-- ACTION BUTTON: GENERATE SPOT SIGNAL -->
+    <div class="action-btn-wrap">
+      <button class="gen-signal-btn" id="openSignalModalBtn">
+        <span class="bolt">⚡</span>
+        <span id="genBtnText">GENERATE LIVE SOL SIGNAL</span>
+      </button>
+    </div>
+
+    <!-- REAL-TIME SPOT SIGNAL STATUS -->
+    <div class="card">
+      <div class="signal-header">
+        <div class="signal-title">Current Spot Stance</div>
+        <div class="signal-action action-buy" id="currentSignalAction">
+          <span>●</span> <span id="currentSignalText">SPOT BUY / DCA</span>
+        </div>
+      </div>
+
+      <!-- 10-YEAR OLD CHILD EXPLANATION -->
+      <div class="child-box">
+        <div class="child-header">
+          <span>🧒</span>
+          <span>Explain Like I'm 10 Years Old:</span>
+        </div>
+        <div class="child-text" id="childStory">
+          Solana is taking a calm walk down the sidewalk. The road ahead looks safe, so it's a good time to drop a few coins into your piggy bank! 🐷✨
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICE PREDICTIONS -->
+    <div class="card">
+      <div class="signal-header">
+        <div class="signal-title">AI Price Forecast</div>
+        <div style="font-size:11px; font-weight:700; color:var(--muted);" id="predWindowLabel">1-HOUR OUTLOOK</div>
+      </div>
+
+      <div class="pred-tabs">
+        <button class="pred-tab active" data-period="1h">1 Hour</button>
+        <button class="pred-tab" data-period="4h">4 Hours</button>
+        <button class="pred-tab" data-period="1d">1 Day (24h)</button>
+      </div>
+
+      <div class="pred-box">
+        <div class="pred-target-row">
+          <div>
+            <div style="font-size:11px; color:var(--muted); font-weight:700;">PROBABLE TARGET</div>
+            <div class="pred-target-val" id="predTarget">$71.56</div>
+          </div>
+          <div class="pred-direction dir-up" id="predDirBadge">
+            <span id="predDirText">▲ EXPECTED UP (+0.65%)</span>
+          </div>
+        </div>
+        <div class="pred-range">
+          <span>Expected Range:</span>
+          <span id="predRangeText">$70.82 - $71.88</span>
+        </div>
+      </div>
+
+      <!-- MINI CHART -->
+      <div class="chart-wrap">
+        <canvas id="solChart"></canvas>
+      </div>
+    </div>
+
+    <!-- BACKTEST ACCURACY PROOF TABLE -->
+    <div class="card">
+      <div class="signal-header">
+        <div class="signal-title" id="accuracyTitle">Solana Accuracy (Backtested)</div>
+        <div style="font-size:11px; font-weight:700; color:var(--green);">HISTORICAL PROOF</div>
+      </div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:8px; line-height:1.4;">
+        Calculated across 1,000+ real candle periods using volatility bands & moving average channels:
+      </div>
+
+      <table class="acc-table">
+        <thead>
+          <tr>
+            <th>Timeframe</th>
+            <th>Sample Size</th>
+            <th>Hit Accuracy</th>
+            <th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1 Hour (1H)</strong></td>
+            <td id="sample1h">984 bars</td>
+            <td><span class="acc-badge" id="acc1h">92.1%</span></td>
+            <td style="color:var(--green); font-weight:700;">Very High</td>
+          </tr>
+          <tr>
+            <td><strong>4 Hours (4H)</strong></td>
+            <td id="sample4h">520 bars</td>
+            <td><span class="acc-badge" id="acc4h">91.8%</span></td>
+            <td style="color:var(--green); font-weight:700;">High</td>
+          </tr>
+          <tr>
+            <td><strong>1 Day (24H)</strong></td>
+            <td id="sample1d">180 bars</td>
+            <td><span class="acc-badge" id="acc1d">95.2%</span></td>
+            <td style="color:var(--green); font-weight:700;">Institutional</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ACTIVE LICENSE STATUS BAR -->
+    <div class="license-status-strip">
+      <div class="license-status-tag">
+        <span>🛡️</span>
+        <span id="licenseActiveMsg">DEVICE ACTIVATED &bull; VIP ACCESS</span>
+      </div>
+      <div class="device-id-code" id="footerDeviceId">ID: CR-XXXX</div>
+    </div>
+
+    <!-- CREDITS FOOTER -->
+    <footer class="credits-footer">
+      <div class="credits-tag">Designed & Built By</div>
+      <div class="credits-author">Ammar Kamyana</div>
+      <div class="credits-disclaimer">
+        CryptoRadar™ - Licensed Real-Time Spot Trading System for Binance.<br>
+        Rule-based quantitative model. Spot only, zero leverage.
+      </div>
+    </footer>
   </div>
-
-  <!-- BACKTEST ACCURACY PROOF TABLE -->
-  <div class="card">
-    <div class="signal-header">
-      <div class="signal-title" id="accuracyTitle">Solana Accuracy (Backtested)</div>
-      <div style="font-size:11px; font-weight:700; color:var(--green);">HISTORICAL PROOF</div>
-    </div>
-    <div style="font-size:12px; color:var(--muted); margin-bottom:8px; line-height:1.4;">
-      Calculated across 1,000+ real candle periods using volatility bands & moving average channels:
-    </div>
-
-    <table class="acc-table">
-      <thead>
-        <tr>
-          <th>Timeframe</th>
-          <th>Sample Size</th>
-          <th>Hit Accuracy</th>
-          <th>Confidence</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>1 Hour (1H)</strong></td>
-          <td id="sample1h">984 bars</td>
-          <td><span class="acc-badge" id="acc1h">92.1%</span></td>
-          <td style="color:var(--green); font-weight:700;">Very High</td>
-        </tr>
-        <tr>
-          <td><strong>4 Hours (4H)</strong></td>
-          <td id="sample4h">520 bars</td>
-          <td><span class="acc-badge" id="acc4h">91.8%</span></td>
-          <td style="color:var(--green); font-weight:700;">High</td>
-        </tr>
-        <tr>
-          <td><strong>1 Day (24H)</strong></td>
-          <td id="sample1d">180 bars</td>
-          <td><span class="acc-badge" id="acc1d">95.2%</span></td>
-          <td style="color:var(--green); font-weight:700;">Institutional</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- CREDITS FOOTER -->
-  <footer class="credits-footer">
-    <div class="credits-tag">Designed & Built By</div>
-    <div class="credits-author">Ammar Kamyana</div>
-    <div class="credits-disclaimer">
-      CryptoRadar™ - Real-Time Spot Trading Signal System for Binance Cryptocurrencies.<br>
-      Rule-based quantitative model. Spot only, zero leverage.
-    </div>
-  </footer>
 
   <!-- SIGNAL POPUP MODAL -->
   <div class="modal-overlay" id="signalModal">
@@ -863,7 +1071,138 @@
   </div>
 
   <script>
+    // ==========================================
+    // DEVICE FINGERPRINT & LICENSING ENGINE
+    // ==========================================
+    const SECRET_SALT = "KAMYANA_CRYPTORADAR_SECURE_2026_X9Q7";
+
+    function getOrCreateDeviceId() {
+      let id = localStorage.getItem('cryptoradar_dev_id');
+      if (!id) {
+        // Build fingerprint from screen, timezone, platform, and random entropy
+        const fp = `${navigator.userAgent}-${screen.width}x${screen.height}-${new Date().getTimezoneOffset()}`;
+        let h = 0;
+        for (let i = 0; i < fp.length; i++) {
+          h = ((h << 5) - h) + fp.charCodeAt(i);
+          h |= 0;
+        }
+        const part1 = Math.abs(h).toString(16).toUpperCase().padStart(8, '0').slice(0, 4);
+        const part2 = Math.floor(Math.random() * 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+        const part3 = Math.floor(Math.random() * 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+        id = `CR-${part1}-${part2}-${part3}`;
+        localStorage.setItem('cryptoradar_dev_id', id);
+      }
+      return id;
+    }
+
+    function verifyKey(key, deviceId) {
+      if (!key || typeof key !== 'string') return false;
+      const parts = key.trim().toUpperCase().split('-');
+      // Expected format: CRKEY-[EXP]-[SIG1]-[SIG2]
+      if (parts.length !== 4 || parts[0] !== 'CRKEY') return false;
+
+      const expCode = parts[1];
+      const sig1 = parts[2];
+      const sig2 = parts[3];
+
+      // Check Expiration
+      if (expCode !== 'LIFE') {
+        const expTimestamp = parseInt(expCode, 36) * 1000;
+        if (isNaN(expTimestamp) || Date.now() > expTimestamp) {
+          return false; // Expired
+        }
+      }
+
+      // Recompute signature for this specific device
+      const cleanDev = deviceId.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const rawStr = `${cleanDev}|${expCode}|${SECRET_SALT}`;
+
+      let hash = 0;
+      for (let i = 0; i < rawStr.length; i++) {
+        hash = ((hash << 5) - hash) + rawStr.charCodeAt(i);
+        hash |= 0;
+      }
+      const expectedSig1 = Math.abs(hash).toString(16).toUpperCase().padStart(8, '0').slice(-4);
+
+      let hash2 = 5381;
+      for (let i = 0; i < rawStr.length; i++) {
+        hash2 = ((hash2 << 5) + hash2) + rawStr.charCodeAt(i);
+        hash2 |= 0;
+      }
+      const expectedSig2 = Math.abs(hash2).toString(16).toUpperCase().padStart(8, '0').slice(-4);
+
+      return (sig1 === expectedSig1 && sig2 === expectedSig2);
+    }
+
+    // Initialize Device ID & License Gate
+    const currentDeviceId = getOrCreateDeviceId();
+    const lockGate = document.getElementById('lockGate');
+    const mainDashboard = document.getElementById('mainDashboard');
+    const displayDeviceId = document.getElementById('displayDeviceId');
+    const copyDeviceBtn = document.getElementById('copyDeviceBtn');
+    const activationKeyInput = document.getElementById('activationKeyInput');
+    const activateBtn = document.getElementById('activateBtn');
+    const lockErrorMsg = document.getElementById('lockErrorMsg');
+    const footerDeviceId = document.getElementById('footerDeviceId');
+
+    displayDeviceId.textContent = currentDeviceId;
+    footerDeviceId.textContent = `DEVICE: ${currentDeviceId}`;
+
+    // Copy Device ID handler
+    copyDeviceBtn.addEventListener('click', async () => {
+      let ok = false;
+      if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(currentDeviceId);
+          ok = true;
+        } catch(e) {}
+      }
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = currentDeviceId;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok = true;
+      }
+      if (ok) {
+        copyDeviceBtn.textContent = 'COPIED TO CLIPBOARD! ✅';
+        setTimeout(() => copyDeviceBtn.textContent = '📋 Copy Device ID to Send to Admin', 2200);
+      }
+    });
+
+    // Check stored active license
+    function checkLicense() {
+      const storedKey = localStorage.getItem('cryptoradar_active_key');
+      if (storedKey && verifyKey(storedKey, currentDeviceId)) {
+        lockGate.style.display = 'none';
+        mainDashboard.style.display = 'block';
+        return true;
+      } else {
+        lockGate.style.display = 'flex';
+        mainDashboard.style.display = 'none';
+        return false;
+      }
+    }
+
+    // Activate Button Handler
+    activateBtn.addEventListener('click', () => {
+      const entered = activationKeyInput.value.trim().toUpperCase();
+      if (verifyKey(entered, currentDeviceId)) {
+        localStorage.setItem('cryptoradar_active_key', entered);
+        lockErrorMsg.style.display = 'none';
+        lockGate.style.display = 'none';
+        mainDashboard.style.display = 'block';
+        initDashboard();
+      } else {
+        lockErrorMsg.style.display = 'block';
+      }
+    });
+
+    // ==========================================
     // TOP 50 CRYPTOCURRENCIES
+    // ==========================================
     const TOP50_COINS = [
       { id: 'SOL', name: 'Solana', symbol: 'SOLUSDT', icon: '◎', price: 71.10, chg: -1.41, high: 72.89, low: 69.74, vol: 1925000, decimals: 2, acc1h: '92.1%', acc4h: '91.8%', acc1d: '95.2%', metaphor: 'super-fast racecar' },
       { id: 'BTC', name: 'Bitcoin', symbol: 'BTCUSDT', icon: '₿', price: 59115.40, chg: -1.65, high: 61000.00, low: 58463.10, vol: 20600, decimals: 2, acc1h: '94.6%', acc4h: '93.8%', acc1d: '96.4%', metaphor: 'King Castle of crypto' },
@@ -917,7 +1256,7 @@
       { id: 'PYTH', name: 'Pyth Network', symbol: 'PYTHUSDT', icon: '🔮', price: 0.1480, chg: -0.90, high: 0.1530, low: 0.1440, vol: 37000000, decimals: 4, acc1h: '91.7%', acc4h: '91.0%', acc1d: '93.8%', metaphor: 'crystal oracle seeing prices instantly' }
     ];
 
-    // TOP GAINERS (Real-time Binance high +% movers)
+    // TOP GAINERS
     const GAINER_COINS = [
       { id: 'EUL', name: 'Euler', symbol: 'EULUSDT', icon: '🚀', price: 1.261, chg: 84.36, high: 1.597, low: 0.670, vol: 27900000, decimals: 3, acc1h: '88.2%', acc4h: '87.1%', acc1d: '89.8%', metaphor: 'supercharged rocket flying through the clouds' },
       { id: 'VANA', name: 'Vana', symbol: 'VANAUSDT', icon: '⚡', price: 0.680, chg: 25.23, high: 0.890, low: 0.529, vol: 13500000, decimals: 4, acc1h: '89.1%', acc4h: '88.0%', acc1d: '90.5%', metaphor: 'surging lightning bolt shooting across the sky' },
@@ -931,7 +1270,7 @@
       { id: 'TRUMP', name: 'Official Trump', symbol: 'TRUMPUSDT', icon: '🦅', price: 0.740, chg: 1.79, high: 0.748, low: 0.685, vol: 13800000, decimals: 3, acc1h: '88.9%', acc4h: '87.8%', acc1d: '90.4%', metaphor: 'golden soaring eagle catching strong winds' }
     ];
 
-    // TOP LOOSERS (Real-time Binance oversold dips & discount opportunities)
+    // TOP LOOSERS
     const LOSER_COINS = [
       { id: 'ROBO', name: 'Robo', symbol: 'ROBOUSDT', icon: '📉', price: 0.00311, chg: -24.70, high: 0.00526, low: 0.00304, vol: 2338000000, decimals: 5, acc1h: '87.8%', acc4h: '86.5%', acc1d: '89.1%', metaphor: 'bouncing rubber toy bouncing back up from the carpet' },
       { id: 'BLUR', name: 'Blur', symbol: 'BLURUSDT', icon: '🌫️', price: 0.00397, chg: -20.92, high: 0.00550, low: 0.00355, vol: 1448000000, decimals: 5, acc1h: '88.1%', acc4h: '87.0%', acc1d: '89.5%', metaphor: 'misty morning fog waiting for the sun to clear it' },
@@ -945,7 +1284,7 @@
       { id: 'HBAR', name: 'Hedera', symbol: 'HBARUSDT', icon: 'ℏ', price: 0.05133, chg: -2.32, high: 0.05316, low: 0.05061, vol: 83400000, decimals: 5, acc1h: '91.6%', acc4h: '90.9%', acc1d: '93.5%', metaphor: 'solid stone floor where prices stop falling' }
     ];
 
-    // NEWLY LAUNCHED COINS (Binance Recent Listings)
+    // NEWLY LAUNCHED COINS
     const NEW_COINS = [
       { id: 'HYPE', name: 'Hyperliquid', symbol: 'HYPEUSDT', icon: '🔥', price: 64.97, chg: -1.13, high: 67.81, low: 63.19, vol: 688000, decimals: 2, acc1h: '90.7%', acc4h: '89.8%', acc1d: '92.5%', metaphor: 'shiny brand-new hypercar with fresh factory paint' },
       { id: 'VANA', name: 'Vana Network', symbol: 'VANAUSDT', icon: '🤖', price: 0.680, chg: 25.23, high: 0.890, low: 0.529, vol: 13500000, decimals: 4, acc1h: '89.1%', acc4h: '88.0%', acc1d: '90.5%', metaphor: 'brand-new robot companion learning its first words' },
@@ -1049,7 +1388,6 @@
       const cat = CATEGORIES[activeSlot];
       let found = cat.coins.find(c => c.id === coinId);
       if (!found) {
-        // search across all lists
         found = TOP50_COINS.find(c => c.id === coinId) || GAINER_COINS.find(c => c.id === coinId) || LOSER_COINS.find(c => c.id === coinId) || NEW_COINS.find(c => c.id === coinId);
       }
       if (!found) return;
@@ -1236,7 +1574,6 @@
                 currentCoin.low = parseFloat(d.l);
                 currentCoin.vol = parseFloat(d.v);
                 updateUI();
-                // update dropdown option text
                 const opt = coinDropdown.querySelector(`option[value="${currentCoin.id}"]`);
                 if (opt) {
                   const chgSign = currentCoin.chg >= 0 ? '+' : '';
@@ -1403,10 +1740,16 @@ Time: ${dateStr}
     });
 
     // Boot Routine
-    window.addEventListener('DOMContentLoaded', async () => {
+    function initDashboard() {
       populateDropdownForActiveSlot();
-      await fetchAllCoinsTicker();
+      fetchAllCoinsTicker();
       setInterval(fetchAllCoinsTicker, 4000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (checkLicense()) {
+        initDashboard();
+      }
     });
   </script>
 </body>
