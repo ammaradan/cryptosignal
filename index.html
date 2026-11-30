@@ -131,11 +131,11 @@
       50% { opacity: 0.3; transform: scale(0.8); }
     }
 
-    /* 4 CATEGORY SLOTS TABS */
+    /* 5 CATEGORY SLOTS TABS */
     .category-slots {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
       margin-bottom: 12px;
       background: #090c13;
       padding: 5px;
@@ -143,12 +143,12 @@
       border: 1px solid var(--card-border);
     }
     .slot-tab {
-      padding: 9px 4px;
+      padding: 8px 2px;
       text-align: center;
       background: transparent;
       border: none;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       border-radius: 11px;
       cursor: pointer;
@@ -157,6 +157,7 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
+      white-space: nowrap;
     }
     .slot-tab span.slot-icon {
       font-size: 14px;
@@ -178,6 +179,11 @@
     .slot-tab.active[data-slot="new"] {
       border-color: rgba(56, 189, 248, 0.4);
       color: var(--blue);
+    }
+    .slot-tab.active[data-slot="xau"] {
+      border-color: rgba(255, 215, 0, 0.5);
+      color: #ffd700;
+      background: rgba(255, 215, 0, 0.1);
     }
     .slot-tab.active[data-slot="top100"] {
       border-color: rgba(153, 69, 255, 0.4);
@@ -975,15 +981,19 @@
       </div>
     </header>
 
-    <!-- 4 CATEGORY SLOTS -->
+    <!-- 5 CATEGORY SLOTS -->
     <div class="category-slots">
       <button class="slot-tab active" data-slot="top100">
         <span class="slot-icon">🏆</span>
         <span>Top 100</span>
       </button>
+      <button class="slot-tab" data-slot="xau">
+        <span class="slot-icon">🪙</span>
+        <span>XAU Gold</span>
+      </button>
       <button class="slot-tab" data-slot="gainers">
         <span class="slot-icon">🚀</span>
-        <span>Top Gainers</span>
+        <span>Gainers</span>
       </button>
       <button class="slot-tab" data-slot="losers">
         <span class="slot-icon">📉</span>
@@ -991,7 +1001,7 @@
       </button>
       <button class="slot-tab" data-slot="new">
         <span class="slot-icon">✨</span>
-        <span>New Coins</span>
+        <span>New</span>
       </button>
     </div>
 
@@ -1558,6 +1568,7 @@
     // Master Category Map
     const CATEGORIES = {
       top100: { title: 'Select Coin (Top 100)', count: '100 Coins', coins: TOP100_COINS },
+      xau: { title: 'Select Gold Asset (XAU)', count: '4 Gold Assets', coins: XAU_COINS },
       gainers: { title: 'Select Top Gainer', count: '10 Gainers', coins: GAINER_COINS },
       losers: { title: 'Select Oversold Dip', count: '10 Loosers', coins: LOSER_COINS },
       new: { title: 'Select New Listing', count: '10 New Coins', coins: NEW_COINS }
@@ -1647,7 +1658,7 @@
       const cat = CATEGORIES[activeSlot];
       let found = cat.coins.find(c => c.id === coinId);
       if (!found) {
-        found = TOP100_COINS.find(c => c.id === coinId) || GAINER_COINS.find(c => c.id === coinId) || LOSER_COINS.find(c => c.id === coinId) || NEW_COINS.find(c => c.id === coinId);
+        found = TOP100_COINS.find(c => c.id === coinId) || XAU_COINS.find(c => c.id === coinId) || GAINER_COINS.find(c => c.id === coinId) || LOSER_COINS.find(c => c.id === coinId) || NEW_COINS.find(c => c.id === coinId);
       }
       if (!found) return;
       currentCoin = found;
@@ -1887,6 +1898,7 @@
               });
             };
             updateList(TOP100_COINS);
+            updateList(XAU_COINS);
             updateList(GAINER_COINS);
             updateList(LOSER_COINS);
             updateList(NEW_COINS);
