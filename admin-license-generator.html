@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CryptoRadar | Admin License Key Generator (Private)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090e;
+      --card: #10141f;
+      --card-border: #1a2235;
+      --green: #14F195;
+      --purple: #9945FF;
+      --text: #ffffff;
+      --muted: #8899ac;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(153, 69, 255, 0.15);
+      border: 1px solid rgba(153, 69, 255, 0.4);
+      color: #d8b4fe;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    input, select {
+      width: 100%;
+      background: #141b2d;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+      margin-bottom: 16px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    input:focus, select:focus {
+      border-color: var(--green);
+    }
+    button.btn-gen {
+      width: 100%;
+      background: linear-gradient(135deg, var(--purple), var(--green));
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      color: #000;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(20, 241, 149, 0.3);
+      transition: all 0.2s;
+    }
+    button.btn-gen:active {
+      transform: scale(0.98);
+    }
+    .result-box {
+      margin-top: 20px;
+      padding: 18px;
+      background: #090c13;
+      border: 1px solid var(--green);
+      border-radius: 14px;
+      display: none;
+    }
+    .res-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .key-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      word-break: break-all;
+      user-select: all;
+      background: #121724;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .btn-copy {
+      width: 100%;
+      background: var(--green);
+      color: #07090e;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="badge">OWNER ADMIN TOOL</div>
+    <h1>CryptoRadar License Generator</h1>
+    <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">Generate device-locked activation keys after receiving customer payments</p>
+  </div>
+
+  <div class="card">
+    <label>1. Client's Device ID (Customer provides this from their screen)</label>
+    <input type="text" id="deviceIdInput" placeholder="e.g. CR-A8F2-7B9C-4E1D" autocomplete="off" />
+
+    <label>2. Client Name or WhatsApp/Email</label>
+    <input type="text" id="clientNameInput" placeholder="e.g. John Doe / +92 300 1234567" />
+
+    <label>3. License Plan Duration</label>
+    <select id="durationSelect">
+      <option value="30">1 Month Access (30 Days)</option>
+      <option value="90">3 Months Access (90 Days)</option>
+      <option value="180">6 Months Access (180 Days)</option>
+      <option value="365">1 Year Access (365 Days)</option>
+      <option value="9999" selected>Lifetime VIP Access</option>
+    </select>
+
+    <button class="btn-gen" id="generateBtn">
+      <span>🔐</span>
+      <span>GENERATE DEVICE-LOCKED KEY</span>
+    </button>
+
+    <div class="result-box" id="resultBox">
+      <div class="res-label">✅ Official Activation Key Generated:</div>
+      <div class="key-display" id="keyDisplay">---</div>
+      <button class="btn-copy" id="copyKeyBtn">📋 COPY KEY FOR CUSTOMER</button>
+      <div style="font-size:11px; color:var(--muted); margin-top:8px; line-height:1.4;">
+        Send this key to your customer on WhatsApp/Email. It will <strong>only unlock on their specific device</strong> and will not work on anyone else's phone or computer.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    CryptoRadar Licensing Engine &bull; Private Admin Utility &bull; Ammar Kamyana
+  </div>
+
+  <script>
+    // SECRET SALT (Known only by Ammar Kamyana and embedded in verification algorithm)
+    const SECRET_SALT = "KAMYANA_CRYPTORADAR_SECURE_2026_X9Q7";
+
+    function generateKey(deviceId, days) {
+      const cleanDev = deviceId.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!cleanDev || cleanDev.length < 8) {
+        alert("Please enter a valid Device ID provided by the customer.");
+        return null;
+      }
+
+      // Expiry timestamp
+      const expDays = parseInt(days, 10);
+      let expCode = "LIFE";
+      if (expDays < 9000) {
+        const expDate = Date.now() + (expDays * 24 * 60 * 60 * 1000);
+        expCode = Math.floor(expDate / 1000).toString(36).toUpperCase();
+      }
+
+      // Hash generation based on Device ID + Salt + Expiry
+      const rawStr = `${cleanDev}|${expCode}|${SECRET_SALT}`;
+      let hash = 0;
+      for (let i = 0; i < rawStr.length; i++) {
+        hash = ((hash << 5) - hash) + rawStr.charCodeAt(i);
+        hash |= 0;
+      }
+      const sig1 = Math.abs(hash).toString(16).toUpperCase().padStart(8, '0').slice(-4);
+      
+      let hash2 = 5381;
+      for (let i = 0; i < rawStr.length; i++) {
+        hash2 = ((hash2 << 5) + hash2) + rawStr.charCodeAt(i);
+        hash2 |= 0;
+      }
+      const sig2 = Math.abs(hash2).toString(16).toUpperCase().padStart(8, '0').slice(-4);
+
+      // Final format: CRKEY-[EXP]-[SIG1]-[SIG2]
+      return `CRKEY-${expCode}-${sig1}-${sig2}`;
+    }
+
+    const deviceIdInput = document.getElementById('deviceIdInput');
+    const durationSelect = document.getElementById('durationSelect');
+    const generateBtn = document.getElementById('generateBtn');
+    const resultBox = document.getElementById('resultBox');
+    const keyDisplay = document.getElementById('keyDisplay');
+    const copyKeyBtn = document.getElementById('copyKeyBtn');
+
+    generateBtn.addEventListener('click', () => {
+      const devId = deviceIdInput.value;
+      const key = generateKey(devId, durationSelect.value);
+      if (key) {
+        keyDisplay.textContent = key;
+        resultBox.style.display = 'block';
+        copyKeyBtn.textContent = '📋 COPY KEY FOR CUSTOMER';
+      }
+    });
+
+    copyKeyBtn.addEventListener('click', async () => {
+      const k = keyDisplay.textContent;
+      let ok = false;
+      if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(k);
+          ok = true;
+        } catch(e) {}
+      }
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = k;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok = true;
+      }
+      if (ok) {
+        copyKeyBtn.textContent = 'COPIED TO CLIPBOARD! ✅';
+        setTimeout(() => copyKeyBtn.textContent = '📋 COPY KEY FOR CUSTOMER', 2000);
+      }
+    });
+  </script>
+</body>
+</html>

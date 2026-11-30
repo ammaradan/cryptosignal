@@ -32,6 +32,41 @@
       overflow-x: hidden;
     }
 
+    /* DEMO MODE BANNER */
+    .demo-banner {
+      background: linear-gradient(135deg, rgba(255, 165, 2, 0.2) 0%, rgba(255, 71, 87, 0.2) 100%);
+      border: 1px solid rgba(255, 165, 2, 0.5);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      animation: pulseDemo 2s infinite;
+    }
+    @keyframes pulseDemo {
+      0%, 100% { border-color: rgba(255, 165, 2, 0.5); }
+      50% { border-color: rgba(255, 71, 87, 0.8); }
+    }
+    .demo-banner-txt {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffbe76;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .demo-timer {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 900;
+      font-size: 13px;
+      color: #ffffff;
+      background: rgba(0,0,0,0.5);
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
     /* TOP HEADER */
     .header {
       display: flex;
@@ -809,6 +844,15 @@
       color: var(--muted);
       line-height: 1.4;
     }
+    .demo-hint-box {
+      margin-top: 14px;
+      padding: 10px;
+      background: rgba(255, 165, 2, 0.1);
+      border: 1px dashed rgba(255, 165, 2, 0.4);
+      border-radius: 10px;
+      font-size: 11.5px;
+      color: #ffbe76;
+    }
   </style>
 </head>
 <body>
@@ -829,21 +873,35 @@
       </div>
 
       <div class="key-input-box">
-        <label>Enter Activation Key:</label>
-        <input type="text" class="key-input" id="activationKeyInput" placeholder="CRKEY-XXXX-XXXX-XXXX" />
+        <label>Enter Activation Key (or Demo Key):</label>
+        <input type="text" class="key-input" id="activationKeyInput" placeholder="Enter License or DEMO30" />
       </div>
 
       <button class="btn-activate" id="activateBtn">UNLOCK DASHBOARD</button>
       <div class="lock-err" id="lockErrorMsg">❌ Invalid key for this device. Please check with admin.</div>
 
+      <div class="demo-hint-box">
+        💡 <strong>Try 30-Minute Free Demo:</strong> Enter code <strong style="color:#fff; font-family:'JetBrains Mono';">DEMO30</strong> to preview live charts and prices without device lock!
+      </div>
+
       <div class="contact-hint">
-        Send your <strong>Device ID</strong> to <strong>Ammar Kamyana</strong> on WhatsApp/Telegram to receive your instant activation key.
+        For full signal generation access, send your <strong>Device ID</strong> to <strong>Ammar Kamyana</strong> to receive your permanent license key.
       </div>
     </div>
   </div>
 
   <!-- MAIN CRYPTORADAR DASHBOARD CONTENT -->
   <div id="mainDashboard" style="display: none;">
+    
+    <!-- 30-MIN DEMO COUNTDOWN BANNER -->
+    <div class="demo-banner" id="demoBanner">
+      <div class="demo-banner-txt">
+        <span>⏱️</span>
+        <span>DEMO PREVIEW MODE:</span>
+      </div>
+      <div class="demo-timer" id="demoTimer">30:00</div>
+    </div>
+
     <!-- HEADER -->
     <header class="header">
       <div class="brand-wrap">
@@ -1031,7 +1089,7 @@
     <!-- ACTIVE LICENSE STATUS BAR -->
     <div class="license-status-strip">
       <div class="license-status-tag">
-        <span>🛡️</span>
+        <span id="licenseIcon">🛡️</span>
         <span id="licenseActiveMsg">DEVICE ACTIVATED &bull; VIP ACCESS</span>
       </div>
       <div class="device-id-code" id="footerDeviceId">ID: CR-XXXX</div>
@@ -1052,7 +1110,7 @@
   <div class="modal-overlay" id="signalModal">
     <div class="modal-card">
       <button class="modal-close" id="closeModalBtn">&times;</button>
-      <div class="modal-header-tag">Live Spot Market Signal</div>
+      <div class="modal-header-tag" id="modalTag">Live Spot Market Signal</div>
       <div class="modal-title">
         <span id="modalCoinIcon">◎</span>
         <span id="modalCoinTitle">SOL/USDT Signal</span>
@@ -1075,11 +1133,13 @@
     // DEVICE FINGERPRINT & LICENSING ENGINE
     // ==========================================
     const SECRET_SALT = "KAMYANA_CRYPTORADAR_SECURE_2026_X9Q7";
+    const DEMO_UNIVERSAL_KEY = "DEMO30";
+    let isDemoMode = false;
+    let demoTimerInterval = null;
 
     function getOrCreateDeviceId() {
       let id = localStorage.getItem('cryptoradar_dev_id');
       if (!id) {
-        // Build fingerprint from screen, timezone, platform, and random entropy
         const fp = `${navigator.userAgent}-${screen.width}x${screen.height}-${new Date().getTimezoneOffset()}`;
         let h = 0;
         for (let i = 0; i < fp.length; i++) {
@@ -1097,7 +1157,14 @@
 
     function verifyKey(key, deviceId) {
       if (!key || typeof key !== 'string') return false;
-      const parts = key.trim().toUpperCase().split('-');
+      const cleanKey = key.trim().toUpperCase();
+
+      // Check Universal Demo Key (DEMO30)
+      if (cleanKey === DEMO_UNIVERSAL_KEY) {
+        return 'DEMO';
+      }
+
+      const parts = cleanKey.split('-');
       // Expected format: CRKEY-[EXP]-[SIG1]-[SIG2]
       if (parts.length !== 4 || parts[0] !== 'CRKEY') return false;
 
@@ -1131,7 +1198,10 @@
       }
       const expectedSig2 = Math.abs(hash2).toString(16).toUpperCase().padStart(8, '0').slice(-4);
 
-      return (sig1 === expectedSig1 && sig2 === expectedSig2);
+      if (sig1 === expectedSig1 && sig2 === expectedSig2) {
+        return 'FULL';
+      }
+      return false;
     }
 
     // Initialize Device ID & License Gate
@@ -1144,6 +1214,10 @@
     const activateBtn = document.getElementById('activateBtn');
     const lockErrorMsg = document.getElementById('lockErrorMsg');
     const footerDeviceId = document.getElementById('footerDeviceId');
+    const demoBanner = document.getElementById('demoBanner');
+    const demoTimerEl = document.getElementById('demoTimer');
+    const licenseIcon = document.getElementById('licenseIcon');
+    const licenseActiveMsg = document.getElementById('licenseActiveMsg');
 
     displayDeviceId.textContent = currentDeviceId;
     footerDeviceId.textContent = `DEVICE: ${currentDeviceId}`;
@@ -1175,10 +1249,38 @@
     // Check stored active license
     function checkLicense() {
       const storedKey = localStorage.getItem('cryptoradar_active_key');
-      if (storedKey && verifyKey(storedKey, currentDeviceId)) {
+      const authType = verifyKey(storedKey, currentDeviceId);
+
+      if (authType === 'FULL') {
+        isDemoMode = false;
         lockGate.style.display = 'none';
         mainDashboard.style.display = 'block';
+        demoBanner.style.display = 'none';
+        licenseIcon.textContent = '🛡️';
+        licenseActiveMsg.innerHTML = 'DEVICE ACTIVATED &bull; VIP FULL ACCESS';
         return true;
+      } else if (authType === 'DEMO') {
+        const demoStart = parseInt(localStorage.getItem('cryptoradar_demo_start') || '0', 10);
+        const elapsed = Date.now() - demoStart;
+        if (elapsed < 30 * 60 * 1000) {
+          // Demo still valid
+          isDemoMode = true;
+          lockGate.style.display = 'none';
+          mainDashboard.style.display = 'block';
+          demoBanner.style.display = 'flex';
+          licenseIcon.textContent = '⏱️';
+          licenseActiveMsg.innerHTML = 'DEMO ACCESS &bull; SIGNALS LOCKED';
+          startDemoTimer(30 * 60 * 1000 - elapsed);
+          return true;
+        } else {
+          // Demo expired
+          localStorage.removeItem('cryptoradar_active_key');
+          lockGate.style.display = 'flex';
+          mainDashboard.style.display = 'none';
+          lockErrorMsg.textContent = '⏳ Your 30-minute demo preview has expired. Get a device license to continue.';
+          lockErrorMsg.style.display = 'block';
+          return false;
+        }
       } else {
         lockGate.style.display = 'flex';
         mainDashboard.style.display = 'none';
@@ -1186,16 +1288,59 @@
       }
     }
 
+    // Demo Timer Countdown
+    function startDemoTimer(remainingMs) {
+      if (demoTimerInterval) clearInterval(demoTimerInterval);
+      let timeLeft = Math.floor(remainingMs / 1000);
+
+      function tick() {
+        if (timeLeft <= 0) {
+          clearInterval(demoTimerInterval);
+          localStorage.removeItem('cryptoradar_active_key');
+          lockGate.style.display = 'flex';
+          mainDashboard.style.display = 'none';
+          lockErrorMsg.textContent = '⏳ Your 30-minute demo has ended. Contact Ammar Kamyana for a full license key.';
+          lockErrorMsg.style.display = 'block';
+          return;
+        }
+        const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+        const s = (timeLeft % 60).toString().padStart(2, '0');
+        demoTimerEl.textContent = `${m}:${s}`;
+        timeLeft--;
+      }
+      tick();
+      demoTimerInterval = setInterval(tick, 1000);
+    }
+
     // Activate Button Handler
     activateBtn.addEventListener('click', () => {
       const entered = activationKeyInput.value.trim().toUpperCase();
-      if (verifyKey(entered, currentDeviceId)) {
+      const authType = verifyKey(entered, currentDeviceId);
+
+      if (authType === 'FULL') {
+        isDemoMode = false;
         localStorage.setItem('cryptoradar_active_key', entered);
         lockErrorMsg.style.display = 'none';
         lockGate.style.display = 'none';
         mainDashboard.style.display = 'block';
+        demoBanner.style.display = 'none';
+        licenseIcon.textContent = '🛡️';
+        licenseActiveMsg.innerHTML = 'DEVICE ACTIVATED &bull; VIP FULL ACCESS';
+        initDashboard();
+      } else if (authType === 'DEMO') {
+        isDemoMode = true;
+        localStorage.setItem('cryptoradar_active_key', DEMO_UNIVERSAL_KEY);
+        localStorage.setItem('cryptoradar_demo_start', Date.now().toString());
+        lockErrorMsg.style.display = 'none';
+        lockGate.style.display = 'none';
+        mainDashboard.style.display = 'block';
+        demoBanner.style.display = 'flex';
+        licenseIcon.textContent = '⏱️';
+        licenseActiveMsg.innerHTML = 'DEMO ACCESS &bull; SIGNALS LOCKED';
+        startDemoTimer(30 * 60 * 1000);
         initDashboard();
       } else {
+        lockErrorMsg.textContent = '❌ Invalid key for this device. Please check with admin.';
         lockErrorMsg.style.display = 'block';
       }
     });
@@ -1265,7 +1410,7 @@
       { id: 'RE', name: 'Re Protocol', symbol: 'REUSDT', icon: '🔥', price: 0.2168, chg: 7.97, high: 0.3297, low: 0.1927, vol: 52900000, decimals: 4, acc1h: '88.6%', acc4h: '87.5%', acc1d: '90.1%', metaphor: 'roaring campfire with bright warm sparks' },
       { id: 'SKY', name: 'Sky', symbol: 'SKYUSDT', icon: '🌤️', price: 0.0493, chg: 4.65, high: 0.05348, low: 0.04585, vol: 89200000, decimals: 5, acc1h: '90.3%', acc4h: '89.5%', acc1d: '92.0%', metaphor: 'colorful hot air balloon floating into sunny clouds' },
       { id: 'ZEC', name: 'Zcash', symbol: 'ZECUSDT', icon: '🛡️', price: 779.01, chg: 4.37, high: 791.88, low: 718.10, vol: 206000, decimals: 2, acc1h: '91.3%', acc4h: '90.5%', acc1d: '93.2%', metaphor: 'invisible magic knight defending the fortress' },
-      { id: 'MARSCOIN', name: 'Marscoin', symbol: 'MARSCOINUSDT', icon: '🪐', price: 0.0334, chg: 4.05, high: 0.0365, low: 0.0299, vol: 236000000, decimals: 5, acc1h: '88.0%', acc4h: '86.9%', acc1d: '89.4%', metaphor: 'red planet rover zooming across red sand dunes' },
+      { id: 'MARSCOIN', name: 'Mars Mission', symbol: 'MARSCOINUSDT', icon: '🪐', price: 0.0334, chg: 4.05, high: 0.0365, low: 0.0299, vol: 236000000, decimals: 5, acc1h: '88.0%', acc4h: '86.9%', acc1d: '89.4%', metaphor: 'red planet rover zooming across red sand dunes' },
       { id: 'POPCAT', name: 'Popcat', symbol: 'POPCATUSDT', icon: '🐱', price: 0.3120, chg: 3.10, high: 0.3340, low: 0.2980, vol: 28000000, decimals: 4, acc1h: '88.6%', acc4h: '87.5%', acc1d: '90.0%', metaphor: 'funny cat popping its mouth open for a high jump' },
       { id: 'TRUMP', name: 'Official Trump', symbol: 'TRUMPUSDT', icon: '🦅', price: 0.740, chg: 1.79, high: 0.748, low: 0.685, vol: 13800000, decimals: 3, acc1h: '88.9%', acc4h: '87.8%', acc1d: '90.4%', metaphor: 'golden soaring eagle catching strong winds' }
     ];
@@ -1343,6 +1488,7 @@
     const openSignalModalBtn = document.getElementById('openSignalModalBtn');
     const closeModalBtn = document.getElementById('closeModalBtn');
     const closeSubBtn = document.getElementById('closeSubBtn');
+    const modalTag = document.getElementById('modalTag');
     const modalCoinIcon = document.getElementById('modalCoinIcon');
     const modalCoinTitle = document.getElementById('modalCoinTitle');
     const signalCopyText = document.getElementById('signalCopyText');
@@ -1375,7 +1521,6 @@
         coinDropdown.appendChild(opt);
       });
 
-      // Default select the first coin of this category
       selectCoin(cat.coins[0].id);
     }
 
@@ -1395,7 +1540,7 @@
       coinDropdown.value = currentCoin.id;
 
       pairLabel.textContent = `${currentCoin.id} / USD Live Spot`;
-      genBtnText.textContent = `GENERATE LIVE ${currentCoin.id} SIGNAL`;
+      genBtnText.textContent = isDemoMode ? `🔒 UNLOCK ${currentCoin.id} SIGNAL` : `GENERATE LIVE ${currentCoin.id} SIGNAL`;
       accuracyTitle.textContent = `${currentCoin.name} Accuracy (Backtested)`;
       acc1hEl.textContent = currentCoin.acc1h;
       acc4hEl.textContent = currentCoin.acc4h;
@@ -1655,6 +1800,20 @@
 
     // Formatted Signal Generator for Modal
     function generateSignalText() {
+      if (isDemoMode) {
+        return `🔒 [PREVIEW MODE - SIGNALS LOCKED] 🔒
+Pair: ${currentCoin.id}/USDT
+
+⚠️ You are currently using the 30-Minute Universal Demo Key (DEMO30).
+
+Live Entry Zones, Stop-Loss, and Take-Profit calculations require a Main License Key tied to your Device ID:
+👉 Device ID: ${currentDeviceId}
+
+📲 Contact Ammar Kamyana to activate your full VIP license key to unlock real-time signals!
+
+⚡ Signal Generated By: CryptoRadar`;
+      }
+
       const p = currentCoin.price;
       const dec = currentCoin.decimals;
       const dateStr = new Date().toUTCString();
@@ -1692,12 +1851,19 @@ Time: ${dateStr}
 
     // Modal Events
     openSignalModalBtn.addEventListener('click', () => {
-      modalCoinIcon.textContent = currentCoin.icon;
-      modalCoinTitle.textContent = `${currentCoin.id}/USDT Signal`;
+      modalCoinIcon.textContent = isDemoMode ? '🔒' : currentCoin.icon;
+      modalCoinTitle.textContent = isDemoMode ? `Upgrade To Unlock Signal` : `${currentCoin.id}/USDT Signal`;
+      modalTag.textContent = isDemoMode ? 'PRO FEATURE LOCKED' : 'Live Spot Market Signal';
       signalCopyText.textContent = generateSignalText();
       signalModal.style.display = 'grid';
-      copyBtnLabel.textContent = 'COPY SIGNAL';
-      copySignalBtn.classList.remove('copied');
+
+      if (isDemoMode) {
+        copyBtnLabel.textContent = 'CONTACT ADMIN TO UPGRADE';
+        copySignalBtn.classList.remove('copied');
+      } else {
+        copyBtnLabel.textContent = 'COPY SIGNAL';
+        copySignalBtn.classList.remove('copied');
+      }
     });
 
     closeModalBtn.addEventListener('click', () => { signalModal.style.display = 'none'; });
@@ -1706,6 +1872,13 @@ Time: ${dateStr}
 
     // Copy Handler
     copySignalBtn.addEventListener('click', async () => {
+      if (isDemoMode) {
+        lockGate.style.display = 'flex';
+        mainDashboard.style.display = 'none';
+        signalModal.style.display = 'none';
+        return;
+      }
+
       const text = signalCopyText.textContent;
       let ok = false;
       if (navigator.clipboard && navigator.clipboard.writeText) {
