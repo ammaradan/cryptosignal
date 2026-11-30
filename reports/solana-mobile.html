@@ -1579,8 +1579,20 @@
     const CATEGORIES = {
       top100: { title: 'Select Coin (Top 100)', count: '100 Coins', coins: TOP100_COINS },
       xau: { title: 'Select Gold Asset (XAU)', count: '4 Gold Assets', coins: XAU_COINS },
-      gainers: { title: 'Select Top Gainer', count: '10 Gainers', coins: GAINER_COINS },
-      losers: { title: 'Select Oversold Dip', count: '10 Loosers', coins: LOSER_COINS },
+      gainers: { 
+        title: 'Select Top Gainer (Top 100)', 
+        count: '100 Gainers', 
+        get coins() { 
+          return [...TOP100_COINS].sort((a,b) => b.chg - a.chg); 
+        } 
+      },
+      losers: { 
+        title: 'Select Oversold Dip (Top 100)', 
+        count: '100 Loosers', 
+        get coins() { 
+          return [...TOP100_COINS].sort((a,b) => a.chg - b.chg); 
+        } 
+      },
       new: { title: 'Select New Listing', count: '10 New Coins', coins: NEW_COINS }
     };
 
