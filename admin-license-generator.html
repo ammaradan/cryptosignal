@@ -24,7 +24,151 @@
       padding: 24px 16px;
       max-width: 620px;
       margin: 0 auto;
+      min-height: 100vh;
     }
+
+    /* AUTH OVERLAY GATE */
+    .auth-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #07090e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10000;
+    }
+    .auth-card {
+      background: #10141f;
+      border: 1px solid #1a2235;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 440px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .auth-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 71, 87, 0.15);
+      border: 1px solid rgba(255, 71, 87, 0.4);
+      color: #ff6b81;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .auth-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+    .auth-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+    .auth-input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .auth-input {
+      width: 100%;
+      background: #141b2d;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px 44px 14px 16px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .auth-input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 12px rgba(20, 241, 149, 0.2);
+    }
+    .auth-input.error {
+      border-color: #ff4757;
+      animation: shake 0.35s ease;
+    }
+    .toggle-pwd-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      opacity: 0.6;
+      transition: opacity 0.2s;
+    }
+    .toggle-pwd-btn:hover {
+      opacity: 1;
+    }
+    .auth-error {
+      color: #ff4757;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 12px;
+      display: none;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    /* TOP BAR INSIDE ADMIN */
+    .top-bar-admin {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .admin-status-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-lock {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+    }
+    .btn-lock:hover {
+      background: rgba(255,71,87,0.15);
+      color: #ff6b81;
+      border-color: rgba(255,71,87,0.4);
+    }
+
+    /* HEADER */
     .header {
       text-align: center;
       margin-bottom: 24px;
@@ -147,49 +291,158 @@
 </head>
 <body>
 
-  <div class="header">
-    <div class="badge">OWNER ADMIN TOOL</div>
-    <h1>CryptoRadar License Generator</h1>
-    <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">Generate device-locked activation keys after receiving customer payments</p>
-  </div>
-
-  <div class="card">
-    <label>1. Client's Device ID (Customer provides this from their screen)</label>
-    <input type="text" id="deviceIdInput" placeholder="e.g. CR-A8F2-7B9C-4E1D" autocomplete="off" />
-
-    <label>2. Client Name or WhatsApp/Email</label>
-    <input type="text" id="clientNameInput" placeholder="e.g. John Doe / +92 300 1234567" />
-
-    <label>3. License Plan Duration</label>
-    <select id="durationSelect">
-      <option value="30">1 Month Access (30 Days)</option>
-      <option value="90">3 Months Access (90 Days)</option>
-      <option value="180">6 Months Access (180 Days)</option>
-      <option value="365">1 Year Access (365 Days)</option>
-      <option value="9999" selected>Lifetime VIP Access</option>
-    </select>
-
-    <button class="btn-gen" id="generateBtn">
-      <span>🔐</span>
-      <span>GENERATE DEVICE-LOCKED KEY</span>
-    </button>
-
-    <div class="result-box" id="resultBox">
-      <div class="res-label">✅ Official Activation Key Generated:</div>
-      <div class="key-display" id="keyDisplay">---</div>
-      <button class="btn-copy" id="copyKeyBtn">📋 COPY KEY FOR CUSTOMER</button>
-      <div style="font-size:11px; color:var(--muted); margin-top:8px; line-height:1.4;">
-        Send this key to your customer on WhatsApp/Email. It will <strong>only unlock on their specific device</strong> and will not work on anyone else's phone or computer.
+  <!-- ADMIN PASSWORD GATE (REQUIRED BEFORE OPENING) -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-badge">🛡️ RESTRICTED ADMIN ACCESS</div>
+      <div class="auth-title">CryptoRadar Key Generator</div>
+      <p class="auth-desc">Please enter the master administrative password to unlock this utility.</p>
+      
+      <div class="auth-input-wrap">
+        <input type="password" id="adminPasswordInput" class="auth-input" placeholder="Enter Admin Password" autocomplete="current-password" />
+        <button type="button" id="togglePasswordBtn" class="toggle-pwd-btn" title="Show/Hide Password">👁️</button>
       </div>
+
+      <button id="authLoginBtn" class="btn-gen">
+        <span>🔓</span>
+        <span>UNLOCK ADMIN PANEL</span>
+      </button>
+
+      <div id="authErrorMsg" class="auth-error">❌ Incorrect password. Access denied.</div>
     </div>
   </div>
 
-  <div class="footer">
-    CryptoRadar Licensing Engine &bull; Private Admin Utility &bull; Ammar Kamyana
+  <!-- MAIN ADMIN GENERATOR (PROTECTED) -->
+  <div id="adminContent" style="display: none;">
+    
+    <div class="top-bar-admin">
+      <div class="admin-status-tag">
+        <span>🟢</span>
+        <span>ADMIN SESSION ACTIVE (Adan Verified)</span>
+      </div>
+      <button class="btn-lock" id="lockAdminBtn" title="Lock panel">
+        <span>🔒</span>
+        <span>LOCK</span>
+      </button>
+    </div>
+
+    <div class="header">
+      <div class="badge">OWNER ADMIN TOOL</div>
+      <h1>CryptoRadar License Generator</h1>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">Generate device-locked activation keys after receiving customer payments</p>
+    </div>
+
+    <div class="card">
+      <label>1. Client's Device ID (Customer provides this from their screen)</label>
+      <input type="text" id="deviceIdInput" placeholder="e.g. CR-A8F2-7B9C-4E1D" autocomplete="off" />
+
+      <label>2. Client Name or WhatsApp/Email</label>
+      <input type="text" id="clientNameInput" placeholder="e.g. John Doe / +92 300 1234567" />
+
+      <label>3. License Plan Duration</label>
+      <select id="durationSelect">
+        <option value="30">1 Month Access (30 Days)</option>
+        <option value="90">3 Months Access (90 Days)</option>
+        <option value="180">6 Months Access (180 Days)</option>
+        <option value="365">1 Year Access (365 Days)</option>
+        <option value="9999" selected>Lifetime VIP Access</option>
+      </select>
+
+      <button class="btn-gen" id="generateBtn">
+        <span>🔐</span>
+        <span>GENERATE DEVICE-LOCKED KEY</span>
+      </button>
+
+      <div class="result-box" id="resultBox">
+        <div class="res-label">✅ Official Activation Key Generated:</div>
+        <div class="key-display" id="keyDisplay">---</div>
+        <button class="btn-copy" id="copyKeyBtn">📋 COPY KEY FOR CUSTOMER</button>
+        <div style="font-size:11px; color:var(--muted); margin-top:8px; line-height:1.4;">
+          Send this key to your customer on WhatsApp/Email. It will <strong>only unlock on their specific device</strong> and will not work on anyone else's phone or computer.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      CryptoRadar Licensing Engine &bull; Private Admin Utility &bull; Ammar Kamyana
+    </div>
   </div>
 
   <script>
-    // SECRET SALT (Known only by Ammar Kamyana and embedded in verification algorithm)
+    // ==========================================
+    // ADMIN AUTHENTICATION GATE
+    // ==========================================
+    const ADMIN_PASSWORD = "Adan26627";
+    const authOverlay = document.getElementById('authOverlay');
+    const adminContent = document.getElementById('adminContent');
+    const adminPasswordInput = document.getElementById('adminPasswordInput');
+    const authLoginBtn = document.getElementById('authLoginBtn');
+    const authErrorMsg = document.getElementById('authErrorMsg');
+    const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+    const lockAdminBtn = document.getElementById('lockAdminBtn');
+
+    function checkAuth() {
+      if (sessionStorage.getItem('cr_admin_authed') === 'true') {
+        authOverlay.style.display = 'none';
+        adminContent.style.display = 'block';
+      } else {
+        authOverlay.style.display = 'flex';
+        adminContent.style.display = 'none';
+        setTimeout(() => adminPasswordInput.focus(), 120);
+      }
+    }
+
+    function attemptLogin() {
+      const entered = adminPasswordInput.value.trim();
+      if (entered === ADMIN_PASSWORD) {
+        sessionStorage.setItem('cr_admin_authed', 'true');
+        authErrorMsg.style.display = 'none';
+        adminPasswordInput.classList.remove('error');
+        authOverlay.style.display = 'none';
+        adminContent.style.display = 'block';
+        adminPasswordInput.value = '';
+      } else {
+        authErrorMsg.style.display = 'block';
+        adminPasswordInput.classList.remove('error');
+        // trigger animation re-flow
+        void adminPasswordInput.offsetWidth;
+        adminPasswordInput.classList.add('error');
+        adminPasswordInput.focus();
+        adminPasswordInput.select();
+      }
+    }
+
+    authLoginBtn.addEventListener('click', attemptLogin);
+
+    adminPasswordInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        attemptLogin();
+      }
+    });
+
+    togglePasswordBtn.addEventListener('click', () => {
+      if (adminPasswordInput.type === 'password') {
+        adminPasswordInput.type = 'text';
+        togglePasswordBtn.textContent = '🔒';
+      } else {
+        adminPasswordInput.type = 'password';
+        togglePasswordBtn.textContent = '👁️';
+      }
+    });
+
+    if (lockAdminBtn) {
+      lockAdminBtn.addEventListener('click', () => {
+        sessionStorage.removeItem('cr_admin_authed');
+        checkAuth();
+      });
+    }
+
+    // Run auth check on load
+    checkAuth();
+
+    // ==========================================
+    // CRYPTOGRAPHIC KEY GENERATOR ENGINE
+    // ==========================================
     const SECRET_SALT = "KAMYANA_CRYPTORADAR_SECURE_2026_X9Q7";
 
     function generateKey(deviceId, days) {
