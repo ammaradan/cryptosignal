@@ -627,6 +627,100 @@
     }
 
     /* FOOTER CREDITS */
+    
+    /* FOOTER CONTACT & LEGAL LINKS */
+    .footer-contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    .footer-contact-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .footer-contact-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--green);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+    .footer-contact-link:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+    .footer-nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-link-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .footer-link-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .footer-sep {
+      color: #475569;
+      font-size: 11px;
+    }
+    .legal-modal-body {
+      max-height: 340px;
+      overflow-y: auto;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      padding: 14px;
+      background: #090c13;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      margin-top: 10px;
+      text-align: left;
+    }
+    .legal-modal-body h4 {
+      color: #fff;
+      font-size: 13px;
+      margin: 12px 0 4px 0;
+    }
+    .legal-modal-body h4:first-child {
+      margin-top: 0;
+    }
+    .legal-modal-body p {
+      margin: 0 0 8px 0;
+    }
+    .legal-modal-body ul {
+      margin: 0 0 10px 18px;
+      padding: 0;
+    }
+    .legal-modal-body li {
+      margin-bottom: 4px;
+    }
+  
     .credits-footer {
       text-align: center;
       padding: 24px 12px 10px 12px;
@@ -1171,8 +1265,24 @@
     <footer class="credits-footer">
       <div class="credits-tag">Designed & Built By</div>
       <div class="credits-author">Ammar Kamyana</div>
+
+      <div class="footer-contact">
+        <span class="footer-contact-lbl">Contact Us:</span>
+        <a href="mailto:mrkamyana@gmail.com" class="footer-contact-link">
+          <span>✉️</span> mrkamyana@gmail.com
+        </a>
+      </div>
+
+      <div class="footer-nav-links">
+        <button class="footer-link-btn" id="openPrivacyBtn">Privacy Policy</button>
+        <span class="footer-sep">•</span>
+        <button class="footer-link-btn" id="openDisclaimerBtn">Disclaimer</button>
+        <span class="footer-sep">•</span>
+        <button class="footer-link-btn" id="openTermsBtn">Terms Of Use</button>
+      </div>
+
       <div class="credits-disclaimer">
-        CryptoRadar™ - Licensed Real-Time Spot Trading System for Binance.<br>
+        CryptoRadar™ &bull; Licensed Real-Time Spot Trading System for Binance.<br>
         Rule-based quantitative model. Spot only, zero leverage.
       </div>
     </footer>
@@ -2435,11 +2545,120 @@ Execution Time: ${dateStr}
       setInterval(fetchAllCoinsTicker, 4000);
     }
 
+    
+    // ==========================================
+    // LEGAL MODAL HANDLER (PRIVACY / DISCLAIMER / TERMS)
+    // ==========================================
+    const legalModal = document.getElementById('legalModal');
+    const legalModalTag = document.getElementById('legalModalTag');
+    const legalModalIcon = document.getElementById('legalModalIcon');
+    const legalModalTitle = document.getElementById('legalModalTitle');
+    const legalModalBody = document.getElementById('legalModalBody');
+    const closeLegalModalBtn = document.getElementById('closeLegalModalBtn');
+    const closeLegalSubBtn = document.getElementById('closeLegalSubBtn');
+
+    const LEGAL_DOCS = {
+      privacy: {
+        tag: 'Official Policy',
+        icon: '🔒',
+        title: 'Privacy Policy',
+        html: `
+          <h4>1. Client-Side Security & Data Privacy</h4>
+          <p>CryptoRadar is engineered with a strict privacy-first architecture. Your unique Device ID is generated purely on client-side hardware characteristics and stored locally in your browser's private local storage (<code>localStorage</code>).</p>
+          <h4>2. Zero Personal Tracking</h4>
+          <p>We do not collect names, credit card numbers, personal addresses, or invasive tracking cookies. No usage data or browsing analytics are sold or shared with third-party advertisers.</p>
+          <h4>3. Public Market Data Feeds</h4>
+          <p>Price streams and 24-hour historical candlestick charts are queried anonymously and directly from public Binance Vision endpoints and Binance WebSockets with no personal data exchanged.</p>
+          <h4>4. Contact</h4>
+          <p>For inquiries regarding privacy, data retention, or device license resets, contact: <strong style="color:var(--green);">mrkamyana@gmail.com</strong>.</p>
+        `
+      },
+      disclaimer: {
+        tag: 'Risk Disclosure',
+        icon: '⚠️',
+        title: 'Financial Disclaimer',
+        html: `
+          <h4>1. Purely Quantitative Technical Analysis</h4>
+          <p>CryptoRadar is a quantitative research tool designed to analyze moving average trends (EMA 9/21), relative momentum (RSI 14), and historical support/resistance levels. All generated output constitutes automated mathematical data, not financial, investment, legal, or tax advice.</p>
+          <h4>2. High Risk of Digital Assets</h4>
+          <p>Cryptocurrency and gold trading involve substantial market volatility. Past backtested performance is no guarantee of future returns. You may lose some or all of your deposited capital.</p>
+          <h4>3. Strict Spot Trading Rule</h4>
+          <p>CryptoRadar models strictly mandate spot trading with zero leverage. Never engage in futures, margin borrowing, or liquidation-prone derivatives using these indicators.</p>
+          <h4>4. Individual Responsibility</h4>
+          <p>You bear full responsibility for your trades, capital allocation, and risk management. Always trade responsibly.</p>
+        `
+      },
+      terms: {
+        tag: 'User Agreement',
+        icon: '📜',
+        title: 'Terms Of Use',
+        html: `
+          <h4>1. Acceptance of Terms</h4>
+          <p>By accessing CryptoRadar Pro or utilizing a Demo/VIP license key, you agree to abide by these Terms Of Use and acknowledge our Financial Disclaimer.</p>
+          <h4>2. Single Device License</h4>
+          <p>VIP License Keys generated by the system administrator are cryptographically tied to a single unique Device ID. Unauthorized sharing, tampering, decompilation, or reverse engineering of the activation engine is strictly prohibited.</p>
+          <h4>3. Universal Demo (DEMO30) Mode</h4>
+          <p>The universal DEMO30 key provides 30 minutes of preview access to real-time charts and price tickers. Signal generation and AI forecast targets remain locked and require an authentic VIP key.</p>
+          <h4>4. Service Availability & Modifications</h4>
+          <p>CryptoRadar relies on Binance public APIs. We do not guarantee uninterrupted connectivity during third-party exchange maintenance or outages.</p>
+          <h4>5. Support</h4>
+          <p>Direct inquiries to: <strong style="color:var(--green);">mrkamyana@gmail.com</strong>.</p>
+        `
+      }
+    };
+
+    function showLegalDoc(type) {
+      const doc = LEGAL_DOCS[type];
+      if (!doc || !legalModal) return;
+      legalModalTag.textContent = doc.tag;
+      legalModalIcon.textContent = doc.icon;
+      legalModalTitle.textContent = doc.title;
+      legalModalBody.innerHTML = doc.html;
+      legalModal.style.display = 'grid';
+    }
+
+    const openPrivacyBtn = document.getElementById('openPrivacyBtn');
+    const openDisclaimerBtn = document.getElementById('openDisclaimerBtn');
+    const openTermsBtn = document.getElementById('openTermsBtn');
+
+    if (openPrivacyBtn) openPrivacyBtn.addEventListener('click', () => showLegalDoc('privacy'));
+    if (openDisclaimerBtn) openDisclaimerBtn.addEventListener('click', () => showLegalDoc('disclaimer'));
+    if (openTermsBtn) openTermsBtn.addEventListener('click', () => showLegalDoc('terms'));
+
+    if (closeLegalModalBtn) closeLegalModalBtn.addEventListener('click', () => { legalModal.style.display = 'none'; });
+    if (closeLegalSubBtn) closeLegalSubBtn.addEventListener('click', () => { legalModal.style.display = 'none'; });
+    if (legalModal) {
+      legalModal.addEventListener('click', (e) => {
+        if (e.target === legalModal) legalModal.style.display = 'none';
+      });
+    }
+  
     window.addEventListener('DOMContentLoaded', () => {
       if (checkLicense()) {
         initDashboard();
       }
     });
   </script>
+
+  <!-- LEGAL INFORMATION MODAL (PRIVACY / DISCLAIMER / TERMS) -->
+  <div class="modal-overlay" id="legalModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeLegalModalBtn">&times;</button>
+      <div class="modal-header-tag" id="legalModalTag">Legal Information</div>
+      <div class="modal-title">
+        <span id="legalModalIcon">📜</span>
+        <span id="legalModalTitle">Terms & Policy</span>
+      </div>
+
+      <div class="legal-modal-body" id="legalModalBody">
+        <!-- Content injected dynamically -->
+      </div>
+
+      <div class="modal-actions" style="margin-top: 14px;">
+        <button class="close-sub-btn" id="closeLegalSubBtn" style="width: 100%;">Close</button>
+      </div>
+    </div>
+  </div>
+  
 </body>
 </html>
