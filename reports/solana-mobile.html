@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Crypto Live Spot Radar | Made by Ammar Kamyana</title>
+  <title>CryptoRadar | Top 10 Spot Signals & AI Guide | Ammar Kamyana</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -44,23 +44,25 @@
       align-items: center;
       gap: 10px;
     }
-    .coin-logo {
-      width: 40px;
-      height: 40px;
+    .radar-logo {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       background: linear-gradient(135deg, var(--purple), var(--green));
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 20px;
-      box-shadow: 0 4px 16px rgba(153, 69, 255, 0.35);
-      transition: all 0.3s;
+      font-size: 22px;
+      box-shadow: 0 4px 16px rgba(153, 69, 255, 0.4);
     }
     .brand-title {
-      font-size: 19px;
-      font-weight: 800;
+      font-size: 21px;
+      font-weight: 900;
       letter-spacing: -0.4px;
       line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 40%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     .brand-sub {
       font-size: 11px;
@@ -73,14 +75,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 20px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       background: rgba(20, 241, 149, 0.12);
       border: 1px solid rgba(20, 241, 149, 0.35);
       color: var(--green);
-      transition: all 0.3s;
     }
     .live-dot {
       width: 7px;
@@ -95,72 +96,77 @@
       50% { opacity: 0.3; transform: scale(0.8); }
     }
 
-    /* COIN SELECTOR HORIZONTAL SCROLLER */
-    .selector-label-row {
+    /* DROPDOWN SELECTOR SECTION */
+    .dropdown-container {
+      background: #0f1422;
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    }
+    .dropdown-header-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 4px 4px 8px 4px;
     }
-    .selector-title {
+    .dropdown-label {
       font-size: 11px;
       font-weight: 800;
       color: var(--muted);
       letter-spacing: 0.6px;
       text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .selector-count {
+    .dropdown-count {
       font-size: 11px;
       color: var(--green);
       font-weight: 800;
       background: rgba(20, 241, 149, 0.1);
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
     }
-    .coins-scroll-wrap {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 2px 14px 2px;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+    .custom-select-wrap {
+      position: relative;
+      width: 100%;
     }
-    .coins-scroll-wrap::-webkit-scrollbar {
-      display: none;
-    }
-    .coin-chip {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
-      background: #0f1422;
-      border: 1px solid var(--card-border);
+    .coin-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #141b2d;
+      border: 1px solid rgba(20, 241, 149, 0.3);
+      color: #ffffff;
+      padding: 14px 40px 14px 16px;
       border-radius: 14px;
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .coin-chip:active {
-      transform: scale(0.96);
-    }
-    .coin-chip.active {
-      background: linear-gradient(135deg, rgba(153, 69, 255, 0.25) 0%, rgba(20, 241, 149, 0.25) 100%);
-      border-color: var(--green);
-      box-shadow: 0 4px 14px rgba(20, 241, 149, 0.25);
-    }
-    .chip-sym {
+      font-size: 15px;
       font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.2px;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .coin-select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 14px rgba(20, 241, 149, 0.25);
+    }
+    .coin-select option {
+      background: #10141f;
       color: #fff;
-    }
-    .chip-price {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
       font-weight: 700;
-      color: var(--muted);
+      padding: 10px;
     }
-    .coin-chip.active .chip-price {
+    .select-arrow {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      font-size: 14px;
       color: var(--green);
     }
 
@@ -590,10 +596,10 @@
   <!-- HEADER -->
   <header class="header">
     <div class="brand-wrap">
-      <div class="coin-logo" id="activeLogo">◎</div>
+      <div class="radar-logo">📡</div>
       <div>
-        <div class="brand-title" id="brandTitle">Solana Radar</div>
-        <div class="brand-sub" id="brandSub">Spot Signal & AI Guide</div>
+        <div class="brand-title">CryptoRadar</div>
+        <div class="brand-sub">Top 10 Spot Signals & AI Guide</div>
       </div>
     </div>
     <div class="live-badge" id="connBadge">
@@ -602,14 +608,18 @@
     </div>
   </header>
 
-  <!-- COIN SELECTOR HORIZONTAL SCROLLER -->
-  <div class="selector-label-row">
-    <span class="selector-title">Select Coin (Top 10 Spot)</span>
-    <span class="selector-count">10 Available</span>
-  </div>
-
-  <div class="coins-scroll-wrap" id="coinsContainer">
-    <!-- Populated by JavaScript -->
+  <!-- DROPDOWN COIN SELECTOR -->
+  <div class="dropdown-container">
+    <div class="dropdown-header-row">
+      <span class="dropdown-label"><span>🪙</span> Select Cryptocurrency</span>
+      <span class="dropdown-count">Top 10 Spot</span>
+    </div>
+    <div class="custom-select-wrap">
+      <select id="coinDropdown" class="coin-select">
+        <!-- Populated by JavaScript -->
+      </select>
+      <span class="select-arrow">▼</span>
+    </div>
   </div>
 
   <!-- HERO PRICE CARD -->
@@ -752,7 +762,7 @@
     <div class="credits-tag">Designed & Built By</div>
     <div class="credits-author">Ammar Kamyana</div>
     <div class="credits-disclaimer">
-      Real-Time Spot Trading Signal System for Top 10 Cryptocurrencies.<br>
+      CryptoRadar™ - Real-Time Spot Trading Signal System for Top 10 Cryptocurrencies.<br>
       Rule-based quantitative model. Spot only, zero leverage.
     </div>
   </footer>
@@ -971,10 +981,7 @@
     let ws = null;
 
     // DOM Elements
-    const coinsContainer = document.getElementById('coinsContainer');
-    const activeLogo = document.getElementById('activeLogo');
-    const brandTitle = document.getElementById('brandTitle');
-    const brandSub = document.getElementById('brandSub');
+    const coinDropdown = document.getElementById('coinDropdown');
     const pairLabel = document.getElementById('pairLabel');
     const livePriceEl = document.getElementById('livePrice');
     const chgPillEl = document.getElementById('chgPill');
@@ -1007,42 +1014,30 @@
     const copySignalBtn = document.getElementById('copySignalBtn');
     const copyBtnLabel = document.getElementById('copyBtnLabel');
 
-    // Render Coin Selector Chips
-    function renderCoinChips() {
-      coinsContainer.innerHTML = '';
+    // Populate Dropdown Menu
+    function populateDropdown() {
+      coinDropdown.innerHTML = '';
       COINS.forEach(c => {
-        const chip = document.createElement('div');
-        chip.className = `coin-chip ${c.id === currentCoin.id ? 'active' : ''}`;
-        chip.dataset.id = c.id;
-        const fmtPrice = c.price >= 1 ? `$${c.price.toFixed(c.decimals)}` : `$${c.price.toFixed(c.decimals)}`;
-        chip.innerHTML = `
-          <span style="font-size:16px;">${c.icon}</span>
-          <div>
-            <div class="chip-sym">${c.id}</div>
-            <div class="chip-price">${fmtPrice}</div>
-          </div>
-        `;
-        chip.addEventListener('click', () => {
-          selectCoin(c.id);
-        });
-        coinsContainer.appendChild(chip);
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        const fmtPrice = formatPrice(c.price, c.decimals);
+        opt.textContent = `${c.icon} ${c.name} (${c.id}) — $${fmtPrice}`;
+        coinDropdown.appendChild(opt);
       });
+      coinDropdown.value = currentCoin.id;
     }
+
+    coinDropdown.addEventListener('change', (e) => {
+      selectCoin(e.target.value);
+    });
 
     // Select Coin Handler
     function selectCoin(coinId) {
       const found = COINS.find(c => c.id === coinId);
       if (!found) return;
       currentCoin = found;
+      coinDropdown.value = currentCoin.id;
 
-      document.querySelectorAll('.coin-chip').forEach(el => {
-        el.classList.toggle('active', el.dataset.id === coinId);
-      });
-
-      // Update UI components
-      activeLogo.textContent = currentCoin.icon;
-      brandTitle.textContent = `${currentCoin.name} Radar`;
-      brandSub.textContent = `Spot Signal & AI Guide`;
       pairLabel.textContent = `${currentCoin.id} / USD Live Spot`;
       genBtnText.textContent = `GENERATE LIVE ${currentCoin.id} SIGNAL`;
       accuracyTitle.textContent = `${currentCoin.name} Accuracy (Backtested)`;
@@ -1222,9 +1217,11 @@
                 currentCoin.low = parseFloat(d.l);
                 currentCoin.vol = parseFloat(d.v);
                 updateUI();
-                // update chip price too
-                const chip = document.querySelector(`.coin-chip[data-id="${currentCoin.id}"] .chip-price`);
-                if (chip) chip.textContent = `$${formatPrice(p, currentCoin.decimals)}`;
+                // update dropdown text
+                const opt = coinDropdown.querySelector(`option[value="${currentCoin.id}"]`);
+                if (opt) {
+                  opt.textContent = `${currentCoin.icon} ${currentCoin.name} (${currentCoin.id}) — $${formatPrice(p, currentCoin.decimals)}`;
+                }
               }
             }
           } catch(e) {}
@@ -1241,7 +1238,7 @@
       } catch(e) {}
     }
 
-    // Poller for all 10 coins so chips stay fresh
+    // Poller for all 10 coins so dropdown options stay fresh
     async function fetchAllCoinsTicker() {
       const endpoints = [
         'https://data-api.binance.vision/api/v3/ticker/24hr',
@@ -1264,8 +1261,10 @@
                 c.high = parseFloat(item.highPrice);
                 c.low = parseFloat(item.lowPrice);
                 c.vol = parseFloat(item.volume);
-                const chip = document.querySelector(`.coin-chip[data-id="${c.id}"] .chip-price`);
-                if (chip) chip.textContent = `$${formatPrice(c.price, c.decimals)}`;
+                const opt = coinDropdown.querySelector(`option[value="${c.id}"]`);
+                if (opt) {
+                  opt.textContent = `${c.icon} ${c.name} (${c.id}) — $${formatPrice(c.price, c.decimals)}`;
+                }
               }
             });
             updateUI();
@@ -1321,7 +1320,7 @@ Time: ${dateStr}
 • 24H Expected Target: $${formatPrice(p * 1.038, dec)}
 • Backtested Win Rate: ${currentCoin.acc1h}
 
-⚡ Signal Generated By: Ammar Kamyana
+⚡ Signal Generated By: Ammar Kamyana (CryptoRadar)
 ⚠️ Rule: Strictly spot trading. No leverage.`;
     }
 
@@ -1376,7 +1375,7 @@ Time: ${dateStr}
 
     // Boot
     window.addEventListener('DOMContentLoaded', async () => {
-      renderCoinChips();
+      populateDropdown();
       selectCoin('SOL');
       await fetchAllCoinsTicker();
       setInterval(fetchAllCoinsTicker, 4000);
