@@ -466,6 +466,64 @@
       border: 1px solid rgba(255,255,255,0.06);
       border-radius: 14px;
       padding: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .pred-box.demo-locked .pred-target-row,
+    .pred-box.demo-locked .pred-range {
+      filter: blur(6px);
+      -webkit-filter: blur(6px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.45;
+      transform: scale(0.98);
+      transition: all 0.2s ease;
+    }
+    .pred-lock-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(9, 12, 19, 0.72);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 14px;
+      z-index: 5;
+      cursor: pointer;
+      padding: 10px;
+      text-align: center;
+      transition: background 0.2s ease;
+    }
+    .pred-lock-overlay:hover {
+      background: rgba(9, 12, 19, 0.82);
+    }
+    .pred-box.demo-locked .pred-lock-overlay {
+      display: flex;
+    }
+    .pred-lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 165, 2, 0.16);
+      border: 1px solid rgba(255, 165, 2, 0.5);
+      color: #ffbe76;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .pred-lock-sub {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      font-weight: 700;
+      letter-spacing: 0.3px;
     }
     .pred-target-row {
       display: flex;
@@ -1022,7 +1080,11 @@
         <button class="pred-tab" data-period="1d">1 Day (24h)</button>
       </div>
 
-      <div class="pred-box">
+      <div class="pred-box" id="predBox">
+        <div class="pred-lock-overlay" id="predLockOverlay" title="Click to view VIP upgrade details">
+          <div class="pred-lock-badge">🔒 VIP TARGET LOCKED</div>
+          <div class="pred-lock-sub">AI Target & Range require VIP License &bull; Click to Unlock</div>
+        </div>
         <div class="pred-target-row">
           <div>
             <div style="font-size:11px; color:var(--muted); font-weight:700;">PROBABLE TARGET</div>
@@ -1479,6 +1541,8 @@
     const predDirTextEl = document.getElementById('predDirText');
     const predRangeTextEl = document.getElementById('predRangeText');
     const predWindowLabelEl = document.getElementById('predWindowLabel');
+    const predBoxEl = document.getElementById('predBox');
+    const predLockOverlay = document.getElementById('predLockOverlay');
     const accuracyTitle = document.getElementById('accuracyTitle');
     const acc1hEl = document.getElementById('acc1h');
     const acc4hEl = document.getElementById('acc4h');
@@ -1540,12 +1604,12 @@
       coinDropdown.value = currentCoin.id;
 
       pairLabel.textContent = `${currentCoin.id} / USD Live Spot`;
-      genBtnText.textContent = isDemoMode ? `🔒 UNLOCK ${currentCoin.id} SIGNAL` : `GENERATE LIVE ${currentCoin.id} SIGNAL`;
       accuracyTitle.textContent = `${currentCoin.name} Accuracy (Backtested)`;
       acc1hEl.textContent = currentCoin.acc1h;
       acc4hEl.textContent = currentCoin.acc4h;
       acc1dEl.textContent = currentCoin.acc1d;
 
+      applyLicenseUIState();
       updateUI();
       initChart();
       switchWebSocket(currentCoin.symbol.toLowerCase());
@@ -1912,8 +1976,36 @@ Time: ${dateStr}
       }
     });
 
+    // License UI State Enforcer (Locks/Unlocks Targets & Forecast in Demo)
+    function applyLicenseUIState() {
+      if (predBoxEl) {
+        if (isDemoMode) {
+          predBoxEl.classList.add('demo-locked');
+        } else {
+          predBoxEl.classList.remove('demo-locked');
+        }
+      }
+      if (genBtnText && currentCoin) {
+        genBtnText.textContent = isDemoMode ? `🔒 UNLOCK ${currentCoin.id} SIGNAL` : `GENERATE LIVE ${currentCoin.id} SIGNAL`;
+      }
+    }
+
+    // Blurred Forecast Box Click Handler for Demo Mode
+    if (predLockOverlay) {
+      predLockOverlay.addEventListener('click', () => {
+        modalCoinIcon.textContent = '🔒';
+        modalCoinTitle.textContent = 'Unlock AI Price Forecast';
+        modalTag.textContent = 'PRO FEATURE LOCKED';
+        signalCopyText.textContent = `🔒 [AI PRICE FORECAST LOCKED] 🔒\nPair: ${currentCoin.id}/USDT\n\n⚠️ Probable Target Prices, Expected % Direction, and High/Low Forecast Bands are reserved for Full VIP License holders.\n\n👉 Your Device ID: ${currentDeviceId}\n\n📲 Send your Device ID to Ammar Kamyana to activate your permanent VIP access and unlock real-time forecasts!`;
+        signalModal.style.display = 'grid';
+        copyBtnLabel.textContent = 'CONTACT ADMIN TO UPGRADE';
+        copySignalBtn.classList.remove('copied');
+      });
+    }
+
     // Boot Routine
     function initDashboard() {
+      applyLicenseUIState();
       populateDropdownForActiveSlot();
       fetchAllCoinsTicker();
       setInterval(fetchAllCoinsTicker, 4000);
